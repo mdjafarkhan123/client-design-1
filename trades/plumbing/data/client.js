@@ -1,5 +1,5 @@
 /**
- * client.js (example trade)
+ * client.js (plumbing trade)
  * Client facts: the one file to change first for a new trade or client.
  * Every page, the header and footer, the structured data and the sitemap read them through src/data/client.js,
  * which adds the derived values (years in business, call and text links) and the demo address.
