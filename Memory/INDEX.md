@@ -6,4 +6,4 @@ starting a campaign, or when a note or Jafar names it.
 
 | Campaign   | State                                       | Purpose                       | Read when                               |
 | ---------- | ------------------------------------------- | ----------------------------- | --------------------------------------- |
-| <campaign> | <Planning, In progress, Paused, or Blocked> | <what users gain, one phrase> | <the words that point to this campaign> |
+| [contractor-site](campaigns/contractor-site/NOW.md) | In progress | a high-converting contractor site, plumbing first, reused for every trade | plumbing site, contractor site, homepage design, design1 |
