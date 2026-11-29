@@ -8,7 +8,9 @@
 **In progress:**
 
 - 3 Homepage desktop design — drawn in `design.pen`, frame "Home — desktop 1440"; waiting for Jafar's review of
-  the whole page. Apply his comments to the frame, then save them in `homepage.md`.
+  the whole page. Apply his comments to the frame, then save them in `homepage.md`. First: `design.pen` and
+  its 28 `generated-*.png` photos (project root, linked by the file) are not committed; move the photos into a
+  folder, re-link them in Pencil, then commit.
 
 **Next part:** 4 Plan approval — Jafar approves the core, `homepage.md`, `site-pages.md` and `getting-leads.md`.
 
