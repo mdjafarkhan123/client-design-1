@@ -1,0 +1,47 @@
+# Contractor site — designing an inner page
+
+Part of [the plan](plan.md); read its core first. Agreed with Jafar on 2026-11-30 while designing About. Read this
+before drawing any page other than the homepage; [site-pages.md](site-pages.md) says what each page holds.
+
+## 1. Think before drawing
+
+Write down, for the page: who lands on it (search, an ad, the menu), what they need to know to choose us, and what
+they should do next (call, text, quote). Then pick the sections that answer that, in that order, and show Jafar the
+list before drawing. References guide the look only, never the sections (`DesignPreference.md`). Drop sections that
+are only nice to have.
+
+## 2. Every inner page has the same frame
+
+Header → page hero → the page's own sections → final call to action → footer. No two neighbouring sections share a
+background colour.
+
+## 3. The page hero: one design for every inner page
+
+Chosen 2026-11-30: **S2, centred**, frame "Page hero — variants (inner pages)" in `design.pen`. It is a subpage
+banner, not the homepage hero. Do not copy the homepage's tall open photo with the text low.
+
+- 440 px tall on desktop; an even dark shade over the whole photo, so any photo reads as a backdrop.
+- Centred, top to bottom: breadcrumbs in a small pill; a short H1 (one line on desktop, one accent word in the
+  italic accent font); a lead of at most two lines; Call and Free quote buttons.
+- The green band under the photo: up to 4 facts or ratings for that page (rating first on About). No chips in the
+  hero; never more than two anywhere.
+- Phone: breadcrumbs, H1 on two lines, lead, a full-width Call button, the band as 2 × 2, and the start of the next
+  section, all on the first screen.
+- Per page, not a new design: no photo (legal, thank-you) gives a solid dark banner; service and town pages add the
+  quote form (still to design); a long title (blog post) wraps to two lines.
+
+## 4. Reuse before drawing
+
+Copy a homepage section when it does the job; only its colour variant may change (for example Reviews on white
+between two dark bands). Reused sections become components: `PageHero`, `WhyUs`, `Reviews`, `CallToAction`. Draw a
+new section only for what that page alone needs. Ask Jafar before creating any new component.
+
+## 5. Keep the phone in mind from the first sketch
+
+Two pills or chips in a row at most; 4-column grids become 2 × 2 or a swipe row; buttons go full width; check what
+the first phone screen shows.
+
+## 6. Hand it over
+
+Draw the whole page at 1440, show Jafar the page, apply his comments, then draw 390. List every invented fact
+(names, years, licence, insurance) in the part note for the client to confirm.

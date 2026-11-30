@@ -1,6 +1,6 @@
 # 10 — About page
 
-**Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `site-pages.md`
+**Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`, `site-pages.md`
 (§ About, § Reusing homepage sections), `design-system.md`
 **Stage:** Design
 **Code:** `main`
@@ -16,6 +16,8 @@
   timeline); Why choose us (copied from home); Meet the team (`about-3/4/5/2`, "ask for them by name" row);
   Licensed & insured (dark, 4 credentials, Verify our license); Reviews (copied from home, light variant); final
   call to action and footer (copied from home)
+- [x] Page hero chosen 2026-11-30: S2 centred subpage banner ([inner-pages.md](../../../../docs/plans/contractor-site/inner-pages.md))
+- [ ] Put S2 into the About frame in place of the homepage-style hero
 - [ ] Jafar reviews the desktop page
 - [ ] Phone 390 frame
 - [ ] Build: components `PageHero`, `WhyUs`, `Reviews` (variant prop), `CallToAction` (approved); `src/pages/about.astro`,

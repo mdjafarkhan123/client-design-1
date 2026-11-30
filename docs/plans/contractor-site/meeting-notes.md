@@ -87,3 +87,7 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   action; community, FAQ and service areas left out.
 - 2026-11-30 · (unasked) · Jafar, of the three hero chips on About: "I don't like 3. That's too much. And on phone,
   that will not look good" · Decided: two chips, rating and Licensed & insured, as on the homepage.
+- 2026-11-30 · (unasked) · Jafar, of the About hero: "a totally look-like home hero section. It doesn't look like a
+  subpage hero section" · Decided: inner pages get a short subpage banner, not the homepage hero.
+- 2026-11-30 · Subpage hero S1 (left) or S2 (centred)? · Jafar: "i like the center aligned" · Decided: S2 for every
+  inner page; rules in `inner-pages.md`.

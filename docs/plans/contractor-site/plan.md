@@ -46,6 +46,7 @@ chat and online scheduler from Jafar's packages (added per client), and other tr
 | [homepage.md](homepage.md) | The homepage sections, their order and what each must do | Designing or building the homepage |
 | [section-content.md](section-content.md) | What a section shows when a trade has less content | Building Our work or Offers, adding a trade |
 | [design-system.md](design-system.md) | Tokens, spacing, type and colour rules | Any design or styling work |
+| [inner-pages.md](inner-pages.md) | How to design any inner page: thinking first, the page hero, reuse, phone | Before designing any page but the homepage |
 | [site-pages.md](site-pages.md) | Every page beyond the homepage and what each holds | Designing or building any inner page, menus, footer |
 | [getting-leads.md](getting-leads.md) | Quote form, calls, texts, sticky bar, thank-you, offers | Any form, button, header, sticky bar or contact work |
 | [research.md](research.md) | What the references share and what converts, with sources | Design direction questions |
