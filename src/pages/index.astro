@@ -8,11 +8,12 @@ import RatingBadge from "../components/RatingBadge.astro";
 import Icon from "../components/Svg.astro";
 import { photo, video } from "../assets/media";
 import { contactLinks, publicSite } from "../data/client.js";
-import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection, workSection, offersSection, aboutSection } from "../trade/data/home.js";
+import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection, workSection, offersSection, aboutSection, faqSection } from "../trade/data/home.js";
 import { services } from "../trade/data/services.js";
 import { reviews } from "../trade/data/reviews.js";
 import { beforeAfter, featuredJob, jobPhotos, jobVideos } from "../trade/data/work.js";
 import { coupons, financing, offersFinePrint } from "../trade/data/offers.js";
+import { questions } from "../trade/data/questions.js";
 import homeCriticalCss from "../styles/pages/home/critical.css?raw";
 import quoteFormCss from "../styles/pages/sections/critical/quote-form.css?raw";
 import ratingBadgeCss from "../styles/pages/sections/critical/rating-badge.css?raw";
@@ -42,9 +43,33 @@ const today = new Date().toISOString().slice(0, 10);
 const liveCoupons = coupons.filter((coupon) => !coupon.ends || coupon.ends >= today).slice(0, 3);
 const showOffers = liveCoupons.length > 0 || Boolean(financing);
 const couponDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+// FAQ: emergency and financing questions show only when the business offers them. Phones show the first five
+// and a "Show all" button (faq.js); without scripts every question shows. The questions go into the structured
+// data too.
+const faqQuestions = questions.filter((item) => (!item.emergency || publicSite.emergency) && (!item.financing || financing));
+const faqPhoneLimit = 5;
+const faqSchema = faqQuestions.length
+    ? [
+          {
+              "@type": "FAQPage",
+              "@id": new URL("/#faq", publicSite.websiteUrl).href,
+              mainEntity: faqQuestions.map((item) => ({
+                  "@type": "Question",
+                  name: item.question,
+                  acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+          },
+      ]
+    : [];
 ---
 
-<Layout critical={[ratingBadgeCss, quoteFormCss, homeCriticalCss]} title={homeSeo.title} description={homeSeo.description}>
+<Layout
+    critical={[ratingBadgeCss, quoteFormCss, homeCriticalCss]}
+    title={homeSeo.title}
+    description={homeSeo.description}
+    schema={faqSchema}
+>
     <section id="hero" class="hero" aria-labelledby="hero-heading">
         <div class="hero__top">
             <Image
@@ -662,6 +687,68 @@ const couponDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numer
             </div>
         </div>
     </section>
+
+    {
+        faqQuestions.length > 0 && (
+            <section id="faq" class="faq" aria-labelledby="faq-heading">
+                <div class="faq__wrapper container">
+                    <div class="faq__head">
+                        <p class="eyebrow">{faqSection.label}</p>
+                        <h2 id="faq-heading" class="faq__title">
+                            {faqSection.title} <span class="marked-text marked-text--line">{faqSection.accent}</span>
+                        </h2>
+                        <p class="faq__intro">{faqSection.intro}</p>
+                    </div>
+                    <div id="faq-list" class="faq__list">
+                        {faqQuestions.map((item, index) => (
+                            <details class="faq__item" open={index === 0}>
+                                <summary class="faq__question">
+                                    <span class="faq__question-text">{item.question}</span>
+                                    <span class="faq__toggle" aria-hidden="true">
+                                        <Icon name="plus" size={18} className="faq__plus" />
+                                        <Icon name="minus" size={18} className="faq__minus" />
+                                    </span>
+                                </summary>
+                                <p class="faq__answer">{item.answer}</p>
+                            </details>
+                        ))}
+                    </div>
+                    {faqQuestions.length > faqPhoneLimit && (
+                        <button
+                            class="btn btn--outline faq__more"
+                            type="button"
+                            aria-controls="faq-list"
+                            aria-expanded="false"
+                            data-faq-limit={faqPhoneLimit}
+                            hidden
+                        >
+                            {faqSection.showAll(faqQuestions.length)}
+                            <Icon name="chevron-down" src="abovethefold" size={18} />
+                        </button>
+                    )}
+                    <div class="faq__contact">
+                        <div class="faq__person">
+                            <Image class="faq__avatar" src={photo("home/office", "FAQ")} alt="" widths={[96]} sizes="48px" />
+                            <p class="faq__person-text">
+                                <span class="faq__person-name">{faqSection.helper.name}</span>
+                                {faqSection.helper.note}
+                            </p>
+                        </div>
+                        <div class="faq__actions">
+                            <a class="btn btn--primary faq__button" href={contactLinks.tel}>
+                                <Icon name="phone" src="abovethefold" size={17} />
+                                {faqSection.call}
+                            </a>
+                            <a class="btn btn--outline faq__button faq__button--text" href={contactLinks.sms}>
+                                <Icon name="message-circle" src="abovethefold" size={17} />
+                                {faqSection.text}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        )
+    }
 
     <Fragment slot="bottom-style">
         <link rel="stylesheet" href={homeStyle} media="print" onload="this.media='all'" />

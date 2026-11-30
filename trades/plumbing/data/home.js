@@ -174,3 +174,20 @@ export const aboutSection = {
     teamAlt: "Five plumbers in matching teal uniforms standing in front of the company van",
     ownerAlt: `${publicSite.owner}, the owner, holding a pipe wrench in the workshop`,
 };
+
+// FAQ: the questions are in questions.js. The person card is whoever answers the phones; their photo is
+// images/home/office.jpg. Phones show the first five questions and a button for the rest.
+export const faqSection = {
+    label: "FAQ",
+    title: "Questions?",
+    accent: "We've got answers.",
+    intro: "Straight answers about prices, timing and guarantees. Anything else, just ask — a real person answers.",
+    helper: {
+        name: "Sarah answers the phones",
+        note: "Texts answered in under 5 minutes",
+    },
+    call: "Call us",
+    text: "Text us",
+    // "Show all 7 questions".
+    showAll: (count) => `Show all ${count} questions`,
+};
