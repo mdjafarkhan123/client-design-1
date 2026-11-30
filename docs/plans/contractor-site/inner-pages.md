@@ -28,7 +28,9 @@ banner, not the homepage hero. Do not copy the homepage's tall open photo with t
 - Phone: breadcrumbs, H1 on two lines, lead, a full-width Call button, the band as 2 × 2, and the start of the next
   section, all on the first screen.
 - Per page, not a new design: no photo (legal, thank-you) gives a solid dark banner; service and town pages add the
-  quote form (still to design); a long title (blog post) wraps to two lines.
+  quote form; a long title (blog post) wraps to two lines. All three drawn 2026-11-30 under "S2 — does it hold on
+  every page?". Open: the form layout, F1 (text left, homepage form card right, overlapping the band) or F2
+  (centred hero, the form as one row inside it, hero 540).
 
 ## 4. Reuse before drawing
 

@@ -18,14 +18,18 @@
   call to action and footer (copied from home)
 - [x] Page hero chosen 2026-11-30: S2 centred subpage banner ([inner-pages.md](../../../../docs/plans/contractor-site/inner-pages.md))
 - [x] S2 put into the About frame 2026-11-30 (hero 440 + green band with rating and facts)
-- [ ] Jafar reviews the desktop page
+- [x] DesignPreference.md checks drawn 2026-11-30 in "Page hero — variants": long blog title (2 lines, still 440),
+  no photo (solid dark, 360), service page with the form as F1 (text left, homepage form right) or F2 (centred, form
+  in one row, hero 540)
+- [ ] Jafar picks F1 or F2 and reviews the About desktop page
 - [ ] Phone 390 frame
 - [ ] Build: components `PageHero`, `WhyUs`, `Reviews` (variant prop), `CallToAction` (approved); `src/pages/about.astro`,
   copy in `trades/plumbing/data/about.js`; inner hero in `pages/inner/critical.css`
 
 ## Next
 
-Ask Jafar to review "About — desktop 1440 · v1" as a whole page; apply his comments, then draw 390.
+Ask Jafar: F1 or F2 for service pages (phone is the same for both: the form stacks under the hero); then his
+comments on "About — desktop 1440 · v1"; apply them, then draw 390.
 
 ## Notes
 
@@ -33,5 +37,5 @@ Ask Jafar to review "About — desktop 1440 · v1" as a whole page; apply his co
 - Generated photos show made-up company names on shirts and signs ("Citywide", "Mike's", "Mark's", "Flores",
   "River City"); placeholders until the client's photos.
 - Placeholder facts a client must confirm: timeline, team names and roles, $2M insurance, workers' comp, BBB since
-  2017, licence expiry.
+  2017, licence expiry; on the hero checks: 312 water heater reviews, "From $189" repair visit, same-day repairs.
 - Review cards in the homepage frame have a fixed 272 px height that clips the first quote; the About copy uses 300.
