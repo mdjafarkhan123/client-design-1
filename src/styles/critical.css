@@ -81,11 +81,11 @@
     --fs-xl: 2.4rem;
     --fs-fluid-md: clamp(2.6rem, 2.08rem + 1.333vw, 4rem);
     --fs-fluid-ml: clamp(3.4rem, 2.583rem + 2.095vw, 5.6rem);
-    --fs-fluid-lg: clamp(3.4rem, 2.286rem + 2.857vw, 6.4rem);
+    --fs-fluid-lg: clamp(3.8rem, 2.834rem + 2.476vw, 6.4rem);
     --fs-fluid-xl: clamp(4.4rem, 2.691rem + 4.381vw, 9rem);
     --fs-accent-md: clamp(2.9rem, 2.269rem + 1.619vw, 4.6rem);
     --fs-accent-ml: clamp(3.8rem, 2.834rem + 2.476vw, 6.4rem);
-    --fs-accent-lg: clamp(3.8rem, 2.537rem + 3.238vw, 7.2rem);
+    --fs-accent-lg: clamp(4.2rem, 3.086rem + 2.857vw, 7.2rem);
     --fs-accent-xl: clamp(4.8rem, 2.869rem + 4.952vw, 10rem);
     --space-3xsm: 4px;
     --space-2xsm: 8px;
@@ -202,11 +202,12 @@ h6 {
     line-height: 1.02;
     overflow-wrap: break-word;
 }
+/* The h1 is larger than every h2 at every width. */
 h1 {
-    font-size: var(--fs-fluid-xl);
+    font-size: var(--fs-fluid-lg);
 }
 h2 {
-    font-size: var(--fs-fluid-lg);
+    font-size: var(--fs-fluid-ml);
 }
 h3 {
     font-size: var(--fs-xl);
@@ -342,10 +343,10 @@ h4 {
     letter-spacing: -0.01em;
 }
 h1 .marked-text {
-    font-size: var(--fs-accent-xl);
+    font-size: var(--fs-accent-lg);
 }
 h2 .marked-text {
-    font-size: var(--fs-accent-lg);
+    font-size: var(--fs-accent-ml);
     color: var(--color-tertiary);
 }
 .skip-link {

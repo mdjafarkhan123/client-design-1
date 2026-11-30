@@ -69,3 +69,5 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   like that ... but not in the session" · Decided: static map; pin animation designed next.
 - 2026-11-30 · (unasked) · Jafar: "in the next session we'll just develop" the homepage, then design and build the
   other pages · Decided: next session builds the homepage.
+- 2026-11-30 · (unasked) · Jafar: "Main h1 hsudl be larger than h2 alwasy" · Decided: phone H1 38px, accent 42px
+  (was 34 / 38, the same as H2); big numbers sharing `--fs-fluid-lg` grow with it.
