@@ -8,7 +8,7 @@ import RatingBadge from "../components/RatingBadge.astro";
 import Icon from "../components/Svg.astro";
 import { photo, video } from "../assets/media";
 import { contactLinks, publicSite } from "../data/client.js";
-import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection, workSection, offersSection, aboutSection, faqSection, tipsSection } from "../trade/data/home.js";
+import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection, workSection, offersSection, aboutSection, faqSection, tipsSection, finalCta } from "../trade/data/home.js";
 import { services } from "../trade/data/services.js";
 import { reviews } from "../trade/data/reviews.js";
 import { beforeAfter, featuredJob, jobPhotos, jobVideos } from "../trade/data/work.js";
@@ -794,6 +794,46 @@ const faqSchema = faqQuestions.length
             </section>
         )
     }
+
+    <section id="call-us" class="cta" aria-labelledby="cta-heading">
+        <div class="cta__media">
+            <Image class="cta__photo" src={photo("home/cta", "Final call to action")} alt="" widths={[480, 800, 1376]} sizes="100vw" />
+        </div>
+        <div class="cta__wrapper container">
+            <h2 id="cta-heading" class="cta__title">
+                {finalCta.title} <span class="marked-text marked-text--line">{finalCta.accent}</span>
+            </h2>
+            <p class="cta__lead">{finalCta.lead}</p>
+            <div class="cta__actions">
+                <a class="btn btn--light cta__button cta__button--call" href={contactLinks.tel}>
+                    <Icon name="phone" src="abovethefold" size={18} />
+                    {finalCta.call}
+                </a>
+                <a class="btn btn--primary cta__button" href={contactLinks.quote}>
+                    {finalCta.quote}
+                    <Icon name="arrow-right" src="abovethefold" size={18} className="cta__arrow" />
+                </a>
+                <a class="btn btn--glass cta__button" href={contactLinks.sms}>
+                    <Icon name="message-circle" src="abovethefold" size={18} />
+                    {finalCta.text}
+                </a>
+            </div>
+            <ul class="cta__proof">
+                <li class="cta__fact">
+                    <Icon name="star-filled" src="abovethefold" size={16} className="cta__star" />
+                    {finalCta.rating}
+                </li>
+                {
+                    finalCta.arrival && (
+                        <li class="cta__fact">
+                            <Icon name="timer" size={16} className="cta__timer" />
+                            {finalCta.arrival}
+                        </li>
+                    )
+                }
+            </ul>
+        </div>
+    </section>
 
     <Fragment slot="bottom-style">
         <link rel="stylesheet" href={homeStyle} media="print" onload="this.media='all'" />

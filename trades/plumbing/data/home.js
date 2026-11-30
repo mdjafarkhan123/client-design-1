@@ -202,3 +202,17 @@ export const tipsSection = {
     // "6 min read".
     readTime: (minutes) => `${minutes} min read`,
 };
+
+// Final call to action: the dark band at the foot of the page, its photo images/home/cta.jpg. The title is
+// written before its accent words, which show on their own line in italics. `arrival` shows only for a business
+// that takes emergency calls.
+export const finalCta = {
+    title: "Plumbing problem right now?",
+    accent: "We can be there today.",
+    lead: "Call, text or book online. A licensed plumber, a flat price before we start, and a 1-year warranty on the work.",
+    call: `Call ${publicSite.contact.phone}`,
+    quote: "Get a free quote",
+    text: "Text us",
+    rating: `${publicSite.rating.value} from ${publicSite.rating.count.toLocaleString("en-US")} ${publicSite.rating.source} reviews`,
+    arrival: publicSite.emergency ? "Average arrival 60 minutes" : "",
+};

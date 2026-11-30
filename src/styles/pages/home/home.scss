@@ -2576,3 +2576,158 @@
         line-height: 1.25;
     }
 }
+
+/*======== Final call to action ========*/
+// Phones: the photo on top fading into the dark band, then heading, buttons (Call full width, quote and text
+// side by side) and the two facts. From 1200px: the photo fills the band behind the text, shaded from the left.
+.cta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-dark);
+    color: #e3ecec;
+}
+.cta__media {
+    position: relative;
+    height: 240px;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgb(12 31 36 / 0%) 30%, var(--color-dark));
+    }
+}
+.cta__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cta__wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding-top: var(--space-2xsm);
+    padding-bottom: var(--space-fluid-lg);
+}
+.cta__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: var(--color-white);
+
+    .marked-text {
+        color: var(--color-tertiary-light);
+    }
+}
+.cta__lead {
+    margin-top: calc(var(--space-xsm) - var(--space-md));
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.cta__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xsm);
+}
+.cta__button {
+    min-height: 50px;
+    padding-inline: var(--space-sm);
+    font-size: var(--fs-sm);
+}
+.cta__button--call {
+    grid-column: 1 / -1;
+
+    .icon {
+        color: var(--color-heading-dark);
+    }
+}
+.cta__arrow {
+    display: none;
+}
+.cta__proof {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-2xsm);
+    line-height: 1.2;
+    color: #cfdcdc;
+}
+.cta__fact {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+}
+.cta__star {
+    color: var(--color-star);
+}
+.cta__timer {
+    color: var(--color-tertiary-light);
+}
+
+@include respond-to(tablet) {
+    .cta__media {
+        height: 360px;
+    }
+    .cta__lead {
+        max-width: 560px;
+        font-size: var(--fs-md);
+        line-height: 1.55;
+    }
+    .cta__actions {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .cta__button {
+        min-height: 54px;
+        padding-inline: var(--space-lg);
+        font-size: var(--fs-base);
+    }
+    .cta__button--call .icon {
+        color: var(--color-primary);
+    }
+    .cta__arrow {
+        display: block;
+    }
+    .cta__proof {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-2xsm) var(--space-md);
+        font-size: var(--fs-xsm);
+        color: #d3dedf;
+    }
+}
+
+@include respond-to(desktop) {
+    .cta {
+        justify-content: center;
+        min-height: 560px;
+    }
+    .cta__media {
+        position: absolute;
+        inset: 0;
+        height: auto;
+
+        &::after {
+            background: linear-gradient(
+                90deg,
+                rgb(12 31 36 / 97%) 0%,
+                rgb(12 31 36 / 90%) 42%,
+                rgb(12 31 36 / 40%) 72%,
+                rgb(12 31 36 / 15%) 100%
+            );
+        }
+    }
+    .cta__wrapper {
+        gap: var(--space-xl);
+        padding-block: var(--space-fluid-xl);
+    }
+    .cta__title {
+        max-width: 720px;
+        line-height: 1.05;
+    }
+    .cta__lead {
+        margin-top: 0;
+    }
+}

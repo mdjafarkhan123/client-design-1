@@ -18,12 +18,13 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 - [x] FAQ: `questions.js` (`emergency`/`financing` flags), `<details>`, FAQPage via Layout `schema`; `faq.js`
   hides past 5 on phones behind "Show all"
 - [x] Tips: `posts.js` (three newest by `date`), photos `images/blog/<slug>.jpg`; cards link to `/blog/<slug>/`
-- [ ] Service areas (after 7b), final CTA
+- [x] Final CTA (`#call-us`): `finalCta` in `home.js`; `timer` icon added to `sprite.svg`
+- [ ] Service areas (after 7b)
 - [ ] Footer to the design (starter footer still shows)
 
 ## Next
 
-Build final CTA (`tcxjK`/`JP14k`), Footer (`v9mmC`/`FRCP9`); Service areas (`ObHcB`/`TX4Cg`) waits for 7b. Phone swipe rows:
+Build the Footer (`v9mmC`/`FRCP9`); Service areas (`ObHcB`/`TX4Cg`) waits for 7b. Phone swipe rows:
 negative-gutter scroll-snap list (see `.work__photos`); give a card `position: relative` when it holds
 `.visually-hidden` text, or it widens the page. Labels use `.eyebrow`; H2 is `title <span class="marked-text">`.
 
@@ -31,7 +32,7 @@ negative-gutter scroll-snap list (see `.work__photos`); give a card `position: r
 
 Playwright headless at 1440, 900 and 390 (`npx astro preview`); section heights within a few px of the design:
 Services 1319/1436, Why 943/1201, How 788/1290, Reviews 871/663 (design 833: the first quote wraps to 5 lines).
-Work 1628/1330, Offers 846/822, About 894/1049 (899/1047), FAQ 927/1131 (918/1138), Tips 854/652 (851/652). Every control tested; FAQ
+Work 1628/1330, Offers 846/822, About 894/1049 (899/1047), FAQ 927/1131 (918/1138), Tips 854/652 (851/652), CTA 560/670 (560/671). Every control tested; FAQ
 also without JavaScript. No sideways page scroll at 390.
 
 ## Notes
