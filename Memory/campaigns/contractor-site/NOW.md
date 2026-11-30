@@ -10,7 +10,7 @@
 `design-images/`.
 
 **Current part:** 7 Homepage build — announcement bar, header, hero, review band, quote form, phone sticky bar,
-Services and Why choose us built 2026-11-30; next How it works ([note](parts/7-homepage-build.md)).
+Services, Why choose us, How it works built 2026-11-30; next Reviews ([note](parts/7-homepage-build.md)).
 Colours the design uses outside the
 tokens go into the section styles as they are built.
 

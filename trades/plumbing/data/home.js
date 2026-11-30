@@ -68,3 +68,40 @@ export const whyUs = {
         role: "Owner · Master plumber",
     },
 };
+
+// How it works: four steps, the first filled in the brand colour. `icon` is a symbol id in public/sprite.svg;
+// `proof` is the short promise under each step.
+export const howItWorks = {
+    label: "How it works",
+    title: "From your call to fixed,",
+    accent: "in four easy steps.",
+    intro: "Here's exactly what happens after you reach out — no surprises on the day, and none on the bill.",
+    book: "Book my visit",
+    call: `Call ${publicSite.contact.phone}`,
+    steps: [
+        {
+            icon: "message-circle",
+            title: "Tell us what's wrong",
+            text: "Call, text a photo or book online. We confirm your arrival window within minutes.",
+            proof: "Replies in under 5 minutes",
+        },
+        {
+            icon: "clipboard-check",
+            title: "Get a flat price first",
+            text: "Your plumber finds the cause and quotes one fixed price. Nothing starts until you say yes.",
+            proof: "Price agreed before any work",
+        },
+        {
+            icon: "wrench",
+            title: "We fix it and clean up",
+            text: "Most repairs are done in a single visit, with shoe covers on and the mess taken away.",
+            proof: "Most jobs finished in one visit",
+        },
+        {
+            icon: "shield-check",
+            title: "Pay when it's done",
+            text: "Card, cash or monthly payments. Job photos and your warranty arrive by text.",
+            proof: "1-year labor warranty",
+        },
+    ],
+};

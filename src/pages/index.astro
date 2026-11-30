@@ -8,7 +8,7 @@ import RatingBadge from "../components/RatingBadge.astro";
 import Icon from "../components/Svg.astro";
 import { photo } from "../assets/media";
 import { contactLinks, publicSite } from "../data/client.js";
-import { homeSeo, hero, proofLogos, servicesSection, whyUs } from "../trade/data/home.js";
+import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks } from "../trade/data/home.js";
 import { services } from "../trade/data/services.js";
 import homeCriticalCss from "../styles/pages/home/critical.css?raw";
 import quoteFormCss from "../styles/pages/sections/critical/quote-form.css?raw";
@@ -157,7 +157,7 @@ const cardServices = services.filter((service) => !service.emergency);
             <div class="why__head">
                 <p class="eyebrow">{whyUs.label}</p>
                 <h2 id="why-heading" class="why__title">
-                    {whyUs.title} <span class="marked-text">{whyUs.accent}</span>
+                    {whyUs.title} <span class="marked-text marked-text--line">{whyUs.accent}</span>
                 </h2>
                 <p class="why__intro">{whyUs.intro}</p>
             </div>
@@ -205,6 +205,52 @@ const cardServices = services.filter((service) => !service.emergency);
                 {whyUs.cta}
                 <Icon name="arrow-right" src="abovethefold" size={17} />
             </a>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how" aria-labelledby="how-heading">
+        <div class="how__wrapper container">
+            <div class="how__head">
+                <p class="eyebrow how__label">{howItWorks.label}</p>
+                <h2 id="how-heading" class="how__title">
+                    {howItWorks.title} <span class="marked-text marked-text--line">{howItWorks.accent}</span>
+                </h2>
+                <p class="how__intro">{howItWorks.intro}</p>
+            </div>
+            <div class="how__actions">
+                <a class="btn btn--primary how__button" href={contactLinks.quote}>
+                    {howItWorks.book}
+                    <Icon name="arrow-right" src="abovethefold" size={18} />
+                </a>
+                <a class="btn btn--outline how__button how__button--call" href={contactLinks.tel}>
+                    <Icon name="phone" src="abovethefold" size={18} />
+                    {howItWorks.call}
+                </a>
+            </div>
+            <ol class="how__steps">
+                {
+                    howItWorks.steps.map((step, index) => (
+                        <li class="how__step">
+                            <span class="how__number" aria-hidden="true">
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <div class="how__top">
+                                <span class="how__icon">
+                                    <Icon name={step.icon} size={22} />
+                                </span>
+                                <div class="how__text">
+                                    <h3 class="how__step-title">{step.title}</h3>
+                                    <p class="how__step-desc">{step.text}</p>
+                                </div>
+                            </div>
+                            <p class="how__proof">
+                                <Icon name="circle-check" size={16} className="how__check" />
+                                {step.proof}
+                            </p>
+                        </li>
+                    ))
+                }
+            </ol>
         </div>
     </section>
 

@@ -341,11 +341,6 @@
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.08;
-
-    // The accent words always start their own line.
-    .marked-text {
-        display: block;
-    }
 }
 .why__intro {
     font-size: var(--fs-sm);
@@ -575,5 +570,239 @@
     .why__cta {
         grid-area: cta;
         justify-self: start;
+    }
+}
+
+/*======== How it works ========*/
+// Phones: heading, the four steps stacked, the book button. From 768px: two steps a row and the call button too.
+// From 1200px: label and heading left, intro and buttons right, then the four steps in one row.
+.how {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.how__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.how__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.how__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.how__actions {
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xsm);
+}
+.how__button {
+    flex: 1;
+    min-height: 50px;
+    font-size: var(--fs-sm);
+}
+// The phone sticky bar already carries the call button on phones.
+.how__button--call {
+    display: none;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+
+    .icon {
+        color: var(--color-heading-dark);
+    }
+
+    &:hover {
+        border-color: var(--color-primary);
+    }
+}
+
+.how__steps {
+    display: grid;
+    gap: var(--space-xsm);
+}
+.how__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xsm);
+    padding: var(--space-md);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.how__number {
+    position: absolute;
+    top: 10px;
+    right: var(--space-md);
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-lg);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: color-mix(in srgb, var(--color-dark) 6%, transparent);
+}
+.how__top,
+.how__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.how__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--round-md);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+
+    .icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+.how__step-title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.0125em;
+    line-height: 1.25;
+}
+.how__step-desc {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+}
+.how__proof {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    padding-top: var(--space-3xsm);
+    font-size: var(--fs-2xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.how__check {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--color-success);
+}
+
+// The first step is filled in the brand colour.
+.how__step:first-child {
+    background-color: var(--color-primary);
+    color: color-mix(in srgb, var(--color-white) 85%, transparent);
+
+    .how__number {
+        color: color-mix(in srgb, var(--color-white) 15%, transparent);
+    }
+    .how__step-title,
+    .how__proof {
+        color: var(--color-white);
+    }
+    .how__proof {
+        border-color: color-mix(in srgb, var(--color-white) 20%, transparent);
+    }
+    .how__check {
+        color: #7fe3cf;
+    }
+}
+
+@include respond-to(tablet) {
+    .how__head {
+        max-width: 600px;
+        gap: var(--space-md);
+    }
+    .how__intro {
+        font-size: var(--fs-md);
+    }
+    .how__button {
+        flex: none;
+        min-height: 52px;
+    }
+    .how__button--call {
+        display: inline-flex;
+    }
+    .how__steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg);
+    }
+    .how__step {
+        min-height: 320px;
+        gap: var(--space-lg);
+        padding: var(--space-xl);
+    }
+    .how__number {
+        top: var(--space-sm);
+    }
+    .how__top {
+        gap: var(--space-md);
+    }
+    .how__icon {
+        width: 48px;
+        height: 48px;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .how__step-title {
+        font-size: var(--fs-xl);
+        line-height: 1.2;
+    }
+    .how__step-desc {
+        font-size: var(--fs-sm);
+        line-height: 1.55;
+    }
+    .how__proof {
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--color-border);
+        font-size: var(--fs-xsm);
+    }
+    .how__check {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@include respond-to(desktop) {
+    // The head's three parts join this grid: label over heading on the left, intro over buttons on the right.
+    .how__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 440px;
+        grid-template-areas:
+            "label ."
+            "title intro"
+            "title actions"
+            "steps steps";
+        gap: var(--space-md) var(--space-fluid-xl);
+    }
+    .how__head {
+        display: contents;
+    }
+    .how__label {
+        grid-area: label;
+    }
+    .how__title {
+        grid-area: title;
+        align-self: end;
+    }
+    .how__intro {
+        grid-area: intro;
+    }
+    .how__actions {
+        grid-area: actions;
+        align-self: end;
+    }
+    .how__steps {
+        grid-area: steps;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: calc(var(--space-fluid-lg) - var(--space-md));
     }
 }
