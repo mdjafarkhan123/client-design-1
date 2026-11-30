@@ -126,10 +126,40 @@ export const ratingBadge = {
 };
 
 /* ============================ Footer ============================ */
+// The link groups take the services and towns from the menus above; Service areas lists the first `areaCount`
+// towns, then a link to them all. The sitemap link shows on a client's site only (demos have no sitemap).
 export const footer = {
     label: "Site footer",
     navLabel: "Footer navigation",
+    about: `Family-owned plumbers serving ${publicSite.areaName} since ${publicSite.foundingYear}. ${publicSite.license}${
+        publicSite.licenseNumber ? `, license #${publicSite.licenseNumber}` : ""
+    }.`,
+    ratingsLabel: "Our ratings",
+    socialLabel: "Follow us",
+    // The name read for each social link in client.js.
+    socialNames: { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google" },
+    servicesHeading: "Services",
+    areasHeading: "Service areas",
+    areaCount: 5,
+    allAreas: "All areas",
+    companyHeading: "Company",
+    company: [
+        { label: "About us", href: "/about/" },
+        { label: "Reviews", href: "/reviews/" },
+        { label: "Our work", href: "/our-work/" },
+        { label: "Offers & financing", href: "/offers/" },
+        { label: "Blog", href: "/blog/" },
+        { label: "Contact", href: "/contact/" },
+    ],
     contactHeading: "Contact",
-    hoursHeading: "Hours",
+    text: `Text ${contact.phone}`,
+    hours: `Office ${publicSite.hours.days} ${publicSite.hours.range}${emergency ? " · Emergencies 24/7" : ""}`,
+    legalLabel: "Legal",
+    legal: [
+        { label: "Privacy", href: "/privacy/" },
+        { label: "Terms", href: "/terms/" },
+        { label: "Accessibility", href: "/accessibility/" },
+        ...(process.env.DEMO_URL ? [] : [{ label: "Sitemap", href: "/sitemap-index.xml" }]),
+    ],
     copyright: `© ${new Date().getFullYear()} ${publicSite.name}. All rights reserved.`,
 };

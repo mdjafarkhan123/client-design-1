@@ -67,13 +67,19 @@ export const facts = {
         // The business's reviews on that site ("Read them all"). "" links to the site's /reviews/ page.
         url: "",
     },
+    // Scores on other review sites and listings, shown as badges in the footer after the rating above. `icon` is a
+    // symbol id in public/sprite.svg ("" shows a star); `url` links the badge ("" leaves it plain text).
+    otherRatings: [
+        { source: "Yelp", value: "4.8", icon: "", url: "" },
+        { source: "BBB", value: "A+", icon: "badge-check", url: "" },
+    ],
     // Where form leads are sent (Jafar's CRM webhook). Connected later.
     leadWebhookUrl: "",
     // Leave a link "" and it is not rendered.
     social: {
-        facebook: "",
-        instagram: "",
-        youtube: "",
+        facebook: "https://www.facebook.com/example",
+        instagram: "https://www.instagram.com/example",
+        youtube: "https://www.youtube.com/@example",
         google: "",
     },
     license: `Licensed & insured in ${state}`,

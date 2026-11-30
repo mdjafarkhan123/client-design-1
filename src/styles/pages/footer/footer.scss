@@ -1,60 +1,340 @@
 @use "../../utils" as *;
 
-// Starter footer layout; restyle it to the new design.
+// Phones: brand, about line, contact details, the link groups as open-and-close rows (footer.js), social links,
+// then legal links and copyright. The review badges show from 768px.
+// From 768px: brand and contact side by side, the link groups as three columns.
+// From 1200px: brand column, three link columns and contact in one row; copyright and legal links below.
 .footer {
-    padding-block: var(--space-fluid-xl) var(--space-xl);
-    background-color: var(--color-dark);
-    color: var(--color-text-white);
-
-    &__wrapper {
-        display: grid;
-        gap: var(--space-xl);
-
-        @include respond-to("tablet") {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        @include respond-to("desktop") {
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-        }
+    padding-block: var(--space-3xl);
+    background-color: #08171b;
+    color: #a9bdbd;
+}
+.footer__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+// The logo mark keeps the brand colour on the dark footer.
+.footer__brand {
+    .logo__bg {
+        fill: var(--color-primary);
     }
-
-    &__brand,
-    &__contact,
-    &__hours {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2xsm);
-    }
-
-    &__list,
-    &__social {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2xsm);
-    }
-
-    &__heading {
-        font-weight: 600;
+    .logo__icon {
         color: var(--color-white);
     }
-
-    &__link {
-        color: inherit;
-
-        &:hover {
-            color: var(--color-white);
-        }
+    .brand__subtitle {
+        color: #a9bdbd;
     }
+}
+.footer__about {
+    font-size: var(--fs-xsm);
+    line-height: 1.6;
+}
 
-    &__address {
+.footer__ratings {
+    display: none;
+}
+.footer__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    padding: var(--space-2xsm) var(--space-xsm);
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: var(--round-pill);
+    font-size: var(--fs-2xsm);
+    line-height: 1.2;
+    color: var(--color-text-white);
+}
+a.footer__rating:hover {
+    border-color: rgb(255 255 255 / 40%);
+}
+.footer__rating-icon {
+    color: var(--color-star);
+}
+.footer__rating-icon--badge {
+    color: var(--color-tertiary-light);
+}
+.footer__score {
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.footer__heading {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+.footer__nav {
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+.footer__group {
+    border-top: 1px solid rgb(255 255 255 / 12%);
+}
+.footer__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+}
+.footer__plus {
+    color: #a9bdbd;
+    transition: transform var(--transition);
+}
+.footer__group[open] .footer__plus {
+    transform: rotate(45deg);
+}
+.footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-md);
+}
+.footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-xsm);
+    line-height: 1.3;
+    color: var(--color-text-white);
+    transition: color var(--transition);
+
+    &:hover {
+        color: var(--color-white);
+    }
+}
+
+// The heading shows from 768px; on phones the details stand on their own under the about line.
+.footer__contact-heading {
+    display: none;
+}
+.footer__contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.footer__contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-xsm);
+    line-height: 1.3;
+    color: var(--color-white);
+
+    .icon {
+        flex: none;
+        color: var(--color-tertiary-light);
+    }
+    address {
         font-style: normal;
     }
+}
+a.footer__contact-item:hover {
+    color: var(--color-tertiary-light);
+}
+.footer__contact-item--phone {
+    font-weight: 600;
+}
 
-    &__copyright {
-        grid-column: 1 / -1;
-        padding-top: var(--space-lg);
-        border-top: 1px solid var(--color-border-light);
+.footer__social {
+    display: flex;
+    gap: var(--space-xsm);
+}
+.footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 50%;
+    color: var(--color-white);
+    transition: border-color var(--transition);
+
+    .icon {
+        width: 17px;
+        height: 17px;
+    }
+    &:hover {
+        border-color: var(--color-tertiary-light);
+    }
+}
+
+.footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.footer__copyright {
+    order: 1;
+    font-size: var(--fs-3xsm);
+    line-height: 1.3;
+    color: #7f9696;
+}
+.footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xsm) var(--space-md);
+}
+.footer__legal-link {
+    font-size: var(--fs-2xsm);
+    line-height: 1.2;
+    color: #a9bdbd;
+    transition: color var(--transition);
+
+    &:hover {
+        color: var(--color-white);
+    }
+}
+
+@include respond-to(tablet) {
+    .footer {
+        padding-block: var(--space-fluid-2xl) var(--space-2xl);
+        color: var(--color-text-white);
+    }
+    .footer__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "brand contact"
+            "about contact"
+            "ratings contact"
+            "social contact"
+            "nav nav"
+            "bottom bottom";
+        gap: var(--space-md) var(--space-fluid-lg);
+    }
+    .footer__brand {
+        grid-area: brand;
+
+        .brand__subtitle {
+            color: var(--color-text-white);
+        }
+    }
+    .footer__about {
+        grid-area: about;
+        font-size: var(--fs-sm);
+    }
+    .footer__ratings {
+        grid-area: ratings;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xsm);
+    }
+    .footer__social {
+        grid-area: social;
+    }
+    .footer__social-link {
+        border-color: rgb(255 255 255 / 15%);
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+    }
+    .footer__heading {
         font-size: var(--fs-xsm);
+    }
+    // Every group shows as a column; footer.js keeps them open.
+    .footer__nav {
+        grid-area: nav;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-fluid-lg);
+        margin-top: var(--space-md);
+        border-bottom: 0;
+    }
+    .footer__group {
+        border-top: 0;
+    }
+    .footer__summary {
+        min-height: 0;
+        margin-bottom: var(--space-sm);
+        cursor: default;
+    }
+    .footer__plus {
+        display: none;
+    }
+    .footer__links {
+        gap: var(--space-sm);
+        padding-bottom: 0;
+    }
+    .footer__link {
+        font-size: var(--fs-sm);
+    }
+    .footer__contact {
+        grid-area: contact;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    .footer__contact-heading {
+        display: block;
+    }
+    .footer__contact-list {
+        gap: var(--space-sm);
+    }
+    .footer__contact-item {
+        align-items: flex-start;
+        font-size: var(--fs-sm);
+        line-height: 1.3;
+        color: var(--color-text-white);
+
+        .icon {
+            margin-top: 1px;
+        }
+    }
+    .footer__contact-item--phone {
+        color: var(--color-white);
+    }
+    .footer__bottom {
+        grid-area: bottom;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-xsm) var(--space-lg);
+        margin-top: calc(var(--space-fluid-lg) - var(--space-md));
+        padding-top: var(--space-lg);
+        border-top: 1px solid rgb(255 255 255 / 10%);
+    }
+    .footer__copyright {
+        order: 0;
+        font-size: var(--fs-xsm);
+        color: #8fa3a6;
+    }
+    .footer__legal {
+        gap: var(--space-xsm) var(--space-lg);
+    }
+    .footer__legal-link {
+        font-size: var(--fs-xsm);
+        color: #8fa3a6;
+    }
+}
+
+@include respond-to(desktop) {
+    // 340 · three 139px link columns · 290, with the section gap between them.
+    .footer__wrapper {
+        grid-template-columns: minmax(0, 340fr) minmax(0, 513fr) minmax(0, 290fr);
+        grid-template-rows: auto auto auto 1fr auto;
+        grid-template-areas:
+            "brand nav contact"
+            "about nav contact"
+            "ratings nav contact"
+            "social nav contact"
+            "bottom bottom bottom";
+        gap: var(--space-md) var(--space-fluid-lg);
+    }
+    .footer__social {
+        align-self: end;
+    }
+    .footer__nav {
+        margin-top: 0;
     }
 }

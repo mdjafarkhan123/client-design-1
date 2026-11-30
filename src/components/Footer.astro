@@ -1,6 +1,7 @@
 ---
-// Starter footer: brand, menu, contact and hours, social links and the copyright line.
-// Restyle and extend it to the new design. Styles: styles/pages/footer/footer.scss.
+// Site footer: brand, about line, review badges and social links; Services, Service areas and Company link groups
+// (open-and-close groups on phones, footer.js); contact details; legal links and copyright.
+// Styles: styles/pages/footer/footer.scss.
 // After it, the phone sticky bar (Call · Text · Free quote), fixed to the bottom of the screen below 1200px;
 // its styles are in critical.css and stickybar.js hides it while the hero call button or a quote form shows.
 import Brand from "./Brand.astro";
@@ -8,50 +9,128 @@ import Icon from "./Svg.astro";
 import { contactLinks, publicSite } from "../data/client.js";
 import { footer, navigation, stickyBar } from "../trade/data/site.js";
 
+const { rating, otherRatings = [], address } = publicSite;
+const ratings = [{ source: rating.source, value: String(rating.value), icon: "", url: rating.url }, ...otherRatings];
 const social = Object.entries(publicSite.social).filter(([, href]) => href);
+// Social icons are in sprite.svg by network name; Google's "G" is in the above-the-fold sprite.
+const socialIcon = (name: string) => (name === "google" ? { name: "google-g", src: "abovethefold" } : { name, src: "sprite" });
+const [servicesMenu, areasMenu] = navigation.items;
+const groups = [
+    { id: "services", heading: footer.servicesHeading, links: servicesMenu.children },
+    {
+        id: "areas",
+        heading: footer.areasHeading,
+        links: [...areasMenu.children.slice(0, footer.areaCount), { label: footer.allAreas, href: areasMenu.href, all: true }],
+    },
+    { id: "company", heading: footer.companyHeading, links: footer.company },
+];
 ---
 
 <footer class="footer" aria-label={footer.label}>
     <div class="footer__wrapper container">
         <div class="footer__brand">
             <Brand tone="light" />
-            <p class="footer__license">{publicSite.license}</p>
         </div>
+        <p class="footer__about">{footer.about}</p>
+
+        <ul class="footer__ratings" aria-label={footer.ratingsLabel}>
+            {
+                ratings.map((badge) => {
+                    const Tag = badge.url ? "a" : "span";
+                    return (
+                        <li>
+                            <Tag
+                                class="footer__rating"
+                                href={badge.url || undefined}
+                                target={badge.url ? "_blank" : undefined}
+                                rel={badge.url ? "noopener noreferrer" : undefined}
+                            >
+                                {badge.icon ? (
+                                    <Icon name={badge.icon} size={14} className="footer__rating-icon footer__rating-icon--badge" />
+                                ) : (
+                                    <Icon name="star-filled" src="abovethefold" size={14} className="footer__rating-icon" />
+                                )}
+                                <span class="footer__score">{badge.value}</span>
+                                {badge.source}
+                            </Tag>
+                        </li>
+                    );
+                })
+            }
+        </ul>
 
         <nav class="footer__nav" aria-label={footer.navLabel}>
-            <ul class="footer__list">
-                {
-                    navigation.items.map((item) => (
-                        <li>
-                            <a class="footer__link" href={item.href}>{item.label}</a>
-                        </li>
-                    ))
-                }
-            </ul>
+            {
+                groups.map((group) => (
+                    <details class="footer__group" open>
+                        <summary class="footer__heading footer__summary">
+                            {group.heading}
+                            <Icon name="plus" size={18} className="footer__plus" />
+                        </summary>
+                        <ul class="footer__links">
+                            {group.links.map((link) => (
+                                <li>
+                                    <a class="footer__link" href={link.href}>
+                                        {link.label}
+                                        {link.all && <Icon name="arrow-right" src="abovethefold" size={14} />}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                ))
+            }
         </nav>
 
         <div class="footer__contact">
-            <p class="footer__heading">{footer.contactHeading}</p>
-            <a class="footer__link" href={contactLinks.tel}>{publicSite.contact.phone}</a>
-            <a class="footer__link" href={contactLinks.mail}>{publicSite.contact.email}</a>
-            <address class="footer__address">
-                {publicSite.address.street}, {publicSite.address.locality}, {publicSite.address.region}
-                {" "}{publicSite.address.postalCode}
-            </address>
-        </div>
-
-        <div class="footer__hours">
-            <p class="footer__heading">{footer.hoursHeading}</p>
-            <p>{publicSite.hours.label}</p>
+            <p class="footer__heading footer__contact-heading">{footer.contactHeading}</p>
+            <ul class="footer__contact-list">
+                <li>
+                    <a class="footer__contact-item footer__contact-item--phone" href={contactLinks.tel}>
+                        <Icon name="phone" src="abovethefold" size={16} />
+                        {publicSite.contact.phone}
+                    </a>
+                </li>
+                <li>
+                    <a class="footer__contact-item" href={contactLinks.sms}>
+                        <Icon name="message-circle" src="abovethefold" size={16} />
+                        {footer.text}
+                    </a>
+                </li>
+                <li>
+                    <a class="footer__contact-item" href={contactLinks.mail}>
+                        <Icon name="mail" size={16} />
+                        {publicSite.contact.email}
+                    </a>
+                </li>
+                <li>
+                    <a class="footer__contact-item" href={contactLinks.directions} target="_blank" rel="noopener noreferrer">
+                        <Icon name="map-pin" src="abovethefold" size={16} />
+                        <address>
+                            {address.street}, {address.locality}, {address.region} {address.postalCode}
+                        </address>
+                    </a>
+                </li>
+                <li class="footer__contact-item">
+                    <Icon name="clock-3" src="abovethefold" size={16} />
+                    {footer.hours}
+                </li>
+            </ul>
         </div>
 
         {
             social.length > 0 && (
-                <ul class="footer__social">
+                <ul class="footer__social" aria-label={footer.socialLabel}>
                     {social.map(([name, href]) => (
                         <li>
-                            <a class="footer__link" href={href} target="_blank" rel="noopener noreferrer">
-                                {name}
+                            <a
+                                class="footer__social-link"
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={footer.socialNames[name] ?? name}
+                            >
+                                <Icon {...socialIcon(name)} size={18} />
                             </a>
                         </li>
                     ))}
@@ -59,7 +138,20 @@ const social = Object.entries(publicSite.social).filter(([, href]) => href);
             )
         }
 
-        <p class="footer__copyright">{footer.copyright}</p>
+        <div class="footer__bottom">
+            <p class="footer__copyright">{footer.copyright}</p>
+            <ul class="footer__legal" aria-label={footer.legalLabel}>
+                {
+                    footer.legal.map((link) => (
+                        <li>
+                            <a class="footer__legal-link" href={link.href}>
+                                {link.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
     </div>
 </footer>
 

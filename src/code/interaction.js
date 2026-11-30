@@ -82,6 +82,7 @@ const SECTION_MODULES = {
     ".work": () => import("./modules/work.js"),
     ".offers": () => import("./modules/offers.js"),
     ".faq": () => import("./modules/faq.js"),
+    ".footer": () => import("./modules/footer.js"),
 };
 
 const sectionObserver = new IntersectionObserver(

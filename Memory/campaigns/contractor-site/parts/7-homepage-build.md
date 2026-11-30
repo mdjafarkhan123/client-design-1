@@ -14,17 +14,15 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 - [x] Our work: `work.js` data and module; placeholder clips made from the posters with ffmpeg
 - [x] Offers: `offers.js` data; "Claim offer" fills the form's hidden `offer` field and chip (`offers.js` module,
   `?offer=<id>`). Fixed: the hero headline block covered the form's top on desktop (wrapper `z-index: 2`)
-- [x] About: years from `foundingYear`, `licenseNumber` in `client.js`
-- [x] FAQ: `questions.js` (`emergency`/`financing` flags), `<details>`, FAQPage via Layout `schema`; `faq.js`
-  hides past 5 on phones behind "Show all"
-- [x] Tips: `posts.js` (three newest by `date`), photos `images/blog/<slug>.jpg`; cards link to `/blog/<slug>/`
-- [x] Final CTA (`#call-us`): `finalCta` in `home.js`; `timer` icon added to `sprite.svg`
+- [x] About, FAQ (`questions.js`, `faq.js`, FAQPage schema), Tips (`posts.js`), final CTA (`#call-us`)
 - [ ] Service areas (after 7b)
-- [ ] Footer to the design (starter footer still shows)
+- [~] Footer built (`footer.js` closes groups on phones; `otherRatings`, placeholder socials in `client.js`);
+  1440 is 568 tall vs 500 drawn
 
 ## Next
 
-Build the Footer (`v9mmC`/`FRCP9`); Service areas (`ObHcB`/`TX4Cg`) waits for 7b. Phone swipe rows:
+Fit the Footer to `v9mmC`/`FRCP9` at 1440: link pitch 34px (ours ~40: line-height), badges on one
+row (smaller padding), "Emergency plumbing" fits 139px; then Jafar reviews the page. Service areas (`ObHcB`/`TX4Cg`) waits for 7b. Phone swipe rows:
 negative-gutter scroll-snap list (see `.work__photos`); give a card `position: relative` when it holds
 `.visually-hidden` text, or it widens the page. Labels use `.eyebrow`; H2 is `title <span class="marked-text">`.
 
