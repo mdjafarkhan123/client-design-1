@@ -16,13 +16,12 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
   `?offer=<id>`). Fixed: the hero headline block covered the form's top on desktop (wrapper `z-index: 2`)
 - [x] About, FAQ (`questions.js`, `faq.js`, FAQPage schema), Tips (`posts.js`), final CTA (`#call-us`)
 - [ ] Service areas (after 7b)
-- [~] Footer built (`footer.js` closes groups on phones; `otherRatings`, placeholder socials in `client.js`);
-  1440 is 568 tall vs 500 drawn
+- [x] Footer (`footer.js` closes groups on phones; `otherRatings`, placeholder socials in `client.js`); fitted
+  2026-11-30: 1440 is 501 tall vs 500 drawn (logo block 51 vs 46); phone order contact → groups as drawn
 
 ## Next
 
-Fit the Footer to `v9mmC`/`FRCP9` at 1440: link pitch 34px (ours ~40: line-height), badges on one
-row (smaller padding), "Emergency plumbing" fits 139px; then Jafar reviews the page. Service areas (`ObHcB`/`TX4Cg`) waits for 7b. Phone swipe rows:
+Jafar reviews the homepage at 1440, then 390. Service areas (`ObHcB`/`TX4Cg`) waits for 7b. Phone swipe rows:
 negative-gutter scroll-snap list (see `.work__photos`); give a card `position: relative` when it holds
 `.visually-hidden` text, or it widens the page. Labels use `.eyebrow`; H2 is `title <span class="marked-text">`.
 
@@ -30,8 +29,8 @@ negative-gutter scroll-snap list (see `.work__photos`); give a card `position: r
 
 Playwright headless at 1440, 900 and 390 (`npx astro preview`); section heights within a few px of the design:
 Services 1319/1436, Why 943/1201, How 788/1290, Reviews 871/663 (design 833: the first quote wraps to 5 lines).
-Work 1628/1330, Offers 846/822, About 894/1049 (899/1047), FAQ 927/1131 (918/1138), Tips 854/652 (851/652), CTA 560/670 (560/671). Every control tested; FAQ
-also without JavaScript. No sideways page scroll at 390.
+Work 1628/1330, Offers 846/822, About 894/1049, FAQ 927/1131, Tips 854/652, CTA 560/670, Footer 501/746.
+Every control tested; FAQ also without JavaScript. No sideways page scroll at 390.
 
 ## Notes
 
@@ -43,5 +42,6 @@ also without JavaScript. No sideways page scroll at 390.
 - Reviews show the month and year ("Nov 2026"), not "3 days ago" as drawn: a static build would let a relative
   date go stale. Reviews 5–6 (Carlos M., Linda W.) are placeholders added to reach the plan's six cards.
   "Read them all" goes to `rating.url` in `client.js`, or `/reviews/` (part 10) while it is empty.
+- Footer links don't wrap from 1200px, as drawn. At 390 the licence number breaks at its hyphen.
 - About and FAQ are both white and touch until Service areas sits between them.
 - The dropdown panels and the phone menu are not in `design.pen`; they use the card style of the form.
