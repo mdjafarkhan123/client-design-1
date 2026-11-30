@@ -14,7 +14,7 @@
 | 7b Real map | `homepage.md` § Still open, `meeting-notes.md` 2026-11-30 | provider chosen with Jafar; markers and their animation redrawn for the real map in `design.pen`; built as the `.areas` section module (`interaction.js`), `pin` x/y in `areas.js` becoming coordinates | 7 | Jafar approves; no first-screen cost; photo shows without JavaScript | Redirected 2026-11-30 to a real map; waits for the questions in `NOW.md`. Still-pin storyboard frame "Service areas — pin animation (7b)" reusable for timing |
 | 8 Service page | `site-pages.md` | design, then build, of `/services/` and one page per service | 7 | Jafar approves; every service in data has its page | Not started |
 | 9 Town page | `site-pages.md` | design, then build, of `/areas/` and one page per town | 7 | Jafar approves; every town in data has its page | Not started |
-| 10 About, reviews, our work | `site-pages.md` | three pages, designed then built | 7 | Jafar approves each | About desktop drawn 2026-11-30, waits for Jafar's review; [note](parts/10-about.md) |
+| 10 About, reviews, our work | `site-pages.md` | three pages, designed then built | 7 | Jafar approves each | About desktop redrawn 2026-11-30 after section plan, waits for review; [note](parts/10-about.md) |
 | 11 Offers, contact, thank-you | `site-pages.md`, `getting-leads.md` | three pages, designed then built | 7 | form lands on thank-you; Jafar approves | Not started |
 | 12 Blog | `site-pages.md` | blog list and post template with 3 posts | 7 | Jafar approves | Not started |
 | 13 Legal and 404 | `site-pages.md` | privacy, terms, accessibility, 404 | 7 | pages build and read well | Not started |

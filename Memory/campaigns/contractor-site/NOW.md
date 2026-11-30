@@ -8,7 +8,7 @@
 **Done in design:** homepage at 1440 and 390 in `design.pen` ("Home — desktop 1440 · review v3 (open hero)",
 "Home — mobile 390 · v3"); frame "Design system — tokens".
 
-**Current part:** 10 About — desktop drawn (`design.pen` "About — desktop 1440 · v1"); waits for Jafar's
+**Current part:** 10 About — desktop redrawn 2026-11-30 (`design.pen` "About — desktop 1440 · v1"); waits for
 review ([note](parts/10-about.md)). Homepage build accepted ("good building", 2026-11-30).
 
 **Also waiting:** 7b real map (roadmap). Ask Jafar, word for word:

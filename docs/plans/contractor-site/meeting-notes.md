@@ -79,3 +79,9 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   script; the map photo stays as its placeholder. Open: map provider; what "multi-location" covers.
 - 2026-11-30 · (unasked) · Jafar: "good building.. now we need to move forward. WE have to desing rest of the pages.
   we can start with About page design" · Decided: homepage build accepted; inner-page design starts with About.
+- 2026-11-30 · (unasked) · Jafar: "instead of creating separate testimonial section, we can reuse the home testimonial
+  section ... variant is allowed but component is the same" · Decided: inner pages reuse homepage sections, with
+  colour variants where neighbours would clash.
+- 2026-11-30 · About sections and the components PageHero, WhyUs, Reviews, CallToAction? · Jafar: "continue" ·
+  Decided: About = hero, Our story, Why choose us, Meet the team, Licensed & insured, Reviews (light), final call to
+  action; community, FAQ and service areas left out.

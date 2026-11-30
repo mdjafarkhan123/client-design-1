@@ -1,33 +1,34 @@
 # 10 — About page
 
-**Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `site-pages.md`,
-`design-system.md`
+**Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `site-pages.md`
+(§ About, § Reusing homepage sections), `design-system.md`
 **Stage:** Design
 **Code:** `main`
 **Done when:** Jafar approves the About page at 1440 and 390, then it is built and both builds pass
-**Read next:** `design.pen` frame "About — desktop 1440 · v1" (`tunIG`), at x 5510 right of the phone homepage
+**Read next:** `design.pen` frame "About — desktop 1440 · v1" (`vptPh`), at x 5510 right of the phone homepage
 
 ## Steps
 
-- [x] Desktop 1440 drawn 2026-11-30: header (About in teal), photo hero with breadcrumbs and a stats strip, Our
-  story (owner photo, letter, signature, 2015–2026 timeline), Six promises (background), Meet the team (4 people),
-  Licensed & insured (dark, 4 credentials, "Verify our license"), Reviews naming the plumber, In the community,
-  final call to action and footer copied from the homepage
+- [x] Section list and reuse agreed 2026-11-30 (Jafar deleted the earlier v1 and asked to plan sections first)
+- [x] Desktop 1440 redrawn 2026-11-30: header (About in teal); page hero (team photo `about-0`, breadcrumbs, 3
+  chips, Call / Get a free quote / Text, stats strip); Our story (owner `about-1`, letter, signature, 2015–2026
+  timeline); Why choose us (copied from home); Meet the team (`about-3/4/5/2`, "ask for them by name" row);
+  Licensed & insured (dark, 4 credentials, Verify our license); Reviews (copied from home, light variant); final
+  call to action and footer (copied from home)
 - [ ] Jafar reviews the desktop page
 - [ ] Phone 390 frame
-- [ ] Build: `src/pages/about.astro`, copy in `trades/plumbing/data/about.js`; the inner hero and breadcrumbs go in
-  `pages/inner/critical.css` (shared with later inner pages)
+- [ ] Build: components `PageHero`, `WhyUs`, `Reviews` (variant prop), `CallToAction` (approved); `src/pages/about.astro`,
+  copy in `trades/plumbing/data/about.js`; inner hero in `pages/inner/critical.css`
 
 ## Next
 
-Ask Jafar to review "About — desktop 1440 · v1" as a whole page; apply his comments to that frame, then draw 390.
+Ask Jafar to review "About — desktop 1440 · v1" as a whole page; apply his comments, then draw 390.
 
 ## Notes
 
-- Sections that a trade may lack (community, timeline, credentials it does not hold) must render nothing when their
-  data is empty, as the core requires; check this when building.
-- Generated photos show made-up company names on shirts and signs ("Citywide", "Flores", "A-1"); placeholders only,
-  replaced by the client's photos. Regenerate if Jafar finds them distracting.
-- Placeholder facts a client must confirm: timeline years and events, team names and roles, $2M insurance, BBB
-  since 2017, community work, Yelp/Angi scores, the three reviews.
-- The homepage footer's Services column clips a link in `design.pen` (copied here too); the built footer is fine.
+- Sections a trade may lack (timeline, credentials it does not hold) render nothing when their data is empty.
+- Generated photos show made-up company names on shirts and signs ("Citywide", "Mike's", "Mark's", "Flores",
+  "River City"); placeholders until the client's photos.
+- Placeholder facts a client must confirm: timeline, team names and roles, $2M insurance, workers' comp, BBB since
+  2017, licence expiry.
+- Review cards in the homepage frame have a fixed 272 px height that clips the first quote; the About copy uses 300.
