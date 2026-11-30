@@ -32,6 +32,9 @@ An inner page reuses a homepage section instead of drawing a new one; a colour v
 white instead of dark) keeps neighbouring sections apart (Jafar, 2026-11-30). Reused sections become components:
 `PageHero`, `WhyUs`, `Reviews` (default dark, light), `CallToAction`, approved 2026-11-30.
 
+The page hero shows at most two chips, the same as the homepage: the rating and Licensed & insured; three are too
+many and wrap badly on phones (Jafar, 2026-11-30).
+
 ## Checks
 
 - Every service and town in the data files has its page, its menu entry and its footer link without code changes.

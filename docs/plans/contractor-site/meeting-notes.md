@@ -85,3 +85,5 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-11-30 · About sections and the components PageHero, WhyUs, Reviews, CallToAction? · Jafar: "continue" ·
   Decided: About = hero, Our story, Why choose us, Meet the team, Licensed & insured, Reviews (light), final call to
   action; community, FAQ and service areas left out.
+- 2026-11-30 · (unasked) · Jafar, of the three hero chips on About: "I don't like 3. That's too much. And on phone,
+  that will not look good" · Decided: two chips, rating and Licensed & insured, as on the homepage.
