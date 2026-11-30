@@ -323,3 +323,257 @@
         max-width: none;
     }
 }
+
+/*======== Why choose us ========*/
+// Phones: heading, the photo with a review card at its foot, the four guarantees, the book button.
+// From 1200px: heading, guarantees and button on the left, centred beside the photo, whose review card hangs over
+// its left edge and the owner card sits top right.
+.why {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.why__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.why__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+
+    // The accent words always start their own line.
+    .marked-text {
+        display: block;
+    }
+}
+.why__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+
+.why__visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 360px;
+    padding: var(--space-xsm);
+}
+.why__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--round-lg);
+    object-fit: cover;
+}
+.why__review {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    padding: var(--space-sm);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+}
+.why__stars {
+    display: flex;
+    gap: 1px;
+    color: var(--color-star);
+
+    .icon {
+        width: 13px;
+        height: 13px;
+    }
+}
+.why__quote {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+    color: var(--color-heading-dark);
+}
+.why__by {
+    font-size: var(--fs-3xsm);
+    line-height: 1.5;
+}
+.why__owner {
+    display: none;
+}
+
+.why__list {
+    display: flex;
+    flex-direction: column;
+}
+.why__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding-block: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+}
+.why__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--round-md);
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+
+    .icon {
+        width: 19px;
+        height: 19px;
+    }
+}
+.why__item-title {
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+.why__item-text {
+    margin-top: 2px;
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+}
+.why__cta {
+    min-height: 50px;
+    font-size: var(--fs-sm);
+}
+
+@include respond-to(tablet) {
+    .why__head {
+        max-width: 600px;
+        gap: var(--space-lg);
+    }
+    .why__intro {
+        font-size: var(--fs-md);
+    }
+    .why__visual {
+        min-height: 520px;
+        padding: var(--space-lg);
+    }
+    .why__photo {
+        border-radius: var(--round-xl);
+    }
+    .why__review {
+        max-width: 340px;
+        gap: var(--space-sm);
+        padding: var(--space-lg);
+        box-shadow: 0 20px 50px color-mix(in srgb, var(--color-dark) 18%, transparent);
+    }
+    .why__stars {
+        gap: 2px;
+
+        .icon {
+            width: 15px;
+            height: 15px;
+        }
+    }
+    .why__quote {
+        font-size: var(--fs-sm);
+        line-height: 1.55;
+    }
+    .why__by {
+        font-size: var(--fs-2xsm);
+    }
+    .why__owner {
+        position: absolute;
+        top: var(--space-fluid-lg);
+        right: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: var(--space-xsm);
+        padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);
+        border-radius: var(--round-pill);
+        background-color: var(--color-white);
+        box-shadow: 0 16px 40px color-mix(in srgb, var(--color-dark) 15%, transparent);
+    }
+    .why__avatar {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: 38% 50%;
+    }
+    .why__owner-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: var(--fs-2xsm);
+        line-height: 1.25;
+    }
+    .why__owner-name {
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: var(--color-heading-dark);
+    }
+    .why__item {
+        align-items: center;
+    }
+    .why__icon {
+        width: 44px;
+        height: 44px;
+
+        .icon {
+            width: 21px;
+            height: 21px;
+        }
+    }
+    .why__item-text {
+        margin-top: 3px;
+    }
+    .why__cta {
+        align-self: flex-start;
+    }
+}
+
+@include respond-to(desktop) {
+    // The empty first and last rows share the leftover height, which centres the left column on the photo.
+    .why__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 528fr) minmax(0, 640fr);
+        grid-template-rows: 1fr auto auto auto 1fr;
+        grid-template-areas:
+            ". visual"
+            "head visual"
+            "list visual"
+            "cta visual"
+            ". visual";
+        gap: 0 var(--space-fluid-xl);
+    }
+    .why__head {
+        grid-area: head;
+        margin-bottom: var(--space-lg);
+    }
+    .why__visual {
+        grid-area: visual;
+        align-self: center;
+        min-height: 0;
+        aspect-ratio: 640 / 660;
+        padding: 0;
+    }
+    // Hangs 40px past the photo's left edge, 40px above its foot.
+    .why__review {
+        position: absolute;
+        bottom: var(--space-3xl);
+        left: calc(-1 * var(--space-3xl));
+        width: 340px;
+        max-width: none;
+    }
+    .why__owner {
+        top: 48px;
+    }
+    .why__list {
+        grid-area: list;
+        margin-bottom: var(--space-lg);
+    }
+    .why__cta {
+        grid-area: cta;
+        justify-self: start;
+    }
+}

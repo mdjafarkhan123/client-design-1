@@ -14,12 +14,13 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 - [x] Hero, review-sites band, quote form (`QuoteForm.astro`), rating chip (`RatingBadge.astro`)
 - [x] Phone sticky bar (`Footer.astro`, `stickybar.js`)
 - [x] Services (2026-11-30): emergency call card + photo cards; phone rows; `.eyebrow` label in `base.scss`
-- [ ] Why choose us, How it works, Reviews, Our work, Offers, About, Service areas (after 7b), FAQ, Tips, final CTA
+- [x] Why choose us (2026-11-30): guarantees, photo with review and owner cards (owner card from 768px)
+- [ ] How it works, Reviews, Our work, Offers, About, Service areas (after 7b), FAQ, Tips, final CTA
 - [ ] Footer to the design (starter footer still shows)
 
 ## Next
 
-Build "Why choose us" from `hdJSX` (desktop) and `weWxB` (phone). Section labels use the shared `.eyebrow`
+Build "How it works" from `V8wUC6` (desktop) and `LUY3t` (phone). Section labels use the shared `.eyebrow`
 class; the H2 pattern is `title <span class="marked-text">accent</span>` (see Services in `index.astro`).
 
 ## Proof
@@ -27,6 +28,7 @@ class; the H2 pattern is `title <span class="marked-text">accent</span>` (see Se
 - Screenshots at 1440 and 390 (Playwright headless, `npx astro preview`): hero, band, form match the design;
   dropdown opens on hover and from its button; sticky bar hides while the hero call button or form shows.
 - Services: section height 1319 at 1440 and 1436 at 390, as in the design; checked at 900 too.
+- Why choose us: 943 at 1440 (design 934), 1201 at 390 (design 1198); checked at 900.
 
 ## Notes
 

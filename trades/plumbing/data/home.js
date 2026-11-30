@@ -42,3 +42,29 @@ export const servicesSection = {
     // Read after each card's name by screen readers: "Drain cleaning, see the service".
     cardLinkHint: "see the service",
 };
+
+// Why choose us: our own promises only, never a comparison with other companies. Photos: images/home/why.jpg and
+// images/home/owner.jpg. `icon` is a symbol id in public/sprite.svg. The review is a real customer's words.
+export const whyUs = {
+    label: `Why homeowners pick ${publicSite.name.split(" ")[0]}`,
+    title: "The plumber you'll",
+    accent: "want to call again.",
+    intro: "Most plumbing stress comes from not knowing: when they'll show up, what it will cost, whether it will hold. We take all three off the table.",
+    guarantees: [
+        { icon: "badge-dollar-sign", title: "Flat price before we start", text: "The price we quote is the price you pay." },
+        { icon: "clock-3", title: "On time, or $50 off", text: "2-hour arrival window, text when we're on the way." },
+        { icon: "shield-check", title: "1-year warranty on labor", text: "If our fix fails, we come back free." },
+        { icon: "sparkles", title: "Spotless clean-up", text: "Shoe covers, floor mats, and we take the mess." },
+    ],
+    cta: "Book a plumber",
+    imageAlt: "A plumber in shoe covers wiping down a bathroom sink after a repair, his tool case open beside him",
+    review: {
+        ratingLabel: "Rated 5 out of 5",
+        text: "Shoe covers on before he even stepped inside, and the bathroom was cleaner when he left.",
+        by: "Laura M. · Chatham · Google review",
+    },
+    owner: {
+        name: publicSite.owner,
+        role: "Owner · Master plumber",
+    },
+};

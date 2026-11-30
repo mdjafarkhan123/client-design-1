@@ -9,8 +9,9 @@
 "Home — mobile 390 · v3"), both on the token variables; reference frame "Design system — tokens"; photos in
 `design-images/`.
 
-**Current part:** 7 Homepage build — announcement bar, header, hero, review band, quote form, phone sticky bar
-and Services built 2026-11-30; next Why choose us ([note](parts/7-homepage-build.md)). Colours the design uses outside the
+**Current part:** 7 Homepage build — announcement bar, header, hero, review band, quote form, phone sticky bar,
+Services and Why choose us built 2026-11-30; next How it works ([note](parts/7-homepage-build.md)).
+Colours the design uses outside the
 tokens go into the section styles as they are built.
 
 **Later:** 7b map pin animation design before the Service areas section is built; inner pages are designed in
