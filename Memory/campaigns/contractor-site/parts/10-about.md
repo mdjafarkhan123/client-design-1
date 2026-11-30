@@ -17,7 +17,7 @@
   Licensed & insured (dark, 4 credentials, Verify our license); Reviews (copied from home, light variant); final
   call to action and footer (copied from home)
 - [x] Page hero chosen 2026-11-30: S2 centred subpage banner ([inner-pages.md](../../../../docs/plans/contractor-site/inner-pages.md))
-- [ ] Put S2 into the About frame in place of the homepage-style hero
+- [x] S2 put into the About frame 2026-11-30 (hero 440 + green band with rating and facts)
 - [ ] Jafar reviews the desktop page
 - [ ] Phone 390 frame
 - [ ] Build: components `PageHero`, `WhyUs`, `Reviews` (variant prop), `CallToAction` (approved); `src/pages/about.astro`,

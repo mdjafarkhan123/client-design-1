@@ -26358,7 +26358,7 @@
           "padding": [
             28,
             "$gutter",
-            0,
+            "$space-3xl",
             "$gutter"
           ],
           "justifyContent": "space_between",
@@ -26368,7 +26368,7 @@
               "id": "E6lbw",
               "layoutPosition": "absolute",
               "x": 0,
-              "y": 160,
+              "y": 200,
               "name": "Shade bottom",
               "fill": {
                 "type": "gradient",
@@ -26394,40 +26394,7 @@
                 ]
               },
               "width": 1440,
-              "height": 520
-            },
-            {
-              "type": "rectangle",
-              "id": "K0zlf",
-              "layoutPosition": "absolute",
-              "x": 0,
-              "y": 0,
-              "name": "Shade left",
-              "fill": {
-                "type": "gradient",
-                "gradientType": "linear",
-                "enabled": true,
-                "rotation": -90,
-                "size": {
-                  "height": 1
-                },
-                "colors": [
-                  {
-                    "color": "#0C1F24B3",
-                    "position": 0
-                  },
-                  {
-                    "color": "#0C1F2459",
-                    "position": 0.55
-                  },
-                  {
-                    "color": "#0C1F2400",
-                    "position": 1
-                  }
-                ]
-              },
-              "width": 1100,
-              "height": 680
+              "height": 480
             },
             {
               "type": "frame",
@@ -26482,15 +26449,9 @@
               "type": "frame",
               "id": "OUWII",
               "name": "Hero content",
-              "width": 920,
+              "width": 780,
               "layout": "vertical",
               "gap": "$space-lg",
-              "padding": [
-                0,
-                0,
-                "$space-xl",
-                0
-              ],
               "children": [
                 {
                   "type": "frame",
@@ -26710,48 +26671,6 @@
                           "fontWeight": "500"
                         }
                       ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "dQfpg",
-                      "name": "Chip Family-owned",
-                      "height": 40,
-                      "fill": "#0C1F2466",
-                      "cornerRadius": "$round-pill",
-                      "stroke": "#FFFFFF33",
-                      "strokeWidth": 1,
-                      "effect": {
-                        "type": "background_blur",
-                        "radius": 12
-                      },
-                      "gap": "$space-2xsm",
-                      "padding": [
-                        0,
-                        "$space-sm"
-                      ],
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "Gtrri",
-                          "name": "Icon",
-                          "width": 17,
-                          "height": 17,
-                          "icon": "house-heart",
-                          "library": "lucide",
-                          "fill": "#7FE3CF"
-                        },
-                        {
-                          "type": "text",
-                          "id": "Vfiob",
-                          "name": "Label",
-                          "fill": "$color-white",
-                          "content": "Family-owned since 2015",
-                          "fontFamily": "$font-body",
-                          "fontSize": "$fs-sm",
-                          "fontWeight": "500"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -26946,176 +26865,174 @@
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "JtxjN",
+          "name": "Stats band (part of page hero)",
+          "width": "fill_container",
+          "height": 84,
+          "fill": "$color-primary",
+          "stroke": "#00000000",
+          "padding": [
+            0,
+            "$gutter"
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "ZKROq",
+              "name": "Stat serving Springfield",
+              "width": "fill_container",
+              "gap": "$space-xsm",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Xb4Z9",
+                  "name": "Value",
+                  "fill": "$color-white",
+                  "content": "11 yrs",
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-xl",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.4
+                },
+                {
+                  "type": "text",
+                  "id": "EWHAD",
+                  "name": "Label",
+                  "fill": "#FFFFFFCC",
+                  "content": "serving Springfield",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "normal"
+                }
+              ]
             },
             {
               "type": "frame",
-              "id": "JtxjN",
-              "name": "Stats strip",
+              "id": "jW8eb",
+              "name": "Stat jobs completed",
               "width": "fill_container",
-              "stroke": "#FFFFFF2E",
+              "stroke": "#FFFFFF33",
               "strokeWidth": {
-                "top": 1
+                "left": 1
               },
+              "gap": "$space-xsm",
               "padding": [
-                26,
                 0,
-                30,
-                0
+                0,
+                0,
+                "$space-xl"
               ],
+              "alignItems": "center",
               "children": [
                 {
-                  "type": "frame",
-                  "id": "ZKROq",
-                  "name": "Stat serving Springfield",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 4,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "Xb4Z9",
-                      "name": "Value",
-                      "fill": "$color-white",
-                      "content": "11 yrs",
-                      "fontFamily": "$font-heading",
-                      "fontSize": "$fs-fluid-md",
-                      "fontWeight": "600",
-                      "letterSpacing": -1.2
-                    },
-                    {
-                      "type": "text",
-                      "id": "EWHAD",
-                      "name": "Label",
-                      "fill": "$color-text-white",
-                      "content": "serving Springfield",
-                      "fontFamily": "$font-body",
-                      "fontSize": "$fs-xsm",
-                      "fontWeight": "normal"
-                    }
-                  ]
+                  "type": "text",
+                  "id": "S0tFG",
+                  "name": "Value",
+                  "fill": "$color-white",
+                  "content": "9,800+",
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-xl",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.4
                 },
                 {
-                  "type": "frame",
-                  "id": "jW8eb",
-                  "name": "Stat jobs completed",
-                  "width": "fill_container",
-                  "stroke": "#FFFFFF2E",
-                  "strokeWidth": {
-                    "left": 1
-                  },
-                  "layout": "vertical",
-                  "gap": 4,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    "$space-xl"
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "S0tFG",
-                      "name": "Value",
-                      "fill": "$color-white",
-                      "content": "9,800+",
-                      "fontFamily": "$font-heading",
-                      "fontSize": "$fs-fluid-md",
-                      "fontWeight": "600",
-                      "letterSpacing": -1.2
-                    },
-                    {
-                      "type": "text",
-                      "id": "z2rgrX",
-                      "name": "Label",
-                      "fill": "$color-text-white",
-                      "content": "jobs completed",
-                      "fontFamily": "$font-body",
-                      "fontSize": "$fs-xsm",
-                      "fontWeight": "normal"
-                    }
-                  ]
+                  "type": "text",
+                  "id": "z2rgrX",
+                  "name": "Label",
+                  "fill": "#FFFFFFCC",
+                  "content": "jobs completed",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "VHE9O",
+              "name": "Stat licensed plumbers",
+              "width": "fill_container",
+              "stroke": "#FFFFFF33",
+              "strokeWidth": {
+                "left": 1
+              },
+              "gap": "$space-xsm",
+              "padding": [
+                0,
+                0,
+                0,
+                "$space-xl"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "J1hBx",
+                  "name": "Value",
+                  "fill": "$color-white",
+                  "content": "12",
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-xl",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.4
                 },
                 {
-                  "type": "frame",
-                  "id": "VHE9O",
-                  "name": "Stat licensed plumbers",
-                  "width": "fill_container",
-                  "stroke": "#FFFFFF2E",
-                  "strokeWidth": {
-                    "left": 1
-                  },
-                  "layout": "vertical",
-                  "gap": 4,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    "$space-xl"
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "J1hBx",
-                      "name": "Value",
-                      "fill": "$color-white",
-                      "content": "12",
-                      "fontFamily": "$font-heading",
-                      "fontSize": "$fs-fluid-md",
-                      "fontWeight": "600",
-                      "letterSpacing": -1.2
-                    },
-                    {
-                      "type": "text",
-                      "id": "c10zzW",
-                      "name": "Label",
-                      "fill": "$color-text-white",
-                      "content": "licensed plumbers",
-                      "fontFamily": "$font-body",
-                      "fontSize": "$fs-xsm",
-                      "fontWeight": "normal"
-                    }
-                  ]
+                  "type": "text",
+                  "id": "c10zzW",
+                  "name": "Label",
+                  "fill": "#FFFFFFCC",
+                  "content": "licensed plumbers",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "NAo21",
+              "name": "Stat average emergency arrival",
+              "width": "fill_container",
+              "stroke": "#FFFFFF33",
+              "strokeWidth": {
+                "left": 1
+              },
+              "gap": "$space-xsm",
+              "padding": [
+                0,
+                0,
+                0,
+                "$space-xl"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "H540s",
+                  "name": "Value",
+                  "fill": "$color-white",
+                  "content": "60 min",
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-xl",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.4
                 },
                 {
-                  "type": "frame",
-                  "id": "NAo21",
-                  "name": "Stat average emergency arrival",
-                  "width": "fill_container",
-                  "stroke": "#FFFFFF2E",
-                  "strokeWidth": {
-                    "left": 1
-                  },
-                  "layout": "vertical",
-                  "gap": 4,
-                  "padding": [
-                    0,
-                    0,
-                    0,
-                    "$space-xl"
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "H540s",
-                      "name": "Value",
-                      "fill": "$color-white",
-                      "content": "60 min",
-                      "fontFamily": "$font-heading",
-                      "fontSize": "$fs-fluid-md",
-                      "fontWeight": "600",
-                      "letterSpacing": -1.2
-                    },
-                    {
-                      "type": "text",
-                      "id": "hmzEf",
-                      "name": "Label",
-                      "fill": "$color-text-white",
-                      "content": "average emergency arrival",
-                      "fontFamily": "$font-body",
-                      "fontSize": "$fs-xsm",
-                      "fontWeight": "normal"
-                    }
-                  ]
+                  "type": "text",
+                  "id": "hmzEf",
+                  "name": "Label",
+                  "fill": "#FFFFFFCC",
+                  "content": "average emergency arrival",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "normal"
                 }
               ]
             }
@@ -31804,6 +31721,2805 @@
                       "fontFamily": "$font-body",
                       "fontSize": "$fs-xsm",
                       "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "X3rFe",
+      "x": 7150,
+      "y": 0,
+      "name": "Page hero — variants (inner pages)",
+      "theme": {
+        "device": "desktop"
+      },
+      "width": 1600,
+      "fill": "#E9EEED",
+      "layout": "vertical",
+      "gap": 72,
+      "padding": 80,
+      "children": [
+        {
+          "type": "text",
+          "id": "ZMVAY",
+          "name": "Title",
+          "fill": "$color-heading-dark",
+          "content": "Page hero — one hero for every inner page · pick a variant",
+          "fontFamily": "$font-heading",
+          "fontSize": 40,
+          "fontWeight": "600",
+          "letterSpacing": -1
+        },
+        {
+          "type": "frame",
+          "id": "dM9h4",
+          "name": "Label A — Open photo (current)",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 6,
+          "children": [
+            {
+              "type": "text",
+              "id": "nDjTU",
+              "name": "Name",
+              "fill": "$color-heading-dark",
+              "content": "A — Open photo (current)",
+              "fontFamily": "$font-heading",
+              "fontSize": 26,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "ZEkLm",
+              "name": "Note",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": 1200,
+              "content": "Same as the homepage hero: photo edge to edge, bottom fade only, text low on the left; facts in the green band under the photo. Simple and calm; the photo carries the page.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 17,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CmPPw",
+          "name": "Variant A",
+          "clip": true,
+          "width": 1440,
+          "fill": "$color-white",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "bQ1LT",
+              "name": "Page hero (shared by inner pages)",
+              "clip": true,
+              "width": "fill_container",
+              "height": 680,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "design-images/about-0.png",
+                "mode": "cover",
+                "transform": [
+                  1.06,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              "layout": "vertical",
+              "padding": [
+                28,
+                "$gutter",
+                "$space-3xl",
+                "$gutter"
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "V2PiW",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 200,
+                  "name": "Shade bottom",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#0C1F2400",
+                        "position": 0
+                      },
+                      {
+                        "color": "#0C1F2499",
+                        "position": 0.45
+                      },
+                      {
+                        "color": "#0C1F24E0",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 1440,
+                  "height": 480
+                },
+                {
+                  "type": "frame",
+                  "id": "l7Yl3",
+                  "name": "Breadcrumbs (light)",
+                  "gap": "$space-2xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ZBUpb",
+                      "name": "Home icon",
+                      "width": 15,
+                      "height": 15,
+                      "icon": "house",
+                      "library": "lucide",
+                      "fill": "#FFFFFFB3"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BdFO6",
+                      "name": "Home",
+                      "fill": "#FFFFFFB3",
+                      "content": "Home",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "A0SgkH",
+                      "name": "Sep",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#FFFFFF80"
+                    },
+                    {
+                      "type": "text",
+                      "id": "UumzV",
+                      "name": "Current",
+                      "fill": "$color-white",
+                      "content": "About us",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kzBUJ",
+                  "name": "Hero content",
+                  "width": 780,
+                  "layout": "vertical",
+                  "gap": "$space-lg",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "VQaeK",
+                      "name": "Trust chips",
+                      "gap": "$space-2xsm",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cwWgs",
+                          "name": "Chip Google rating",
+                          "height": 40,
+                          "fill": "#0C1F2466",
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#FFFFFF33",
+                          "strokeWidth": 1,
+                          "effect": {
+                            "type": "background_blur",
+                            "radius": 12
+                          },
+                          "gap": "$space-2xsm",
+                          "padding": [
+                            0,
+                            "$space-sm",
+                            0,
+                            "$space-2xsm"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "PsiU8",
+                              "name": "Google icon",
+                              "width": 30,
+                              "height": 30,
+                              "fill": "$color-white",
+                              "cornerRadius": "$round-pill",
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "TNwu0",
+                                  "x": 6,
+                                  "y": 6,
+                                  "name": "G",
+                                  "width": 18,
+                                  "height": 18,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "path",
+                                      "id": "jljjY",
+                                      "x": 0,
+                                      "y": 0,
+                                      "name": "G part",
+                                      "geometry": "M43.611 20.083h-1.611v-0.083h-18v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657c-3.572-3.329-8.35-5.382-13.618-5.382-11.045 0-20 8.955-20 20s8.955 20 20 20 20-8.955 20-20c0-1.341-0.138-2.65-0.389-3.917z",
+                                      "fill": "#FFC107",
+                                      "width": 18,
+                                      "height": 18
+                                    },
+                                    {
+                                      "type": "path",
+                                      "id": "uYEE6",
+                                      "x": 1.04,
+                                      "y": 0,
+                                      "name": "G part",
+                                      "geometry": "M6.306 14.691l6.571 4.819c1.778-4.402 6.084-7.51 11.123-7.51 3.059 0 5.842 1.154 7.961 3.039l5.657-5.657c-3.572-3.329-8.35-5.382-13.618-5.382-7.682 0-14.344 4.337-17.694 10.691z",
+                                      "fill": "#FF3D00",
+                                      "width": 14.09,
+                                      "height": 6.98
+                                    },
+                                    {
+                                      "type": "path",
+                                      "id": "xUqfU",
+                                      "x": 0.99,
+                                      "y": 10.82,
+                                      "name": "G part",
+                                      "geometry": "M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238a11.91 11.91 0 0 1-7.219 2.43c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025c3.31 6.477 10.032 10.921 17.805 10.921z",
+                                      "fill": "#4CAF50",
+                                      "width": 14.05,
+                                      "height": 7.18
+                                    },
+                                    {
+                                      "type": "path",
+                                      "id": "zfSsb",
+                                      "x": 9,
+                                      "y": 7.2,
+                                      "name": "G part",
+                                      "geometry": "M43.611 20.083h-1.611v-0.083h-18v8h11.303a12.04 12.04 0 0 1-4.087 5.571l0.003-0.002 6.19 5.238c-0.438 0.398 6.591-4.807 6.591-14.807 0-1.341-0.138-2.65-0.389-3.917z",
+                                      "fill": "#1976D2",
+                                      "width": 9,
+                                      "height": 8.46
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "cLSMA",
+                              "name": "Stars",
+                              "gap": 1,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "L1gXQC",
+                                  "name": "Star",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "star-fill",
+                                  "library": "phosphor",
+                                  "fill": "$color-star"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "eS1kN",
+                                  "name": "Star",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "star-fill",
+                                  "library": "phosphor",
+                                  "fill": "$color-star"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "gPBx5",
+                                  "name": "Star",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "star-fill",
+                                  "library": "phosphor",
+                                  "fill": "$color-star"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "yUnLg",
+                                  "name": "Star",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "star-fill",
+                                  "library": "phosphor",
+                                  "fill": "$color-star"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "TsMrm",
+                                  "name": "Star",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "star-fill",
+                                  "library": "phosphor",
+                                  "fill": "$color-star"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "GQeWk",
+                              "name": "Score",
+                              "fill": "$color-white",
+                              "content": "4.9",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-sm",
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "zMBZm",
+                              "name": "Count",
+                              "fill": "#FFFFFFCC",
+                              "content": "1,248 reviews",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-sm",
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Cl8cZ",
+                          "name": "Chip Licensed & insured",
+                          "height": 40,
+                          "fill": "#0C1F2466",
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#FFFFFF33",
+                          "strokeWidth": 1,
+                          "effect": {
+                            "type": "background_blur",
+                            "radius": 12
+                          },
+                          "gap": "$space-2xsm",
+                          "padding": [
+                            0,
+                            "$space-sm"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "eml3V",
+                              "name": "Icon",
+                              "width": 17,
+                              "height": 17,
+                              "icon": "shield-check",
+                              "library": "lucide",
+                              "fill": "#7FE3CF"
+                            },
+                            {
+                              "type": "text",
+                              "id": "tL5AG",
+                              "name": "Label",
+                              "fill": "$color-white",
+                              "content": "Licensed & insured",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-sm",
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r3pRn",
+                      "name": "H1",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f4TNz",
+                          "name": "H1 line 1",
+                          "fill": "$color-white",
+                          "content": "The local family you can",
+                          "lineHeight": 1.04,
+                          "fontFamily": "$font-heading",
+                          "fontSize": "$fs-fluid-lg",
+                          "fontWeight": "600",
+                          "letterSpacing": -1.6
+                        },
+                        {
+                          "type": "frame",
+                          "id": "P5E14",
+                          "name": "H1 line 2",
+                          "gap": "$space-sm",
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "b8oRW",
+                              "name": "H1 line 2 text",
+                              "fill": "$color-white",
+                              "content": "trust",
+                              "lineHeight": 1.04,
+                              "fontFamily": "$font-heading",
+                              "fontSize": "$fs-fluid-lg",
+                              "fontWeight": "600",
+                              "letterSpacing": -1.6
+                            },
+                            {
+                              "type": "text",
+                              "id": "BR9aB",
+                              "name": "H1 accent",
+                              "fill": "$color-tertiary-light",
+                              "content": "inside your home.",
+                              "lineHeight": 1.04,
+                              "fontFamily": "$font-accent",
+                              "fontSize": "$fs-accent-lg",
+                              "fontWeight": "normal",
+                              "letterSpacing": -1,
+                              "fontStyle": "italic"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "imjb8",
+                      "name": "Hero lead",
+                      "fill": "#E3ECEC",
+                      "textGrowth": "fixed-width",
+                      "width": 620,
+                      "content": "Acme Plumbing & Drain has served Springfield since 2015: one owner, twelve licensed plumbers, and the same promise on every job — a flat price before we start.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "J9RYB",
+                      "name": "Hero buttons",
+                      "gap": "$space-xsm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tu198",
+                          "name": "Call button",
+                          "height": 54,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "gap": "$space-xsm",
+                          "padding": [
+                            0,
+                            "$space-lg"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "oFqQ2",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "phone",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            },
+                            {
+                              "type": "text",
+                              "id": "PBCTN",
+                              "name": "Label",
+                              "fill": "$color-heading-dark",
+                              "content": "Call (555) 010-0000",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-base",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "J4fVTB",
+                          "name": "Quote button",
+                          "height": 54,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "gap": "$space-xsm",
+                          "padding": [
+                            0,
+                            "$space-lg"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ZUewd",
+                              "name": "Label",
+                              "fill": "$color-white",
+                              "content": "Get a free quote",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-base",
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "iidPM",
+                              "name": "Arrow",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "arrow-right",
+                              "library": "lucide",
+                              "fill": "$color-white"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "weRJd",
+                          "name": "Text button",
+                          "height": 54,
+                          "fill": "#FFFFFF14",
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#FFFFFF59",
+                          "strokeWidth": 1,
+                          "effect": {
+                            "type": "background_blur",
+                            "radius": 12
+                          },
+                          "gap": "$space-xsm",
+                          "padding": [
+                            0,
+                            "$space-lg"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Ktm3g",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "message-circle",
+                              "library": "lucide",
+                              "fill": "$color-white"
+                            },
+                            {
+                              "type": "text",
+                              "id": "o6o4bU",
+                              "name": "Label",
+                              "fill": "$color-white",
+                              "content": "Text us",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-base",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nkw2p",
+              "name": "Stats band (part of page hero)",
+              "width": "fill_container",
+              "height": 84,
+              "fill": "$color-primary",
+              "stroke": "#00000000",
+              "padding": [
+                0,
+                "$gutter"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Q927i",
+                  "name": "Stat serving Springfield",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Kw036",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "11 yrs",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "rSwV1",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "serving Springfield",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dhhlU",
+                  "name": "Stat jobs completed",
+                  "width": "fill_container",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": "$space-xsm",
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "u8CpWp",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "9,800+",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "Rg49j",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "jobs completed",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o0ioc",
+                  "name": "Stat licensed plumbers",
+                  "width": "fill_container",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": "$space-xsm",
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "M4b7eC",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "12",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "p7bjFb",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "licensed plumbers",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jhoSi",
+                  "name": "Stat average emergency arrival",
+                  "width": "fill_container",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": "$space-xsm",
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "te8nG",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "60 min",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "a7xgJf",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "average emergency arrival",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "yonrP",
+          "name": "Label Subpage",
+          "width": "fill_container",
+          "stroke": "#0C1F2426",
+          "strokeWidth": {
+            "top": 2
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": [
+            40,
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "kadxW",
+              "name": "Name",
+              "fill": "$color-heading-dark",
+              "content": "Subpage hero — A made for inner pages",
+              "fontFamily": "$font-heading",
+              "fontSize": 34,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "r4QbF",
+              "name": "Note",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": 1200,
+              "content": "Short (440 px), title first, breadcrumbs above it, an even dark shade so the photo is a backdrop, Call + Free quote, facts and rating in the green band. The page's own content starts on the first screen.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-body",
+              "fontSize": 17,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "HxrSt",
+          "name": "Tag",
+          "fill": "$color-heading-dark",
+          "content": "S1 — Left-aligned",
+          "fontFamily": "$font-heading",
+          "fontSize": 24,
+          "fontWeight": "600"
+        },
+        {
+          "type": "frame",
+          "id": "xXnhn",
+          "name": "Subpage S1 desktop",
+          "clip": true,
+          "width": 1440,
+          "fill": "$color-white",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "uYS4F",
+              "name": "Subpage hero",
+              "width": "fill_container",
+              "height": 440,
+              "fill": [
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "url": "design-images/about-0.png",
+                  "mode": "cover",
+                  "transform": [
+                    1.06,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "type": "gradient",
+                  "gradientType": "linear",
+                  "enabled": true,
+                  "rotation": -90,
+                  "size": {
+                    "height": 1
+                  },
+                  "colors": [
+                    {
+                      "color": "#0C1F24E6",
+                      "position": 0
+                    },
+                    {
+                      "color": "#0C1F24B3",
+                      "position": 0.5
+                    },
+                    {
+                      "color": "#0C1F2459",
+                      "position": 1
+                    }
+                  ]
+                }
+              ],
+              "layout": "vertical",
+              "gap": "$space-lg",
+              "padding": [
+                0,
+                "$gutter"
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Tw9Ug",
+                  "name": "Breadcrumbs",
+                  "fill": "#FFFFFF14",
+                  "cornerRadius": "$round-pill",
+                  "stroke": "#FFFFFF26",
+                  "strokeWidth": 1,
+                  "gap": "$space-2xsm",
+                  "padding": [
+                    6,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "jRfP4",
+                      "name": "Home icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "house",
+                      "library": "lucide",
+                      "fill": "#FFFFFFB3"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TMEBD",
+                      "name": "Home",
+                      "fill": "#FFFFFFB3",
+                      "content": "Home",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "M3CXKs",
+                      "name": "Sep",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#FFFFFF80"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sGPeu",
+                      "name": "Current",
+                      "fill": "$color-white",
+                      "content": "About us",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hTKC6",
+                  "name": "H1",
+                  "gap": "$space-sm",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "u8J9x",
+                      "name": "H1 text",
+                      "fill": "$color-white",
+                      "content": "The family behind",
+                      "lineHeight": 1.04,
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-fluid-lg",
+                      "fontWeight": "600",
+                      "letterSpacing": -1.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "iyepL",
+                      "name": "H1 accent",
+                      "fill": "$color-tertiary-light",
+                      "content": "Acme Plumbing.",
+                      "lineHeight": 1.04,
+                      "fontFamily": "$font-accent",
+                      "fontSize": "$fs-accent-lg",
+                      "fontWeight": "normal",
+                      "letterSpacing": -1,
+                      "fontStyle": "italic"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ooH96",
+                  "name": "Lead",
+                  "fill": "#E3ECEC",
+                  "textGrowth": "fixed-width",
+                  "width": 600,
+                  "content": "Serving Springfield since 2015: one owner, twelve licensed plumbers, and a flat price before we start.",
+                  "lineHeight": 1.55,
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-md",
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "JGvcL",
+                  "name": "Buttons",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GrwHp",
+                      "name": "Call button",
+                      "height": 54,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        0,
+                        "$space-lg"
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "V57Gi",
+                          "name": "Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "phone",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        },
+                        {
+                          "type": "text",
+                          "id": "C3l4u",
+                          "name": "Label",
+                          "fill": "$color-heading-dark",
+                          "content": "Call (555) 010-0000",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-base",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uwygY",
+                      "name": "Quote button",
+                      "height": 54,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$round-pill",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        0,
+                        "$space-lg"
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QmSvP",
+                          "name": "Label",
+                          "fill": "$color-white",
+                          "content": "Get a free quote",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-base",
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Y6QcuT",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$color-white"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gFlHi",
+              "name": "Green band (facts + rating)",
+              "width": "fill_container",
+              "height": 72,
+              "fill": "$color-primary",
+              "padding": [
+                0,
+                "$gutter"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "p4kpH",
+                  "name": "Fact",
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl",
+                    0,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jUzTF",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "4.9 ★",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dNUPz",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "1,248 Google reviews",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P5hcb",
+                  "name": "Fact",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "t4fnu0",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "11 yrs",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "X4NYc",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "in Springfield",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MPqy8",
+                  "name": "Fact",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "FTsEH",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "9,800+",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "zDbXk",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "jobs done",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "S7ov3",
+                  "name": "Fact",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kFSMN",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "12",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Hm66x",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "licensed plumbers",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "cBfBG",
+          "name": "Tag",
+          "fill": "$color-heading-dark",
+          "content": "S2 — Centred",
+          "fontFamily": "$font-heading",
+          "fontSize": 24,
+          "fontWeight": "600"
+        },
+        {
+          "type": "frame",
+          "id": "FgthS",
+          "name": "Subpage S2 desktop",
+          "clip": true,
+          "width": 1440,
+          "fill": "$color-white",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "yEHPE",
+              "name": "Subpage hero",
+              "width": "fill_container",
+              "height": 440,
+              "fill": [
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "url": "design-images/about-0.png",
+                  "mode": "cover",
+                  "transform": [
+                    1.06,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "#0C1F24B8"
+              ],
+              "layout": "vertical",
+              "gap": "$space-lg",
+              "padding": [
+                0,
+                "$gutter"
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NqdRJ",
+                  "name": "Breadcrumbs",
+                  "fill": "#FFFFFF14",
+                  "cornerRadius": "$round-pill",
+                  "stroke": "#FFFFFF26",
+                  "strokeWidth": 1,
+                  "gap": "$space-2xsm",
+                  "padding": [
+                    6,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "sdlEy",
+                      "name": "Home icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "house",
+                      "library": "lucide",
+                      "fill": "#FFFFFFB3"
+                    },
+                    {
+                      "type": "text",
+                      "id": "m137J",
+                      "name": "Home",
+                      "fill": "#FFFFFFB3",
+                      "content": "Home",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "R9S32L",
+                      "name": "Sep",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "#FFFFFF80"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZHQtp",
+                      "name": "Current",
+                      "fill": "$color-white",
+                      "content": "About us",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ttelj",
+                  "name": "H1",
+                  "gap": "$space-sm",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UkEtW",
+                      "name": "H1 text",
+                      "fill": "$color-white",
+                      "content": "The family behind",
+                      "lineHeight": 1.04,
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-fluid-lg",
+                      "fontWeight": "600",
+                      "letterSpacing": -1.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZTfzi",
+                      "name": "H1 accent",
+                      "fill": "$color-tertiary-light",
+                      "content": "Acme Plumbing.",
+                      "lineHeight": 1.04,
+                      "fontFamily": "$font-accent",
+                      "fontSize": "$fs-accent-lg",
+                      "fontWeight": "normal",
+                      "letterSpacing": -1,
+                      "fontStyle": "italic"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "c4nIMf",
+                  "name": "Lead",
+                  "fill": "#E3ECEC",
+                  "textGrowth": "fixed-width",
+                  "width": 640,
+                  "content": "Serving Springfield since 2015: one owner, twelve licensed plumbers, and a flat price before we start.",
+                  "lineHeight": 1.55,
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-md",
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "MMlfs",
+                  "name": "Buttons",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "FQtDd",
+                      "name": "Call button",
+                      "height": 54,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        0,
+                        "$space-lg"
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "mvYq9",
+                          "name": "Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "phone",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        },
+                        {
+                          "type": "text",
+                          "id": "P0gdUr",
+                          "name": "Label",
+                          "fill": "$color-heading-dark",
+                          "content": "Call (555) 010-0000",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-base",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I4wzwi",
+                      "name": "Quote button",
+                      "height": 54,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$round-pill",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        0,
+                        "$space-lg"
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZnZ7Q",
+                          "name": "Label",
+                          "fill": "$color-white",
+                          "content": "Get a free quote",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-base",
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "PzRIp",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$color-white"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Ow6B1",
+              "name": "Green band (facts + rating)",
+              "width": "fill_container",
+              "height": 72,
+              "fill": "$color-primary",
+              "padding": [
+                0,
+                "$gutter"
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "q1hx6w",
+                  "name": "Fact",
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl",
+                    0,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "raMCP",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "4.9 ★",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PmneQ",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "1,248 Google reviews",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UVnCU",
+                  "name": "Fact",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Hhxql",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "11 yrs",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "B8Qys8",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "in Springfield",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "do5dP",
+                  "name": "Fact",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dMG9e",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "9,800+",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sb4n4",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "jobs done",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "l2raWj",
+                  "name": "Fact",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    "$space-xl"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Cw3rz",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "12",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "U9PX6",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "licensed plumbers",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "uxxoc",
+          "name": "Subpage phones",
+          "theme": {
+            "device": "mobile"
+          },
+          "gap": 64,
+          "children": [
+            {
+              "type": "frame",
+              "id": "YiCms",
+              "name": "Col S1 phone",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "m0duKp",
+                  "name": "Tag",
+                  "fill": "$color-heading-dark",
+                  "content": "S1 phone",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 22,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "agpl1",
+                  "name": "Phone S1 phone",
+                  "clip": true,
+                  "width": 390,
+                  "fill": "$color-white",
+                  "cornerRadius": 24,
+                  "stroke": "#0C1F2426",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jST3H",
+                      "name": "Announcement bar",
+                      "width": "fill_container",
+                      "height": 38,
+                      "fill": "#0C1F24",
+                      "gap": "$space-2xsm",
+                      "padding": [
+                        0,
+                        "$space-sm"
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "Mo9tT",
+                          "name": "Live dot",
+                          "fill": "$color-accent",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "r5Ci8",
+                          "name": "Text",
+                          "fill": "$color-white",
+                          "content": "24/7 emergency · at your door in ~60 min",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "p12GEH",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "height": 64,
+                      "fill": "$color-white",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        0,
+                        "$space-sm"
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EFsEg",
+                          "name": "Brand",
+                          "gap": "$space-xsm",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Nv7hM",
+                              "name": "Logo mark",
+                              "width": 44,
+                              "height": 44,
+                              "fill": "$color-primary",
+                              "cornerRadius": "$round-md",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "cyNGv",
+                                  "name": "Mark icon",
+                                  "width": 24,
+                                  "height": 24,
+                                  "icon": "droplets",
+                                  "library": "lucide",
+                                  "fill": "$color-white"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "q5V0J",
+                              "name": "Brand name",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "MMthW",
+                                  "name": "Wordmark",
+                                  "fill": "$color-heading-dark",
+                                  "content": "Acme",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-xl",
+                                  "fontWeight": "700",
+                                  "letterSpacing": -0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "h5Ajt",
+                                  "name": "Subtitle",
+                                  "fill": "$color-text-dark",
+                                  "content": "Plumbing & Drain",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-3xsm",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VJmMu",
+                          "name": "Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zzY2c",
+                          "name": "Call icon button",
+                          "width": 44,
+                          "height": 44,
+                          "fill": "$color-tint",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "wnM19",
+                              "name": "Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "phone",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YBIQL",
+                          "name": "Menu button",
+                          "width": 44,
+                          "height": 44,
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#0C1F2426",
+                          "strokeWidth": 1.5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "sOAt1",
+                              "name": "Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "menu",
+                              "library": "lucide",
+                              "fill": "$color-heading-dark"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FEspw",
+                      "name": "Subpage hero",
+                      "width": "fill_container",
+                      "fill": [
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "design-images/about-0.png",
+                          "mode": "cover",
+                          "transform": [
+                            1.6,
+                            0,
+                            0,
+                            1,
+                            -0.5,
+                            0
+                          ]
+                        },
+                        "#0C1F24B8"
+                      ],
+                      "layout": "vertical",
+                      "gap": "$space-md",
+                      "padding": [
+                        36,
+                        "$space-md"
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "eB6P3",
+                          "name": "Breadcrumbs",
+                          "fill": "#FFFFFF14",
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#FFFFFF26",
+                          "strokeWidth": 1,
+                          "gap": "$space-2xsm",
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "SCNKb",
+                              "name": "Home icon",
+                              "width": 13,
+                              "height": 13,
+                              "icon": "house",
+                              "library": "lucide",
+                              "fill": "#FFFFFFB3"
+                            },
+                            {
+                              "type": "text",
+                              "id": "JGAHG",
+                              "name": "Home",
+                              "fill": "#FFFFFFB3",
+                              "content": "Home",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "sqWzm",
+                              "name": "Sep",
+                              "width": 12,
+                              "height": 12,
+                              "icon": "chevron-right",
+                              "library": "lucide",
+                              "fill": "#FFFFFF80"
+                            },
+                            {
+                              "type": "text",
+                              "id": "AFMKW",
+                              "name": "Current",
+                              "fill": "$color-white",
+                              "content": "About us",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tczX7",
+                          "name": "H1",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "h97DJ",
+                              "name": "H1 text",
+                              "fill": "$color-white",
+                              "content": "The family behind",
+                              "lineHeight": 1.06,
+                              "fontFamily": "$font-heading",
+                              "fontSize": "$fs-fluid-lg",
+                              "fontWeight": "600",
+                              "letterSpacing": -0.8
+                            },
+                            {
+                              "type": "text",
+                              "id": "MEFmT",
+                              "name": "H1 accent",
+                              "fill": "$color-tertiary-light",
+                              "content": "Acme Plumbing.",
+                              "lineHeight": 1.06,
+                              "fontFamily": "$font-accent",
+                              "fontSize": "$fs-accent-lg",
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.8,
+                              "fontStyle": "italic"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "JjllL",
+                          "name": "Lead",
+                          "fill": "#E3ECEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Serving Springfield since 2015: one owner, twelve licensed plumbers, and a flat price before we start.",
+                          "lineHeight": 1.55,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-base",
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "o6VzWY",
+                          "name": "Call button",
+                          "width": "fill_container",
+                          "height": 52,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "gap": "$space-xsm",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "dHnDT",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "phone",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            },
+                            {
+                              "type": "text",
+                              "id": "NaizR",
+                              "name": "Label",
+                              "fill": "$color-heading-dark",
+                              "content": "Call (555) 010-0000",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-base",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V8wCqL",
+                      "name": "Green band (2 × 2)",
+                      "width": "fill_container",
+                      "fill": "$color-primary",
+                      "layout": "vertical",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        "$space-sm",
+                        "$space-md"
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HkuKP",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Pg7pY",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "dVix7",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "4.9 ★",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "FEkCS",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "Google reviews",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "t9ukRG",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "KfZql",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "11 yrs",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lfYBm",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "in Springfield",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F41ebv",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "BGymN",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "svKn7",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "9,800+",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "sv8Kl",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "jobs done",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "EPg2i",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "vzbPf",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "12",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "AYKUK",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "licensed plumbers",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "T7VkVa",
+                      "name": "Page content starts",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        32,
+                        "$space-md"
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "z1FdwR",
+                          "name": "Pill",
+                          "height": 26,
+                          "fill": "$color-tint",
+                          "cornerRadius": "$round-pill",
+                          "padding": [
+                            0,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ioJvz",
+                              "name": "Label",
+                              "fill": "$color-secondary",
+                              "content": "Our story",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "gmR1s",
+                          "name": "Next H2",
+                          "fill": "$color-heading-dark",
+                          "content": "It started with one van",
+                          "fontFamily": "$font-heading",
+                          "fontSize": "$fs-fluid-ml",
+                          "fontWeight": "600",
+                          "letterSpacing": -0.6
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YvA6F",
+              "name": "Col S2 phone",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gSMki",
+                  "name": "Tag",
+                  "fill": "$color-heading-dark",
+                  "content": "S2 phone",
+                  "fontFamily": "$font-heading",
+                  "fontSize": 22,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "V7U8D",
+                  "name": "Phone S2 phone",
+                  "clip": true,
+                  "width": 390,
+                  "fill": "$color-white",
+                  "cornerRadius": 24,
+                  "stroke": "#0C1F2426",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "p7Yrr",
+                      "name": "Announcement bar",
+                      "width": "fill_container",
+                      "height": 38,
+                      "fill": "#0C1F24",
+                      "gap": "$space-2xsm",
+                      "padding": [
+                        0,
+                        "$space-sm"
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "zX1rt",
+                          "name": "Live dot",
+                          "fill": "$color-accent",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "text",
+                          "id": "a91en",
+                          "name": "Text",
+                          "fill": "$color-white",
+                          "content": "24/7 emergency · at your door in ~60 min",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VdPdP",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "height": 64,
+                      "fill": "$color-white",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        0,
+                        "$space-sm"
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ugaDr",
+                          "name": "Brand",
+                          "gap": "$space-xsm",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yrRlL",
+                              "name": "Logo mark",
+                              "width": 44,
+                              "height": 44,
+                              "fill": "$color-primary",
+                              "cornerRadius": "$round-md",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "tkY43",
+                                  "name": "Mark icon",
+                                  "width": 24,
+                                  "height": 24,
+                                  "icon": "droplets",
+                                  "library": "lucide",
+                                  "fill": "$color-white"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "NkqqK",
+                              "name": "Brand name",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "p6mdm",
+                                  "name": "Wordmark",
+                                  "fill": "$color-heading-dark",
+                                  "content": "Acme",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-xl",
+                                  "fontWeight": "700",
+                                  "letterSpacing": -0.6
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KxxxN",
+                                  "name": "Subtitle",
+                                  "fill": "$color-text-dark",
+                                  "content": "Plumbing & Drain",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-3xsm",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YWazE",
+                          "name": "Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ouTUp",
+                          "name": "Call icon button",
+                          "width": 44,
+                          "height": 44,
+                          "fill": "$color-tint",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "voPhK",
+                              "name": "Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "phone",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "b9nhx",
+                          "name": "Menu button",
+                          "width": 44,
+                          "height": 44,
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#0C1F2426",
+                          "strokeWidth": 1.5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Q6DAcT",
+                              "name": "Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "menu",
+                              "library": "lucide",
+                              "fill": "$color-heading-dark"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hhkOA",
+                      "name": "Subpage hero",
+                      "width": "fill_container",
+                      "fill": [
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "design-images/about-0.png",
+                          "mode": "cover",
+                          "transform": [
+                            1.6,
+                            0,
+                            0,
+                            1,
+                            -0.5,
+                            0
+                          ]
+                        },
+                        "#0C1F24B8"
+                      ],
+                      "layout": "vertical",
+                      "gap": "$space-md",
+                      "padding": [
+                        36,
+                        "$space-md"
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MjDNf",
+                          "name": "Breadcrumbs",
+                          "fill": "#FFFFFF14",
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#FFFFFF26",
+                          "strokeWidth": 1,
+                          "gap": "$space-2xsm",
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "G59rWv",
+                              "name": "Home icon",
+                              "width": 13,
+                              "height": 13,
+                              "icon": "house",
+                              "library": "lucide",
+                              "fill": "#FFFFFFB3"
+                            },
+                            {
+                              "type": "text",
+                              "id": "lwIds",
+                              "name": "Home",
+                              "fill": "#FFFFFFB3",
+                              "content": "Home",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "k93oKx",
+                              "name": "Sep",
+                              "width": 12,
+                              "height": 12,
+                              "icon": "chevron-right",
+                              "library": "lucide",
+                              "fill": "#FFFFFF80"
+                            },
+                            {
+                              "type": "text",
+                              "id": "aFscF",
+                              "name": "Current",
+                              "fill": "$color-white",
+                              "content": "About us",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m1dim",
+                          "name": "H1",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MuNp3",
+                              "name": "H1 text",
+                              "fill": "$color-white",
+                              "content": "The family behind",
+                              "lineHeight": 1.06,
+                              "fontFamily": "$font-heading",
+                              "fontSize": "$fs-fluid-lg",
+                              "fontWeight": "600",
+                              "letterSpacing": -0.8
+                            },
+                            {
+                              "type": "text",
+                              "id": "UDvBz",
+                              "name": "H1 accent",
+                              "fill": "$color-tertiary-light",
+                              "content": "Acme Plumbing.",
+                              "lineHeight": 1.06,
+                              "fontFamily": "$font-accent",
+                              "fontSize": "$fs-accent-lg",
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.8,
+                              "fontStyle": "italic"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "XzJ8c",
+                          "name": "Lead",
+                          "fill": "#E3ECEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Serving Springfield since 2015: one owner, twelve licensed plumbers, and a flat price before we start.",
+                          "lineHeight": 1.55,
+                          "textAlign": "center",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-base",
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GeHCD",
+                          "name": "Call button",
+                          "width": "fill_container",
+                          "height": 52,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "gap": "$space-xsm",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "R8zvUF",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "phone",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            },
+                            {
+                              "type": "text",
+                              "id": "AYOQ8",
+                              "name": "Label",
+                              "fill": "$color-heading-dark",
+                              "content": "Call (555) 010-0000",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-base",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qidmZ",
+                      "name": "Green band (2 × 2)",
+                      "width": "fill_container",
+                      "fill": "$color-primary",
+                      "layout": "vertical",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        "$space-sm",
+                        "$space-md"
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "YPB90",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "hsFsK",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "w9QO5",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "4.9 ★",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "nUQ7p",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "Google reviews",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VFE2U",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "I64YQk",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "11 yrs",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "uu24o",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "in Springfield",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WTeVg",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "r5q1sM",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "B3EX4",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "9,800+",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fVTiN",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "jobs done",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TPlD0",
+                              "name": "Fact",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "EYzV9",
+                                  "name": "Value",
+                                  "fill": "$color-white",
+                                  "content": "12",
+                                  "fontFamily": "$font-heading",
+                                  "fontSize": "$fs-md",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "rUv48",
+                                  "name": "Label",
+                                  "fill": "#FFFFFFCC",
+                                  "content": "licensed plumbers",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$fs-2xsm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gpzLF",
+                      "name": "Page content starts",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        32,
+                        "$space-md"
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "jkRoG",
+                          "name": "Pill",
+                          "height": 26,
+                          "fill": "$color-tint",
+                          "cornerRadius": "$round-pill",
+                          "padding": [
+                            0,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ic5mV",
+                              "name": "Label",
+                              "fill": "$color-secondary",
+                              "content": "Our story",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "eE4vq",
+                          "name": "Next H2",
+                          "fill": "$color-heading-dark",
+                          "content": "It started with one van",
+                          "fontFamily": "$font-heading",
+                          "fontSize": "$fs-fluid-ml",
+                          "fontWeight": "600",
+                          "letterSpacing": -0.6
+                        }
+                      ]
                     }
                   ]
                 }
