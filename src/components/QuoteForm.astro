@@ -33,6 +33,15 @@ const webhook = publicSite.leadWebhookUrl;
         <p class="quote-form__lead">{copy.lead}</p>
     </div>
 
+    <!-- Filled by offers.js when a visitor claims an offer, so the office sees which deal it was. -->
+    <p class="quote-form__offer" hidden>
+        <span>{copy.offer} <strong class="quote-form__offer-name"></strong></span>
+        <button class="quote-form__offer-remove" type="button" aria-label={copy.removeOffer}>
+            <Icon name="x" src="abovethefold" size={14} />
+        </button>
+    </p>
+    <input class="quote-form__offer-input" type="hidden" name="offer" value="" />
+
     <div class="quote-form__field">
         <label class="quote-form__label" for={field("service")}>{copy.service.label}</label>
         <div class="quote-form__control">

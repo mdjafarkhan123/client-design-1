@@ -208,8 +208,10 @@
         font-size: var(--fs-xl);
     }
     /* The card's top sits 376px above the photo's foot (the band under the photo is 84px). */
+    /* Above the headline block (z-index 1), which spans the full width under the card. */
     .hero__form-wrapper {
         position: absolute;
+        z-index: 2;
         top: calc(100% - 84px - 376px);
         left: 0;
         right: 0;

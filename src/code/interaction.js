@@ -18,6 +18,10 @@ import { initStickyBar } from "./modules/stickybar.js";
 initMobileMenu();
 // Phone sticky bar — immediate too, so it hides before the visitor scrolls.
 initStickyBar();
+// A claimed offer from another page (/?offer=<id>#quote): show it in the quote form straight away.
+if (new URLSearchParams(location.search).has("offer")) {
+    import("./modules/offers.js").then((module) => module.applyFromUrl());
+}
 
 // ─────────────────────────────────────────────
 // 2. CORE (Lenis + GSAP + lazy load)
@@ -76,6 +80,7 @@ const SECTION_MODULES = {
     // ".faq": () => import("./modules/accordion.js"),
     ".reviews": () => import("./modules/reviews.js"),
     ".work": () => import("./modules/work.js"),
+    ".offers": () => import("./modules/offers.js"),
 };
 
 const sectionObserver = new IntersectionObserver(

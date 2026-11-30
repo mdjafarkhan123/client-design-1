@@ -222,3 +222,32 @@
         font-size: var(--fs-sm);
     }
 }
+/* The claimed offer (offers.js shows it). */
+.quote-form__offer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xsm);
+    padding: var(--space-2xsm) var(--space-2xsm) var(--space-2xsm) var(--space-xsm);
+    border-radius: var(--round-md);
+    background-color: var(--color-tint);
+    font-size: var(--fs-2xsm);
+    color: var(--color-secondary);
+}
+.quote-form__offer > span {
+    flex: 1;
+}
+.quote-form__offer[hidden] {
+    display: none;
+}
+.quote-form__offer-remove {
+    display: inline-flex;
+    flex: none;
+    width: auto;
+    padding: var(--space-3xsm);
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}

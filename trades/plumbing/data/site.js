@@ -113,6 +113,9 @@ export const quoteForm = {
     submit: "Get my free estimate",
     call: `Or call ${contact.phone}`,
     privacy: "No spam, ever",
+    // Shown in the form after "Claim offer", followed by the offer: "Offer: $50 off Water heater installation".
+    offer: "Offer:",
+    removeOffer: "Remove the offer",
 };
 
 /* ============================ Rating ============================ */

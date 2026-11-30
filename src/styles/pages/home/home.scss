@@ -1709,3 +1709,291 @@
         padding-top: 0;
     }
 }
+
+/*======== Offers & financing ========*/
+// Phones: centred heading, the coupons in a swipe row, the financing card under them, the fine print.
+// From 768px: the coupons and the financing card share one row and stretch to fill it, so two coupons and
+// financing still look complete; a coupon gets a torn-ticket line between its offer and its foot.
+.offers {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.offers__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xsm);
+    text-align: center;
+
+    .eyebrow {
+        align-self: center;
+    }
+}
+.offers__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.offers__intro {
+    max-width: 560px;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.offers__deals {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+.offers__list {
+    display: flex;
+    gap: var(--space-xsm);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+// Positioned, so the claim link's hidden screen-reader text stays inside the swipe row.
+.offers__coupon {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 270px;
+    min-height: 220px;
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+    scroll-snap-align: start;
+}
+// Past its last day (offers.js).
+.offers__coupon[hidden] {
+    display: none;
+}
+.offers__top {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    padding: var(--space-lg) var(--space-lg) var(--space-sm);
+}
+.offers__amount {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-ml);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--color-primary);
+}
+.offers__name {
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    line-height: 1.3;
+}
+.offers__text {
+    font-size: var(--fs-2xsm);
+    line-height: 1.5;
+}
+.offers__perforation {
+    display: none;
+}
+.offers__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xsm);
+    padding: var(--space-sm) var(--space-lg) var(--space-md);
+    border-top: 1px solid var(--color-border);
+}
+.offers__ends {
+    font-size: var(--fs-3xsm);
+    line-height: 1.2;
+}
+.offers__claim {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary);
+    text-decoration: none;
+
+    .icon {
+        width: 14px;
+        height: 14px;
+        transition: translate var(--transition);
+    }
+
+    &:hover .icon {
+        translate: 3px 0;
+    }
+}
+.offers__financing {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding: var(--space-lg);
+    border-radius: var(--round-lg);
+    background-color: var(--color-primary);
+    color: rgb(255 255 255 / 85%);
+}
+.offers__financing-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.offers__financing-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-2xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #cdebe5;
+}
+.offers__financing-icon {
+    display: none;
+}
+.offers__financing-title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--color-white);
+}
+.offers__financing-text {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+}
+.offers__rate {
+    min-height: 50px;
+    font-size: var(--fs-sm);
+
+    .icon {
+        color: var(--color-heading-dark);
+    }
+}
+.offers__fine {
+    margin-top: calc(var(--space-sm) - var(--space-fluid-lg));
+    font-size: var(--fs-3xsm);
+    line-height: 1.5;
+    text-align: center;
+}
+
+@include respond-to(tablet) {
+    .offers__head {
+        gap: var(--space-md);
+    }
+    .offers__intro {
+        font-size: var(--fs-md);
+    }
+    // Two cards a row; four are too narrow below 1200px.
+    .offers__deals {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+    }
+    .offers__list {
+        display: contents;
+    }
+    .offers__coupon {
+        width: auto;
+        min-height: 262px;
+        overflow: hidden;
+    }
+    .offers__top {
+        gap: var(--space-xsm);
+        padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .offers__amount {
+        font-size: var(--fs-fluid-md);
+    }
+    .offers__name {
+        font-family: var(--font-heading);
+        font-size: var(--fs-lg);
+        letter-spacing: -0.015em;
+    }
+    .offers__text {
+        font-size: var(--fs-xsm);
+    }
+    // The torn-ticket line: a half circle cut from each side and a dashed rule between them.
+    .offers__perforation {
+        position: relative;
+        display: block;
+        height: 20px;
+        margin-inline: var(--space-lg);
+        background: linear-gradient(90deg, var(--color-border) 4px, transparent 4px) 0 50% / 12px 2px repeat-x;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--color-background);
+        }
+        &::before {
+            left: calc(-1 * var(--space-lg) - 10px);
+        }
+        &::after {
+            right: calc(-1 * var(--space-lg) - 10px);
+        }
+    }
+    .offers__bottom {
+        padding: var(--space-sm) var(--space-lg) var(--space-lg);
+        border-top: 0;
+    }
+    .offers__ends {
+        font-size: var(--fs-2xsm);
+    }
+    .offers__claim {
+        gap: var(--space-2xsm);
+        font-size: var(--fs-xsm);
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+    }
+    .offers__financing {
+        justify-content: space-between;
+        gap: var(--space-lg);
+        padding: var(--space-xl);
+    }
+    .offers__financing-label {
+        font-size: var(--fs-xsm);
+        font-weight: 600;
+        color: #d2efe9;
+    }
+    .offers__financing-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--round-md);
+        background-color: rgb(255 255 255 / 12%);
+        color: var(--color-white);
+    }
+    .offers__rate {
+        min-height: 48px;
+    }
+}
+
+@include respond-to(desktop) {
+    // Every card in one row, stretched to fill it.
+    .offers__deals {
+        grid-template-columns: none;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+    }
+}

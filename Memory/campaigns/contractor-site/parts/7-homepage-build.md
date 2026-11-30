@@ -10,35 +10,33 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 
 ## Steps
 
-- [x] Announcement bar, sticky header with Services/Areas dropdowns (`Header.astro`)
-- [x] Hero, review-sites band, quote form (`QuoteForm.astro`), rating chip (`RatingBadge.astro`)
-- [x] Phone sticky bar (`Footer.astro`, `stickybar.js`)
-- [x] Services (2026-11-30): emergency call card + photo cards; phone rows; `.eyebrow` label in `base.scss`
-- [x] Why choose us (2026-11-30): guarantees, photo with review and owner cards (owner card from 768px)
-- [x] How it works (2026-11-30): four step cards; call button from 768px (the sticky bar has it on phones)
-- [x] Reviews (2026-11-30): rating summary, cards from `reviews.js` in a scroll-snap row; `reviews.js` module adds
-  arrows (768px+) and dots (phones); `.eyebrow--dark` in `base.scss`
-- [ ] Our work, Offers, About, Service areas (after 7b), FAQ, Tips, final CTA
+- [x] Header, hero, band, quote form, rating chip, sticky bar; Services, Why choose us, How it works (`.eyebrow`)
+- [x] Reviews: `reviews.js` data, scroll-snap row, `reviews.js` module (arrows 768px+, dots on phones)
+- [x] Our work: `work.js` data; slider + photos or a featured job's facts; video dialog (`work.js` module);
+  placeholder clips made from the posters with ffmpeg
+- [x] Offers: `offers.js` data; "Claim offer" fills the form's hidden `offer` field and chip (`offers.js` module,
+  `?offer=<id>`). Fixed: the hero headline block covered the form's top on desktop (wrapper `z-index: 2`)
+- [ ] About, Service areas (after 7b), FAQ, Tips, final CTA
 - [ ] Footer to the design (starter footer still shows)
 
 ## Next
 
-Build "Our work" from `I1A5m` (desktop) and `ZwXVv` (phone); read `section-content.md` for its fallbacks and the
-frame `s7fz2` (the job-details variant). Reuse the Reviews swipe-row pattern (scroll-snap list, a module for
-controls) for the phone rows. Section labels use the shared `.eyebrow` class; the H2 pattern is `title <span class="marked-text">accent</span>` (see Services in `index.astro`); add `marked-text--line` when the accent starts its own line.
+Build "About & team" from `e2m3I` (desktop) and `C4ZvxN` (phone); then FAQ (`I2Jj0e`/`iksfC`), Tips (`AA6tt`/`DirDZ`),
+final CTA (`tcxjK`/`JP14k`), Footer (`v9mmC`/`FRCP9`); Service areas (`ObHcB`/`TX4Cg`) waits for 7b. Phone swipe rows:
+negative-gutter scroll-snap list (see `.work__photos`); give a card `position: relative` when it holds
+`.visually-hidden` text, or it widens the page. Labels use `.eyebrow`; H2 is `title <span class="marked-text">`.
 
 ## Proof
 
 Playwright headless at 1440, 900 and 390 (`npx astro preview`); section heights within a few px of the design:
 Services 1319/1436, Why 943/1201, How 788/1290, Reviews 871/663 (design 833: the first quote wraps to 5 lines).
-Hero, form, dropdown and sticky bar behave as designed; Reviews arrows, dots and no-JS keyboard scroll work.
+Work 1628/1330 (design 1625/1350), Offers 846/822 (+ fine print). Hero, form, dropdown, sticky bar, Reviews
+arrows, slider, video dialog and claim offer all tested; no sideways page scroll at 390.
 
 ## Notes
 
 - Menu links point at the inner pages (`/services/…`, `/areas/…`, `/about/`…), which 404 until parts 8–13. The form
   sends to `/thank-you/` (GET) until a client's `leadWebhookUrl` is set; that page comes in part 11.
-- Service photos are `images/services/<slug>.jpg` with `photoAlt` in `services.js`. A trade without
-  `emergency` shows the photo cards only, three to a row.
 - Placeholder copy a client must confirm: How it works step 4 says "monthly payments" (edit it if the client
   offers no financing); the Why choose us review (Laura M.) is placeholder text until real reviews arrive.
 - Reviews show the month and year ("Nov 2026"), not "3 days ago" as drawn: a static build would let a relative

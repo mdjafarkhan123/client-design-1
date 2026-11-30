@@ -140,3 +140,16 @@ export const workSection = {
     playHint: "play the video",
     close: "Close the video",
 };
+
+// Offers & financing: the deals are in offers.js. A coupon's end date shows as "Ends Dec 31".
+export const offersSection = {
+    label: "Offers & financing",
+    title: "Save on your",
+    accent: "next repair.",
+    intro: "Mention an offer when you book. Bigger job? Spread the cost with simple monthly payments.",
+    ends: "Ends",
+    always: "Always on",
+    claim: "Claim offer",
+    // Read after "Claim offer": "Claim offer, $50 off water heater installation".
+    claimHint: (coupon) => `${coupon.amount} ${coupon.title.toLowerCase()}`,
+};
