@@ -4,7 +4,7 @@ For every page after the homepage is done. Listed in [DesignPreference.md](../De
 
 Draw every subpage in Pencil first, as a whole page, before any code.
 
-1. **Think about the page before you draw.** Ask yourself who opens this page and why, what they need to see to trust us, and what we want them to do next: call, text or ask for a quote. Then list the sections that answer that, in order, and show me the list first. Leave out anything that is just filler.
+1. **Think about the page before you draw.** Ask yourself who opens this page and why, what they need to see to trust us, and what we want them to do next: call, text or ask for a quote. Then list the sections that answer that, in order, and show me the list first. Leave out anything that is just filler. Design references guide the look only, never which sections the page has.
 
 2. **Reuse the homepage.** If a homepage section already does the job, like reviews, guarantees or the final call to action, use the same section. You may change only its colour so it doesn't match the section next to it. Draw a new section only for what this page alone needs.
 

@@ -1,6 +1,6 @@
 # Design preferences
 
-How Jafar wants a site designed. The rules are in two pages, one for each stage; read the one for the stage you are at.
+How Jafar wants a site designed. These rules are for designing in Pencil, not for building the site. The rules are in two pages, one for each stage; read the one for the stage you are at.
 
 | Page                                     | Stage                                                                   | Read when                                                            |
 | ---------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------- |
