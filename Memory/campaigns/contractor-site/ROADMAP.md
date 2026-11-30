@@ -9,7 +9,7 @@
 | 3 Homepage desktop design | `homepage.md`, `getting-leads.md` | full homepage at 1440 in `design.pen` | 2 | Jafar approves the whole page | Done 2026-11-30 — proof: `design.pen` frame "Home — desktop 1440 · review v3 (open hero)" |
 | 4 Plan approval | all topics | approved core, sections, page list, lead rules | 3 | Jafar's yes saved in `NOW.md` | Homepage approved 2026-11-30; core and page list wait |
 | 5 Homepage phone design | `homepage.md` | homepage at 390, sticky bar, form on phone | 3 | Jafar approves the phone page | Done 2026-11-30 — proof: `design.pen` frame "Home — mobile 390 · v3" |
-| 6 Tokens and fonts | `design-system.md` | `design.pen` variables into `critical.css`, fonts in `public/fonts` | 3 | build passes; tokens match the design | Design side done 2026-11-30; `critical.css` next |
+| 6 Tokens and fonts | `design-system.md` | `design.pen` variables into `critical.css`, fonts in `public/fonts` | 3 | build passes; tokens match the design | Done 2026-11-30 — colours, `--fs-2xsm`/`--fs-3xsm`, `--color-tertiary-light` in `critical.css`; fluid tokens and fonts already matched |
 | 7 Homepage build | `homepage.md`, `section-content.md`, `design-system.md`, `getting-leads.md` | Header, Footer, all sections, data in `trades/plumbing/data/` | 5, 6; Jafar chose to build before 4 (2026-11-30) | both builds pass; 1440 and 390 match the design; form works without JavaScript | Not started |
 | 7b Map pin animation | `homepage.md` § Still open | design in `design.pen` of animated town pins on the static map | 3 | Jafar approves | Not started |
 | 8 Service page | `site-pages.md` | design, then build, of `/services/` and one page per service | 7 | Jafar approves; every service in data has its page | Not started |

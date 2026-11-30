@@ -4,8 +4,8 @@
    share: pages/sections/critical/), passed to Layout through its `critical` prop. Plain CSS: write media
    queries with the breakpoint values in utils/_mixins.scss. */
 
-/* Fonts: placeholder files in public/fonts (Inter Tight headings, Inter body, Instrument Serif italic accent;
-   Latin subsets, OFL). Replace the files, keep the family names, when the new design picks its fonts. */
+/* Fonts in public/fonts, the ones the design uses: Inter Tight headings, Inter body, Instrument Serif italic
+   accent (Latin subsets, OFL). To change a font, replace its file and keep the family name. */
 @font-face {
     font-display: swap;
     font-family: Heading;
@@ -37,28 +37,30 @@
     line-gap-override: 0%;
 }
 :root {
-    /* Design tokens: names stay, values are neutral placeholders. Set them from the new design.pen variables.
-       Surfaces never blend: background, white (cards) and offwhite/tint must all differ.
-       Fluid tokens run from the 390px phone design to the 1440px desktop design. */
-    --color-primary: #1f1f1f;
-    --color-secondary: #3a3a3a;
-    --color-tertiary: #5a5a5a;
-    --color-accent: #8a8a8a;
+    /* Design tokens: the same names and values as the design.pen variables (docs/plans/contractor-site/
+       design-system.md). Surfaces never blend: background, white (cards) and offwhite/tint must all differ.
+       Fluid tokens run from the 390px phone design to the 1440px desktop design.
+       --color-accent marks emergencies only. */
+    --color-primary: #0b8070;
+    --color-secondary: #07655a;
+    --color-tertiary: #109482;
+    --color-tertiary-light: #5fdcc3;
+    --color-accent: #c2410c;
     --color-heading-white: var(--color-white);
-    --color-heading-dark: var(--color-primary);
-    --color-text-white: #c8c8c8;
-    --color-text-dark: #555;
-    --color-background: #f4f4f4;
+    --color-heading-dark: var(--color-dark);
+    --color-text-white: #b9c9cb;
+    --color-text-dark: #4b5d62;
+    --color-background: #eff6f2;
     --color-white: #fff;
-    --color-offwhite: #e9e9e9;
-    --color-dark: #111;
-    --color-hover: #6f6f6f;
-    --color-success: #2e9e5b;
+    --color-offwhite: #eaf0ee;
+    --color-dark: #0c1f24;
+    --color-hover: #07655a;
+    --color-success: #1e9e5a;
     --color-error: #d64545;
     --color-warning: #e8b23a;
-    --color-border: #dcdcdc;
+    --color-border: #dce5e3;
     --color-border-light: #ffffff24;
-    --color-tint: #e0e0e0;
+    --color-tint: #ddf2ec;
     --color-star: #f5b83d;
     --color-facebook: #1877f2;
     --color-google-green: #34a853;
@@ -69,6 +71,8 @@
         Body, Body Fallback, system-ui, -apple-system, Helvetica, Arial,
         sans-serif;
     --font-accent: Accent, Georgia, "Times New Roman", serif;
+    --fs-3xsm: 1.2rem;
+    --fs-2xsm: 1.3rem;
     --fs-xsm: 1.4rem;
     --fs-sm: 1.5rem;
     --fs-base: 1.6rem;

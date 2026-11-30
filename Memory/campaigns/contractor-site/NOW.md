@@ -9,9 +9,9 @@
 "Home — mobile 390 · v3"), both on the token variables; reference frame "Design system — tokens"; photos in
 `design-images/`.
 
-**Next part:** 6 Tokens and fonts — copy the `design.pen` variables into `src/styles/critical.css`
-(`design-system.md`), then 7 Homepage build from the top: header, hero, logo band, quote form. Jafar: "in the next
-session we'll just develop" (2026-11-30); it may take several sessions.
+**Next part:** 7 Homepage build from the top: header, hero, logo band, quote form (part 6, tokens, done
+2026-11-30). Jafar: "in the next session we'll just develop" (2026-11-30); it may take several sessions. Colours the
+design uses outside the tokens (overlays, map) go into the section styles as they are built.
 
 **Later:** 7b map pin animation design before the Service areas section is built; inner pages are designed in
 `design.pen`, then built.
