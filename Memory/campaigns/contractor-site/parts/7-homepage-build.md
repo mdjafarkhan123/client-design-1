@@ -13,22 +13,25 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 - [x] Announcement bar, sticky header with Services/Areas dropdowns (`Header.astro`)
 - [x] Hero, review-sites band, quote form (`QuoteForm.astro`), rating chip (`RatingBadge.astro`)
 - [x] Phone sticky bar (`Footer.astro`, `stickybar.js`)
-- [ ] Services — it must leave room top-right for the form card, which hangs 166px into it at 1440
+- [x] Services (2026-11-30): emergency call card + photo cards; phone rows; `.eyebrow` label in `base.scss`
 - [ ] Why choose us, How it works, Reviews, Our work, Offers, About, Service areas (after 7b), FAQ, Tips, final CTA
 - [ ] Footer to the design (starter footer still shows)
 
 ## Next
 
-Build the Services section from `QDhuH` (desktop) and `UBpqE` (phone): copy and prices are already in
-`trades/plumbing/data/services.js`; add a `photo` per service and the photos from `design-images/`.
+Build "Why choose us" from `hdJSX` (desktop) and `weWxB` (phone). Section labels use the shared `.eyebrow`
+class; the H2 pattern is `title <span class="marked-text">accent</span>` (see Services in `index.astro`).
 
 ## Proof
 
 - Screenshots at 1440 and 390 (Playwright headless, `npx astro preview`): hero, band, form match the design;
   dropdown opens on hover and from its button; sticky bar hides while the hero call button or form shows.
+- Services: section height 1319 at 1440 and 1436 at 390, as in the design; checked at 900 too.
 
 ## Notes
 
 - Menu links point at the inner pages (`/services/…`, `/areas/…`, `/about/`…), which 404 until parts 8–13. The form
   sends to `/thank-you/` (GET) until a client's `leadWebhookUrl` is set; that page comes in part 11.
+- Service photos are `images/services/<slug>.jpg` with `photoAlt` in `services.js`. A trade without
+  `emergency` shows the photo cards only, three to a row.
 - The dropdown panels and the phone menu are not in `design.pen`; they use the card style of the form.

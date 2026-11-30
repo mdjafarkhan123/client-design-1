@@ -1,3 +1,325 @@
 @use "/src/styles/utils" as *;
 
 // Homepage sections below the first screen. Each build part adds its section here, in page order.
+
+/*======== Services ========*/
+// Phones: heading, the emergency photo card, the services as rows, then "See all services".
+// From 768px: photo cards in three columns. From 1200px: the emergency card is a tall column beside them, and the
+// link sits right of the heading, low enough to clear the quote form that hangs 166px into this section.
+.services {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.services__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.services__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.services__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.services__all {
+    order: 1;
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-sm);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+.services__grid {
+    display: grid;
+    gap: var(--space-xsm);
+}
+
+// The emergency card: photo, a dark shade from the middle down, and the call button at its foot.
+.services__emergency {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 380px;
+    margin-bottom: calc(var(--space-fluid-lg) - var(--space-xsm));
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--color-dark) 0%, transparent) 20%,
+            color-mix(in srgb, var(--color-dark) 95%, transparent) 75%
+        );
+    }
+}
+.services__emergency-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.services__emergency-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding: var(--space-lg);
+}
+.services__tag {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--space-2xsm);
+    min-height: 26px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-accent);
+    font-size: var(--fs-3xsm);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+.services__emergency-title {
+    font-weight: 600;
+    color: var(--color-white);
+}
+.services__emergency-text {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+    color: #e3ecec;
+}
+.services__call {
+    min-height: 50px;
+    margin-top: var(--space-2xsm);
+    background-color: var(--color-accent);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--color-white);
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--color-accent) 85%, var(--color-dark));
+    }
+}
+
+// A service card: the whole card follows the link in its name.
+.services__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-2xsm);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+
+    &:focus-within {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+.services__photo {
+    flex: none;
+    width: 68px;
+    height: 68px;
+    border-radius: var(--round-md);
+    object-fit: cover;
+}
+// Phones: name and price in the left column, the arrow on the right (the foot's box is dropped so its price
+// and arrow join this grid).
+.services__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px var(--space-sm);
+    min-width: 0;
+}
+.services__name {
+    font-size: var(--fs-md);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.services__link {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+}
+.services__desc {
+    display: none;
+}
+.services__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.services__foot {
+    display: contents;
+}
+.services__price {
+    grid-row: 2;
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+.services__go {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+.services__card:hover .services__go {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+@include respond-to(tablet) {
+    .services__head {
+        max-width: 600px;
+        gap: var(--space-md);
+    }
+    .services__intro {
+        font-size: var(--fs-md);
+    }
+    .services__all {
+        align-self: flex-start;
+    }
+    .services__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-3xl) var(--space-lg);
+    }
+    .services__emergency {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+    .services__emergency-body {
+        max-width: 560px;
+        gap: var(--space-sm);
+        padding: var(--space-xl);
+    }
+    .services__emergency-title {
+        font-size: var(--fs-fluid-md);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+    .services__emergency-text {
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+    }
+    .services__call {
+        min-height: 52px;
+        margin-top: 0;
+    }
+    .services__card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        background-color: transparent;
+
+        &:hover .services__photo {
+            transform: scale(1.03);
+        }
+    }
+    .services__photo {
+        width: 100%;
+        height: 200px;
+        border-radius: var(--round-lg);
+        transition: transform var(--transition);
+    }
+    .services__body {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-sm);
+        padding: var(--space-md) var(--space-3xsm) 0;
+    }
+    .services__text {
+        gap: var(--space-2xsm);
+    }
+    .services__name {
+        font-size: var(--fs-lg);
+    }
+    .services__desc {
+        display: block;
+        font-size: var(--fs-xsm);
+        line-height: 1.5;
+    }
+    .services__foot {
+        display: flex;
+        flex: 1;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+    .services__price {
+        font-size: var(--fs-sm);
+        font-weight: 700;
+    }
+    // Keeps the arrow at the right when a service has no price.
+    .services__go {
+        margin-left: auto;
+        background-color: var(--color-tint);
+        color: var(--color-secondary);
+    }
+}
+
+@include respond-to(desktop) {
+    .services__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--space-fluid-xl);
+    }
+    .services__head {
+        max-width: 560px;
+    }
+    // Bottom of the heading's row, below the quote form card.
+    .services__all {
+        order: 0;
+        align-self: end;
+        min-height: 46px;
+        padding-inline: var(--space-md);
+    }
+    .services__grid {
+        grid-column: 1 / -1;
+    }
+    .services__grid--emergency {
+        grid-template-columns: 392fr repeat(3, minmax(0, 259fr));
+    }
+    .services__emergency {
+        grid-column: 1;
+        grid-row: span 2;
+    }
+    .services__emergency-body {
+        max-width: none;
+    }
+}

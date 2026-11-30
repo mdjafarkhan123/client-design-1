@@ -28,3 +28,17 @@ export const proofLogos = {
     label: "Find our reviews on",
     items: ["Google", "Yelp", "Angi", "BBB", "HomeAdvisor", "Nextdoor", "Facebook"],
 };
+
+// Services: one card per service in services.js, its photo images/services/<slug>.jpg. The emergency service
+// becomes the tall photo card with the call button (only when client.js has `emergency: true`).
+export const servicesSection = {
+    label: "Our services",
+    title: "Every plumbing job, fixed",
+    accent: "right the first time.",
+    intro: "From a dripping faucet to a burst pipe at 2 a.m. — one call, one licensed plumber, one flat price agreed before we start.",
+    allLink: "See all services",
+    emergencyTag: "24/7 · nights & weekends",
+    emergencyCall: `Call now ${publicSite.contact.phone}`,
+    // Read after each card's name by screen readers: "Drain cleaning, see the service".
+    cardLinkHint: "see the service",
+};
