@@ -175,6 +175,22 @@ export const aboutSection = {
     ownerAlt: `${publicSite.owner}, the owner, holding a pipe wrench in the workshop`,
 };
 
+// Service areas: the towns in areas.js, each linking to its page, beside the map images/home/service-map.jpg,
+// which opens the business on Google Maps. The title is written before its accent words, which show on their own
+// line in italics. `notListed`, the call link and `notListedEnd` make one line under the towns.
+export const areasSection = {
+    label: "Service areas",
+    title: "Proudly serving",
+    accent: `Greater ${publicSite.city}.`,
+    intro: "Local plumbers based minutes from you, with vans across the county so help is never far away.",
+    townsLabel: "Towns we serve",
+    mapAlt: `Map of the towns we serve around ${publicSite.city}. Opens ${publicSite.name} in Google Maps`,
+    office: `${publicSite.name.split(" ")[0]} HQ · ${publicSite.city}`,
+    notListed: "Don't see your town?",
+    call: `Call ${publicSite.contact.phone}`,
+    notListedEnd: "— we'll tell you right away.",
+};
+
 // FAQ: the questions are in questions.js. The person card is whoever answers the phones; their photo is
 // images/home/office.jpg. Phones show the first five questions and a button for the rest.
 export const faqSection = {

@@ -2168,6 +2168,276 @@
     }
 }
 
+/*======== Service areas ========*/
+// Phones: heading and intro, the map with the office pin, the towns two to a row, the "not listed" line.
+// From 768px: every pin on the map, the towns three to a row. From 1200px: heading, towns (three columns) and the line left, centred beside
+// the tall map. The towns fill each column top to bottom, so the list keeps its order at every width.
+.areas {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.areas__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+.areas__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.areas__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.areas__intro {
+    max-width: 520px;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+
+// The map opens the business on Google Maps; the pins sit on it at their town's spot (areas.js).
+.areas__map {
+    position: relative;
+    display: block;
+    aspect-ratio: 358 / 260;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-tint);
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 4px;
+    }
+}
+.areas__map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+
+    .areas__map:hover & {
+        transform: scale(1.03);
+    }
+}
+.areas__pin {
+    position: absolute;
+    top: var(--y);
+    left: calc(var(--x) - 17px);
+    display: none;
+    align-items: center;
+    gap: 6px;
+    transform: translateY(-50%);
+}
+.areas__dot {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    box-shadow: 0 6px 16px rgb(12 31 36 / 20%);
+    color: var(--color-primary);
+}
+.areas__pin-label {
+    padding: var(--space-2xsm) var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    box-shadow: 0 4px 14px rgb(12 31 36 / 13%);
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-heading-dark);
+}
+// The office: the brand mark in a large brand-coloured pin, its name in a dark label under it.
+.areas__pin--office {
+    left: var(--x);
+    top: calc(var(--y) - 22px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    transform: translateX(-50%);
+
+    .areas__dot {
+        width: 44px;
+        height: 44px;
+        border: 2px solid var(--color-white);
+        background-color: var(--color-primary);
+    }
+    .areas__pin-label {
+        padding-block: 7px;
+        background-color: var(--color-dark);
+        font-size: var(--fs-3xsm);
+        color: var(--color-white);
+    }
+}
+.areas__logo {
+    flex: none;
+    width: 38px;
+    height: 38px;
+
+    .logo__bg {
+        fill: transparent;
+    }
+    .logo__icon {
+        color: var(--color-white);
+    }
+}
+
+.areas__towns {
+    columns: 2;
+    column-gap: var(--space-sm);
+}
+.areas__towns li {
+    break-inside: avoid;
+}
+.areas__town {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xsm);
+    // 46px rows with their line.
+    padding-block: 14px 13px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+    transition: color var(--transition);
+
+    .icon {
+        flex: none;
+        width: 15px;
+        height: 15px;
+        color: var(--color-primary);
+        transition: transform var(--transition);
+    }
+    &:hover {
+        color: var(--color-primary);
+
+        .icon {
+            transform: translate(2px, -2px);
+        }
+    }
+}
+
+.areas__note {
+    display: flex;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+    color: var(--color-heading-dark);
+
+    .icon {
+        flex: none;
+        width: 17px;
+        height: 17px;
+        margin-top: 2px;
+        color: var(--color-primary);
+    }
+}
+.areas__call {
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+        color: var(--color-hover);
+    }
+}
+
+@include respond-to(tablet) {
+    .areas__pin {
+        display: flex;
+    }
+    .areas__towns {
+        columns: 3;
+        column-gap: var(--space-lg);
+    }
+}
+
+@include respond-to(desktop) {
+    // 632 text · 560 × 600 map, the text centred beside it.
+    .areas__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 632fr) minmax(0, 560fr);
+        grid-template-rows: 1fr auto auto auto 1fr;
+        grid-template-areas:
+            ". map"
+            "head map"
+            "towns map"
+            "note map"
+            ". map";
+        // No gap around the empty rows that centre the text; the towns' margins space the text blocks.
+        gap: 0 var(--space-fluid-lg);
+    }
+    .areas__head {
+        grid-area: head;
+        gap: var(--space-xl);
+    }
+    .areas__title {
+        line-height: 1.06;
+    }
+    .areas__intro {
+        font-size: var(--fs-md);
+    }
+    .areas__map {
+        grid-area: map;
+        aspect-ratio: 560 / 600;
+        border-radius: var(--round-xl);
+    }
+    .areas__pin--office {
+        top: calc(var(--y) - 26px);
+        gap: 10px;
+
+        .areas__dot {
+            width: 52px;
+            height: 52px;
+            border: 0;
+            box-shadow: 0 6px 16px rgb(12 31 36 / 20%);
+        }
+        .areas__pin-label {
+            padding-block: var(--space-2xsm);
+            font-size: var(--fs-2xsm);
+        }
+    }
+    .areas__logo {
+        width: 44px;
+        height: 44px;
+    }
+    .areas__towns {
+        grid-area: towns;
+        margin-block: var(--space-xl);
+    }
+    .areas__town {
+        padding-block: var(--space-xsm) 11px;
+        font-size: var(--fs-base);
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+    }
+    .areas__note {
+        grid-area: note;
+        align-items: center;
+        font-size: var(--fs-sm);
+        font-weight: 500;
+        line-height: 1.2;
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            margin-top: 0;
+        }
+    }
+}
+
 /*======== FAQ ========*/
 // Phones: heading, the questions (the first five until "Show all", see faq.js), then the call-or-text card.
 // From 768px: every question shows. From 1200px: heading and the call-or-text block left, questions right.

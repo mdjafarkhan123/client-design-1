@@ -23,6 +23,10 @@ export const contactLinks = {
     mail: `mailto:${publicSite.contact.email}`,
     // Where quote buttons go: the homepage quote form.
     quote: "/#quote",
+    // The business on Google Maps, found by its name and address (the Service areas map).
+    map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        [publicSite.name, publicSite.address.street, publicSite.address.locality, publicSite.address.region].join(", "),
+    )}`,
     // Google Maps directions to the office address.
     directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
         [publicSite.address.street, publicSite.address.locality, publicSite.address.region, publicSite.address.postalCode].join(", "),

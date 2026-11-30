@@ -9,8 +9,8 @@
 "Home — mobile 390 · v3"), both on the token variables; reference frame "Design system — tokens"; photos in
 `design-images/`.
 
-**Current part:** 7 Homepage build — announcement bar, header, hero, review band, quote form, phone sticky bar,
-Services, Why choose us, How it works, Reviews, Our work, Offers, About, FAQ, Tips, final CTA, Footer built 2026-11-30; next: Jafar reviews the homepage ([note](parts/7-homepage-build.md)).
+**Current part:** 7 Homepage build — every section built 2026-11-30 (Service areas with still pins); next: Jafar
+reviews the homepage ([note](parts/7-homepage-build.md)).
 Colours the design uses outside the
 tokens go into the section styles as they are built.
 
