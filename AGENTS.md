@@ -9,6 +9,9 @@ work from planning through design, building, checking and handover, including `r
 check the project's setup. It keeps the current position in `Memory/`. Clear single-session tasks take its short
 path.
 
+**Saving campaign memory.** In campaign work, before saying you are done, ask Jafar
+"Shall I update the campaign memory now?" and save once he says yes.
+
 ## Working together
 
 Several agents work in the main project folder, on `main`, at the same time. Claims keep them apart; manage
