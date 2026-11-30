@@ -13,7 +13,7 @@ that file, so a trade adds a service or a town by adding an entry.
 | Service page (one per service) | `/services/<service>/` | Hero with the same overlapping form; signs you need it; what's included; price or "from $"; how it works; reviews about this service; before/after; FAQ for this service; related services; towns served; final call to action. |
 | Areas list | `/areas/` | Map and every town as a card, grouped by region. |
 | Town page (one per town) | `/areas/<town>/` | Hero "Plumber in <town>" with the form; services offered there; reviews from that town; local notes (neighbourhoods, response time); FAQ; nearby towns. |
-| About | `/about/` | Owner story, team, licence and insurance, values, community work, stats, call to action. |
+| About | `/about/` | Drawn 2026-11-30, waits for review: photo hero with breadcrumbs and stats strip; owner story with timeline; six promises; team cards; licence and insurance you can check; reviews naming the plumber; community work; final call to action. |
 | Reviews | `/reviews/` | Rating summary per platform, all review cards with filters by service, "leave a review" link. |
 | Our work | `/our-work/` | Before/after jobs with town, problem, fix and photos; filter by service. |
 | Offers & financing | `/offers/` | Current coupons with terms and expiry, financing explained, quote form. |

@@ -77,3 +77,5 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   multi-location ... Because contractor will basically want some real map" and it "will only load after user
   interaction" · Decided: a real map with several locations replaces the static map image, loaded by the section's
   script; the map photo stays as its placeholder. Open: map provider; what "multi-location" covers.
+- 2026-11-30 · (unasked) · Jafar: "good building.. now we need to move forward. WE have to desing rest of the pages.
+  we can start with About page design" · Decided: homepage build accepted; inner-page design starts with About.

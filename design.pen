@@ -11431,1116 +11431,6 @@
     },
     {
       "type": "frame",
-      "id": "s7fz2",
-      "x": 5431,
-      "y": 6387,
-      "name": "Our work — with job details (when the client sends facts)",
-      "width": 1440,
-      "fill": "$color-white",
-      "layout": "vertical",
-      "gap": 48,
-      "padding": [
-        120,
-        80
-      ],
-      "children": [
-        {
-          "type": "frame",
-          "id": "lUJWP",
-          "name": "Head",
-          "width": "fill_container",
-          "justifyContent": "space_between",
-          "alignItems": "end",
-          "children": [
-            {
-              "type": "frame",
-              "id": "JWLBa",
-              "name": "Head left",
-              "layout": "vertical",
-              "gap": 18,
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "VYWNl",
-                  "name": "Pill Our work",
-                  "height": 30,
-                  "fill": "$color-tint",
-                  "cornerRadius": 999,
-                  "gap": 6,
-                  "padding": [
-                    0,
-                    12
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "ellipse",
-                      "id": "taHda",
-                      "name": "Dot",
-                      "fill": "$color-primary",
-                      "width": 6,
-                      "height": 6
-                    },
-                    {
-                      "type": "text",
-                      "id": "rXBJT",
-                      "name": "Label",
-                      "fill": "$color-secondary",
-                      "content": "Our work",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "v5b4H",
-                  "name": "H2",
-                  "layout": "vertical",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "lq3tw",
-                      "name": "H2 line 1",
-                      "fill": "$color-heading-dark",
-                      "content": "Real jobs.",
-                      "lineHeight": 1.06,
-                      "fontFamily": "$font-heading",
-                      "fontSize": 52,
-                      "fontWeight": "600",
-                      "letterSpacing": -1.4
-                    },
-                    {
-                      "type": "text",
-                      "id": "w5FurL",
-                      "name": "H2 accent",
-                      "fill": "$color-tertiary",
-                      "content": "Real results.",
-                      "lineHeight": 1.06,
-                      "fontFamily": "$font-accent",
-                      "fontSize": 60,
-                      "fontWeight": "normal",
-                      "letterSpacing": -0.6,
-                      "fontStyle": "italic"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "mmGCX",
-              "name": "Head right",
-              "width": 400,
-              "layout": "vertical",
-              "gap": 20,
-              "children": [
-                {
-                  "type": "text",
-                  "id": "bivV7",
-                  "name": "Intro",
-                  "fill": "$color-text-dark",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "Every job is photographed before and after, so you can see exactly what you are paying for.",
-                  "lineHeight": 1.6,
-                  "fontFamily": "$font-body",
-                  "fontSize": 17,
-                  "fontWeight": "normal"
-                },
-                {
-                  "type": "frame",
-                  "id": "GXnIB",
-                  "name": "Link See all projects",
-                  "height": 46,
-                  "cornerRadius": 999,
-                  "stroke": "$color-heading-dark",
-                  "strokeWidth": 1.5,
-                  "gap": 8,
-                  "padding": [
-                    0,
-                    20
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "lar9G",
-                      "name": "Label",
-                      "fill": "$color-heading-dark",
-                      "content": "See all projects",
-                      "fontFamily": "$font-body",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "yqJT8",
-                      "name": "Arrow",
-                      "width": 17,
-                      "height": 17,
-                      "icon": "arrow-right",
-                      "library": "lucide",
-                      "fill": "$color-heading-dark"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "frame",
-          "id": "W0tcSa",
-          "name": "Work body",
-          "width": "fill_container",
-          "gap": 48,
-          "alignItems": "center",
-          "children": [
-            {
-              "type": "frame",
-              "id": "RDdj1",
-              "name": "Before-after slider",
-              "clip": true,
-              "width": 800,
-              "height": 540,
-              "fill": "$color-offwhite",
-              "cornerRadius": 24,
-              "layout": "none",
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "l6EnOx",
-                  "x": 0,
-                  "y": 0,
-                  "name": "After photo",
-                  "width": 800,
-                  "height": 540,
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "design-images/generated-11.png",
-                    "mode": "cover"
-                  }
-                },
-                {
-                  "type": "frame",
-                  "id": "vTldr",
-                  "x": 0,
-                  "y": 0,
-                  "name": "Before clip",
-                  "clip": true,
-                  "width": 400,
-                  "height": 540,
-                  "layout": "none",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "Bi2Mm",
-                      "x": 0,
-                      "y": 0,
-                      "name": "Before photo",
-                      "width": 800,
-                      "height": 540,
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "design-images/generated-13.png",
-                        "mode": "cover"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "rectangle",
-                  "id": "lw1qQ",
-                  "x": 399,
-                  "y": 0,
-                  "name": "Handle line",
-                  "fill": "$color-white",
-                  "width": 3,
-                  "height": 540
-                },
-                {
-                  "type": "frame",
-                  "id": "O876xX",
-                  "x": 376,
-                  "y": 246,
-                  "name": "Handle knob",
-                  "width": 48,
-                  "height": 48,
-                  "fill": "$color-white",
-                  "cornerRadius": 999,
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#0C1F2440",
-                    "offset": {
-                      "x": 0,
-                      "y": 6
-                    },
-                    "blur": 18
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "oaZm3",
-                      "name": "Icon",
-                      "width": 22,
-                      "height": 22,
-                      "icon": "chevrons-left-right",
-                      "library": "lucide",
-                      "fill": "$color-heading-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "sMgEN",
-                  "x": 20,
-                  "y": 20,
-                  "name": "Tag Before",
-                  "height": 30,
-                  "fill": "#0C1F24B3",
-                  "cornerRadius": 999,
-                  "effect": {
-                    "type": "background_blur",
-                    "radius": 10
-                  },
-                  "padding": [
-                    0,
-                    12
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "OSOvC",
-                      "name": "Label",
-                      "fill": "$color-white",
-                      "content": "Before",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "r7pSjT",
-                  "x": 708,
-                  "y": 20,
-                  "name": "Tag After",
-                  "height": 30,
-                  "fill": "#0C1F24B3",
-                  "cornerRadius": 999,
-                  "effect": {
-                    "type": "background_blur",
-                    "radius": 10
-                  },
-                  "padding": [
-                    0,
-                    12
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "kdeyk",
-                      "name": "Label",
-                      "fill": "$color-white",
-                      "content": "After",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "600"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "Ujp0y",
-              "name": "Job details",
-              "width": "fill_container",
-              "layout": "vertical",
-              "gap": 24,
-              "children": [
-                {
-                  "type": "text",
-                  "id": "cV9Nj",
-                  "name": "Tag",
-                  "fill": "$color-primary",
-                  "content": "WATER HEATER  ·  RIVERTON",
-                  "fontFamily": "$font-body",
-                  "fontSize": 12,
-                  "fontWeight": "700",
-                  "letterSpacing": 1.2
-                },
-                {
-                  "type": "text",
-                  "id": "ZOkuq",
-                  "name": "Title",
-                  "fill": "$color-heading-dark",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "Leaking 50-gallon tank swapped for a tankless heater in one day",
-                  "lineHeight": 1.15,
-                  "fontFamily": "$font-heading",
-                  "fontSize": 30,
-                  "fontWeight": "600",
-                  "letterSpacing": -0.6
-                },
-                {
-                  "type": "frame",
-                  "id": "j9iY0e",
-                  "name": "Facts",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "J8ubFD",
-                      "name": "Fact Time on site",
-                      "width": "fill_container",
-                      "stroke": "$color-border",
-                      "strokeWidth": {
-                        "top": 1
-                      },
-                      "padding": [
-                        14,
-                        0
-                      ],
-                      "justifyContent": "space_between",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "xxoBu",
-                          "name": "K",
-                          "fill": "$color-text-dark",
-                          "content": "Time on site",
-                          "fontFamily": "$font-body",
-                          "fontSize": 15,
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "text",
-                          "id": "W5A3H3",
-                          "name": "V",
-                          "fill": "$color-heading-dark",
-                          "content": "5 hours",
-                          "fontFamily": "$font-body",
-                          "fontSize": 15,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "jiWIa",
-                      "name": "Fact Price",
-                      "width": "fill_container",
-                      "stroke": "$color-border",
-                      "strokeWidth": {
-                        "top": 1
-                      },
-                      "padding": [
-                        14,
-                        0
-                      ],
-                      "justifyContent": "space_between",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "s53uwf",
-                          "name": "K",
-                          "fill": "$color-text-dark",
-                          "content": "Price",
-                          "fontFamily": "$font-body",
-                          "fontSize": 15,
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "text",
-                          "id": "hH4Vb",
-                          "name": "V",
-                          "fill": "$color-heading-dark",
-                          "content": "$3,450 — quoted before work",
-                          "fontFamily": "$font-body",
-                          "fontSize": 15,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "PXCFw",
-                      "name": "Fact Warranty",
-                      "width": "fill_container",
-                      "stroke": "$color-border",
-                      "strokeWidth": {
-                        "top": 1
-                      },
-                      "padding": [
-                        14,
-                        0
-                      ],
-                      "justifyContent": "space_between",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "QSDUo",
-                          "name": "K",
-                          "fill": "$color-text-dark",
-                          "content": "Warranty",
-                          "fontFamily": "$font-body",
-                          "fontSize": 15,
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "text",
-                          "id": "MNziz",
-                          "name": "V",
-                          "fill": "$color-heading-dark",
-                          "content": "12 yrs parts · 1 yr labor",
-                          "fontFamily": "$font-body",
-                          "fontSize": 15,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "id": "RGICl",
-                  "name": "Quote",
-                  "fill": "$color-text-dark",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "“Endless hot water and they left the room cleaner than they found it.” — Melissa R.",
-                  "lineHeight": 1.6,
-                  "fontFamily": "$font-body",
-                  "fontSize": 15,
-                  "fontWeight": "normal",
-                  "fontStyle": "italic"
-                },
-                {
-                  "type": "frame",
-                  "id": "Xk02m",
-                  "name": "Quote button",
-                  "height": 50,
-                  "fill": "$color-primary",
-                  "cornerRadius": 999,
-                  "gap": 8,
-                  "padding": [
-                    0,
-                    22
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "f8qg0",
-                      "name": "Label",
-                      "fill": "$color-white",
-                      "content": "Get a price for your job",
-                      "fontFamily": "$font-body",
-                      "fontSize": 15,
-                      "fontWeight": "600"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "n57GvZ",
-                      "name": "Icon",
-                      "width": 17,
-                      "height": 17,
-                      "icon": "arrow-right",
-                      "library": "lucide",
-                      "fill": "$color-white"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "frame",
-          "id": "C2leW",
-          "name": "Videos head",
-          "width": "fill_container",
-          "padding": [
-            24,
-            0,
-            0,
-            0
-          ],
-          "justifyContent": "space_between",
-          "alignItems": "center",
-          "children": [
-            {
-              "type": "frame",
-              "id": "wkPbt",
-              "name": "Title",
-              "gap": 12,
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "o1z2H",
-                  "name": "Icon tile",
-                  "width": 40,
-                  "height": 40,
-                  "fill": "$color-tint",
-                  "cornerRadius": 12,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "X5aQd",
-                      "name": "Icon",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "clapperboard",
-                      "library": "lucide",
-                      "fill": "$color-primary"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "id": "wTcmo",
-                  "name": "Text",
-                  "fill": "$color-heading-dark",
-                  "content": "Watch us work",
-                  "fontFamily": "$font-heading",
-                  "fontSize": 24,
-                  "fontWeight": "600",
-                  "letterSpacing": -0.4
-                }
-              ]
-            },
-            {
-              "type": "text",
-              "id": "vOTEV",
-              "name": "Note",
-              "fill": "$color-text-dark",
-              "content": "Real jobs, filmed by our crew — no actors.",
-              "fontFamily": "$font-body",
-              "fontSize": 15,
-              "fontWeight": "normal"
-            }
-          ]
-        },
-        {
-          "type": "frame",
-          "id": "eXmhr",
-          "name": "Video cards",
-          "width": "fill_container",
-          "gap": 20,
-          "children": [
-            {
-              "type": "frame",
-              "id": "C4GcQ1",
-              "name": "Video Tankless heater install, start to finish",
-              "clip": true,
-              "width": "fill_container",
-              "height": 440,
-              "fill": {
-                "type": "image",
-                "enabled": true,
-                "url": "design-images/generated-26.png",
-                "mode": "cover"
-              },
-              "cornerRadius": 22,
-              "layout": "vertical",
-              "padding": 20,
-              "justifyContent": "end",
-              "children": [
-                {
-                  "type": "rectangle",
-                  "id": "B3X4nP",
-                  "layoutPosition": "absolute",
-                  "x": 0,
-                  "y": 0,
-                  "name": "Shade",
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0C1F2400",
-                        "position": 0.35
-                      },
-                      {
-                        "color": "#0C1F24E6",
-                        "position": 1
-                      }
-                    ]
-                  },
-                  "width": 305,
-                  "height": 440
-                },
-                {
-                  "type": "frame",
-                  "id": "CNENL",
-                  "layoutPosition": "absolute",
-                  "x": 124,
-                  "y": 170,
-                  "name": "Play",
-                  "width": 58,
-                  "height": 58,
-                  "fill": "#FFFFFFE6",
-                  "cornerRadius": 999,
-                  "effect": {
-                    "type": "background_blur",
-                    "radius": 10
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "YGpq3",
-                      "name": "Icon",
-                      "width": 22,
-                      "height": 22,
-                      "icon": "play-fill",
-                      "library": "phosphor",
-                      "fill": "$color-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "gUOog",
-                  "name": "Caption",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 6,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "rdOTu",
-                      "name": "Title",
-                      "fill": "$color-white",
-                      "textGrowth": "fixed-width",
-                      "width": "fill_container",
-                      "content": "Tankless heater install, start to finish",
-                      "lineHeight": 1.25,
-                      "fontFamily": "$font-heading",
-                      "fontSize": 19,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.3
-                    },
-                    {
-                      "type": "text",
-                      "id": "gN04h",
-                      "name": "Meta",
-                      "fill": "#C9D6D7",
-                      "content": "Time-lapse · 0:45",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "KP55G",
-              "name": "Video Inside a sewer line: what roots look like",
-              "clip": true,
-              "width": "fill_container",
-              "height": 440,
-              "fill": {
-                "type": "image",
-                "enabled": true,
-                "url": "design-images/generated-25.png",
-                "mode": "cover"
-              },
-              "cornerRadius": 22,
-              "layout": "vertical",
-              "padding": 20,
-              "justifyContent": "end",
-              "children": [
-                {
-                  "type": "rectangle",
-                  "id": "wMxyG",
-                  "layoutPosition": "absolute",
-                  "x": 0,
-                  "y": 0,
-                  "name": "Shade",
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0C1F2400",
-                        "position": 0.35
-                      },
-                      {
-                        "color": "#0C1F24E6",
-                        "position": 1
-                      }
-                    ]
-                  },
-                  "width": 305,
-                  "height": 440
-                },
-                {
-                  "type": "frame",
-                  "id": "kYEAm",
-                  "layoutPosition": "absolute",
-                  "x": 124,
-                  "y": 170,
-                  "name": "Play",
-                  "width": 58,
-                  "height": 58,
-                  "fill": "#FFFFFFE6",
-                  "cornerRadius": 999,
-                  "effect": {
-                    "type": "background_blur",
-                    "radius": 10
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "nSz5V",
-                      "name": "Icon",
-                      "width": 22,
-                      "height": 22,
-                      "icon": "play-fill",
-                      "library": "phosphor",
-                      "fill": "$color-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "OXUHz",
-                  "name": "Caption",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 6,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "GDfjI",
-                      "name": "Title",
-                      "fill": "$color-white",
-                      "textGrowth": "fixed-width",
-                      "width": "fill_container",
-                      "content": "Inside a sewer line: what roots look like",
-                      "lineHeight": 1.25,
-                      "fontFamily": "$font-heading",
-                      "fontSize": 19,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.3
-                    },
-                    {
-                      "type": "text",
-                      "id": "nNdwh",
-                      "name": "Meta",
-                      "fill": "#C9D6D7",
-                      "content": "Camera inspection · 1:12",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "FiWTU",
-              "name": "Video “They found the leak two others missed”",
-              "clip": true,
-              "width": "fill_container",
-              "height": 440,
-              "fill": {
-                "type": "image",
-                "enabled": true,
-                "url": "design-images/generated-24.png",
-                "mode": "cover"
-              },
-              "cornerRadius": 22,
-              "layout": "vertical",
-              "padding": 20,
-              "justifyContent": "end",
-              "children": [
-                {
-                  "type": "rectangle",
-                  "id": "C8p6Tf",
-                  "layoutPosition": "absolute",
-                  "x": 0,
-                  "y": 0,
-                  "name": "Shade",
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0C1F2400",
-                        "position": 0.35
-                      },
-                      {
-                        "color": "#0C1F24E6",
-                        "position": 1
-                      }
-                    ]
-                  },
-                  "width": 305,
-                  "height": 440
-                },
-                {
-                  "type": "frame",
-                  "id": "WkzqG",
-                  "layoutPosition": "absolute",
-                  "x": 124,
-                  "y": 170,
-                  "name": "Play",
-                  "width": 58,
-                  "height": 58,
-                  "fill": "#FFFFFFE6",
-                  "cornerRadius": 999,
-                  "effect": {
-                    "type": "background_blur",
-                    "radius": 10
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "vkn75",
-                      "name": "Icon",
-                      "width": 22,
-                      "height": 22,
-                      "icon": "play-fill",
-                      "library": "phosphor",
-                      "fill": "$color-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "iMwGL",
-                  "layoutPosition": "absolute",
-                  "x": 16,
-                  "y": 16,
-                  "name": "Badge",
-                  "height": 28,
-                  "fill": "$color-accent",
-                  "cornerRadius": 999,
-                  "gap": 5,
-                  "padding": [
-                    0,
-                    10
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "LCmGa",
-                      "name": "Icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "star-fill",
-                      "library": "phosphor",
-                      "fill": "$color-dark"
-                    },
-                    {
-                      "type": "text",
-                      "id": "j75kxg",
-                      "name": "Label",
-                      "fill": "$color-dark",
-                      "content": "Customer story",
-                      "fontFamily": "$font-body",
-                      "fontSize": 12,
-                      "fontWeight": "700"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "a3Iec",
-                  "name": "Caption",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 6,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "VInZk",
-                      "name": "Title",
-                      "fill": "$color-white",
-                      "textGrowth": "fixed-width",
-                      "width": "fill_container",
-                      "content": "“They saved our hardwood floors”",
-                      "lineHeight": 1.25,
-                      "fontFamily": "$font-heading",
-                      "fontSize": 19,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.3
-                    },
-                    {
-                      "type": "text",
-                      "id": "xuD2Z",
-                      "name": "Meta",
-                      "fill": "#C9D6D7",
-                      "content": "Customer story · 0:58",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "Z9SFTo",
-              "name": "Video Burst pipe at 11 p.m., fixed in 50 minutes",
-              "clip": true,
-              "width": "fill_container",
-              "height": 440,
-              "fill": {
-                "type": "image",
-                "enabled": true,
-                "url": "design-images/generated-23.png",
-                "mode": "cover"
-              },
-              "cornerRadius": 22,
-              "layout": "vertical",
-              "padding": 20,
-              "justifyContent": "end",
-              "children": [
-                {
-                  "type": "rectangle",
-                  "id": "xWfwn",
-                  "layoutPosition": "absolute",
-                  "x": 0,
-                  "y": 0,
-                  "name": "Shade",
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0C1F2400",
-                        "position": 0.35
-                      },
-                      {
-                        "color": "#0C1F24E6",
-                        "position": 1
-                      }
-                    ]
-                  },
-                  "width": 305,
-                  "height": 440
-                },
-                {
-                  "type": "frame",
-                  "id": "eMGaL",
-                  "layoutPosition": "absolute",
-                  "x": 124,
-                  "y": 170,
-                  "name": "Play",
-                  "width": 58,
-                  "height": 58,
-                  "fill": "#FFFFFFE6",
-                  "cornerRadius": 999,
-                  "effect": {
-                    "type": "background_blur",
-                    "radius": 10
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "zfrRw",
-                      "name": "Icon",
-                      "width": 22,
-                      "height": 22,
-                      "icon": "play-fill",
-                      "library": "phosphor",
-                      "fill": "$color-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "eQeV9",
-                  "name": "Caption",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 6,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "uOIFT",
-                      "name": "Title",
-                      "fill": "$color-white",
-                      "textGrowth": "fixed-width",
-                      "width": "fill_container",
-                      "content": "Burst pipe at 11 p.m., fixed in 50 minutes",
-                      "lineHeight": 1.25,
-                      "fontFamily": "$font-heading",
-                      "fontSize": 19,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.3
-                    },
-                    {
-                      "type": "text",
-                      "id": "AEDZ6",
-                      "name": "Meta",
-                      "fill": "#C9D6D7",
-                      "content": "Emergency call · 0:38",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "frame",
       "id": "mQpub",
       "x": 4920,
       "y": 0,
@@ -23719,6 +22609,3343 @@
               "fontFamily": "$font-body",
               "fontSize": "$fs-sm",
               "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "jpxuj",
+      "x": -2210,
+      "y": 5084,
+      "name": "Service areas — pin animation (7b)",
+      "clip": true,
+      "width": 2580,
+      "fill": "$color-background",
+      "layout": "vertical",
+      "gap": 64,
+      "padding": [
+        100,
+        100,
+        120,
+        100
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "HYDMX",
+          "name": "Head",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "TI8Bl",
+              "name": "Pill",
+              "height": 30,
+              "fill": "$color-tint",
+              "cornerRadius": "$round-pill",
+              "gap": "$space-2xsm",
+              "padding": [
+                0,
+                "$space-xsm"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "b9xdRi",
+                  "name": "Dot",
+                  "fill": "$color-primary",
+                  "width": 6,
+                  "height": 6
+                },
+                {
+                  "type": "text",
+                  "id": "JdeR6",
+                  "name": "Label",
+                  "fill": "$color-secondary",
+                  "content": "Part 7b · pin animation · for review",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-2xsm",
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pns3w",
+              "name": "Title",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "EeYuQ",
+                  "name": "Line 1",
+                  "fill": "$color-heading-dark",
+                  "content": "Service areas map:",
+                  "lineHeight": 1.06,
+                  "fontFamily": "$font-heading",
+                  "fontSize": 56,
+                  "fontWeight": "600",
+                  "letterSpacing": -1.4
+                },
+                {
+                  "type": "text",
+                  "id": "i71BCf",
+                  "name": "Accent",
+                  "fill": "$color-tertiary",
+                  "content": "how the pins move.",
+                  "lineHeight": 1.06,
+                  "fontFamily": "$font-accent",
+                  "fontSize": 64,
+                  "fontWeight": "normal",
+                  "letterSpacing": -0.6,
+                  "fontStyle": "italic"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "QUDkV",
+              "name": "Intro",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": 980,
+              "content": "Plays once, when the map is 40% on screen. The office lands first, a soft coverage ring spreads out from it, and each town pops up as the ring reaches it: “we’re based here, and we reach you.” Then the map stays still. Under 1.5 seconds in all.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-md",
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sOe1d",
+          "name": "Storyboard — desktop",
+          "gap": 40,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Nr3uf",
+              "name": "Step 1",
+              "width": 560,
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lqKad",
+                  "name": "Caption",
+                  "width": "fill_container",
+                  "height": 148,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jFvwi",
+                      "name": "Time",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "u543Yz",
+                          "name": "Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FLywf",
+                              "name": "N",
+                              "fill": "$color-white",
+                              "content": "1",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "UlbpG",
+                          "name": "When",
+                          "fill": "$color-primary",
+                          "content": "0 ms",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "AMSDU",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "content": "Map waits",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 26,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "m8QWi",
+                      "name": "Text",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "The map photo is already there when the section scrolls in. No pins yet. Without JavaScript, pins show in their final state.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tSdLw",
+                  "name": "Map",
+                  "clip": true,
+                  "width": 560,
+                  "height": 600,
+                  "fill": [
+                    "$color-tint",
+                    {
+                      "type": "image",
+                      "enabled": true,
+                      "url": "design-images/generated-16.png",
+                      "mode": "cover"
+                    }
+                  ],
+                  "cornerRadius": "$round-xl",
+                  "layout": "none"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "TOipb",
+              "name": "Step 2",
+              "width": 560,
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mp6iF",
+                  "name": "Caption",
+                  "width": "fill_container",
+                  "height": 148,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z1Ftoi",
+                      "name": "Time",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "V7GJo",
+                          "name": "Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "cvrPq",
+                              "name": "N",
+                              "fill": "$color-white",
+                              "content": "2",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "I3Aj6C",
+                          "name": "When",
+                          "fill": "$color-primary",
+                          "content": "0 – 450 ms",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "hekia",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "content": "The office lands",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 26,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "CClgB",
+                      "name": "Text",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "The HQ pin drops 24px into place, growing from 60% and fading in, with a slight overshoot. One ring ripples out from it. Its label rises 8px in.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "D1dJX",
+                  "name": "Map",
+                  "clip": true,
+                  "width": 560,
+                  "height": 600,
+                  "fill": [
+                    "$color-tint",
+                    {
+                      "type": "image",
+                      "enabled": true,
+                      "url": "design-images/generated-16.png",
+                      "mode": "cover"
+                    }
+                  ],
+                  "cornerRadius": "$round-xl",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ysXr5",
+                      "x": 260.47999999999996,
+                      "y": 246.60000000000002,
+                      "name": "Ghost HQ (start position)",
+                      "opacity": 0.3,
+                      "width": 31.2,
+                      "height": 31.2,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$round-pill",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "gSivy",
+                          "name": "Icon",
+                          "width": 14.399999999999999,
+                          "height": 14.399999999999999,
+                          "icon": "droplets",
+                          "library": "lucide",
+                          "fill": "$color-white"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "PjB5X",
+                      "x": 232.07999999999998,
+                      "y": 242.20000000000005,
+                      "name": "Ripple",
+                      "opacity": 0.55,
+                      "width": 88,
+                      "height": 88,
+                      "stroke": "$color-primary",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "w9pv8",
+                      "x": 214.07999999999998,
+                      "y": 224.20000000000005,
+                      "name": "Ripple (later)",
+                      "opacity": 0.25,
+                      "width": 124,
+                      "height": 124,
+                      "stroke": "$color-primary",
+                      "strokeWidth": 1.5
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EZveq",
+                      "x": 250.07999999999998,
+                      "y": 260.20000000000005,
+                      "name": "Pin HQ",
+                      "width": 52,
+                      "height": 52,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "XJj0L",
+                          "name": "Icon",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "droplets",
+                          "library": "lucide",
+                          "fill": "$color-white"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CKYws",
+                      "x": 195.07999999999998,
+                      "y": 330.20000000000005,
+                      "name": "Label HQ",
+                      "opacity": 0.5,
+                      "fill": "$color-dark",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eqq20",
+                          "name": "Text",
+                          "fill": "$color-white",
+                          "content": "Acme HQ · Springfield",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XPIyt",
+              "name": "Step 3",
+              "width": 560,
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "A3206",
+                  "name": "Caption",
+                  "width": "fill_container",
+                  "height": 148,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "HD5od",
+                      "name": "Time",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "s9HrOQ",
+                          "name": "Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "bsg86",
+                              "name": "N",
+                              "fill": "$color-white",
+                              "content": "3",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "w5cFl",
+                          "name": "When",
+                          "fill": "$color-primary",
+                          "content": "450 – 1250 ms",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "G5ETa2",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "content": "Coverage spreads, towns pop up",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 26,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "LZZPd",
+                      "name": "Text",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "A faint teal circle grows out from the office. Each town pin pops up (40% → 100%, rising 10px) as the circle reaches it: nearest first. Its label slides out of the pin after it.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bVcf5",
+                  "name": "Map",
+                  "clip": true,
+                  "width": 560,
+                  "height": 600,
+                  "fill": [
+                    "$color-tint",
+                    {
+                      "type": "image",
+                      "enabled": true,
+                      "url": "design-images/generated-16.png",
+                      "mode": "cover"
+                    }
+                  ],
+                  "cornerRadius": "$round-xl",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "Ro4Zw",
+                      "x": 76.07999999999998,
+                      "y": 86.20000000000005,
+                      "name": "Coverage circle",
+                      "fill": "#0B80701F",
+                      "width": 400,
+                      "height": 400,
+                      "stroke": "#0B807059",
+                      "strokeWidth": 1.5
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "zA8Hg",
+                      "x": 196.07999999999998,
+                      "y": 206.20000000000005,
+                      "name": "Ripple fading",
+                      "opacity": 0.12,
+                      "width": 160,
+                      "height": 160,
+                      "stroke": "$color-primary",
+                      "strokeWidth": 1.5
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lamxD",
+                      "x": 250.07999999999998,
+                      "y": 260.20000000000005,
+                      "name": "Pin HQ",
+                      "width": 52,
+                      "height": 52,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "TLR0u",
+                          "name": "Icon",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "droplets",
+                          "library": "lucide",
+                          "fill": "$color-white"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qQZZn",
+                      "x": 195.07999999999998,
+                      "y": 322.20000000000005,
+                      "name": "Label HQ",
+                      "fill": "$color-dark",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Foklt",
+                          "name": "Text",
+                          "fill": "$color-white",
+                          "content": "Acme HQ · Springfield",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BssLo",
+                      "x": 120.19999999999999,
+                      "y": 149.8,
+                      "name": "Pin Sherman",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "mIE6J",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yII3i",
+                      "x": 160.2,
+                      "y": 150.8,
+                      "name": "Label Sherman",
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "feEyw",
+                          "name": "Text",
+                          "fill": "$color-heading-dark",
+                          "content": "Sherman",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ILMQX",
+                      "x": 400.2,
+                      "y": 140.2,
+                      "name": "Pin Riverton",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "z8owy",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n7BPwG",
+                      "x": 440.2,
+                      "y": 141.2,
+                      "name": "Label Riverton",
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ehKBG",
+                          "name": "Text",
+                          "fill": "$color-heading-dark",
+                          "content": "Riverton",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gyCDU",
+                      "x": 144.04999999999998,
+                      "y": 430.04999999999995,
+                      "name": "Pin New Berlin",
+                      "opacity": 0.7,
+                      "width": 25.5,
+                      "height": 25.5,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "QBmku",
+                          "name": "Icon",
+                          "width": 12,
+                          "height": 12,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CsF5K",
+                      "x": 171.79999999999998,
+                      "y": 420.79999999999995,
+                      "name": "Label New Berlin",
+                      "opacity": 0.35,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "W1OC97",
+                          "name": "Text",
+                          "fill": "$color-heading-dark",
+                          "content": "New Berlin",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Zf2Kr",
+                      "x": 419.63,
+                      "y": 419.35,
+                      "name": "Pin Rochester",
+                      "opacity": 0.35,
+                      "width": 15.3,
+                      "height": 15.3,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Hatbk",
+                          "name": "Icon",
+                          "width": 7.2,
+                          "height": 7.2,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aouAR",
+              "name": "Step 4",
+              "width": 560,
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oLO65",
+                  "name": "Caption",
+                  "width": "fill_container",
+                  "height": 148,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "AAaME",
+                      "name": "Time",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "A4BuHE",
+                          "name": "Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pvpvb",
+                              "name": "N",
+                              "fill": "$color-white",
+                              "content": "4",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "VJhAp",
+                          "name": "When",
+                          "fill": "$color-primary",
+                          "content": "1250 ms →",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "D0PQOf",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "content": "At rest",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 26,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "qxIc2",
+                      "name": "Text",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Every pin and label is in place inside the coverage circle. The office pin sends out a soft pulse three times, 2.4s apart, then the map stays still.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "X4uJP",
+                  "name": "Map",
+                  "clip": true,
+                  "width": 560,
+                  "height": 600,
+                  "fill": [
+                    "$color-tint",
+                    {
+                      "type": "image",
+                      "enabled": true,
+                      "url": "design-images/generated-16.png",
+                      "mode": "cover"
+                    }
+                  ],
+                  "cornerRadius": "$round-xl",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "SGi7g",
+                      "x": 11.079999999999984,
+                      "y": 21.200000000000045,
+                      "name": "Coverage circle",
+                      "fill": "#0B80701F",
+                      "width": 530,
+                      "height": 530,
+                      "stroke": "#0B807059",
+                      "strokeWidth": 1.5
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "A8ltw",
+                      "x": 236.07999999999998,
+                      "y": 246.20000000000005,
+                      "name": "Office pulse (3 times, then stops)",
+                      "opacity": 0.4,
+                      "width": 80,
+                      "height": 80,
+                      "stroke": "$color-primary",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gDxQ5",
+                      "x": 250.07999999999998,
+                      "y": 260.20000000000005,
+                      "name": "Pin HQ",
+                      "width": 52,
+                      "height": 52,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "VNLa0",
+                          "name": "Icon",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "droplets",
+                          "library": "lucide",
+                          "fill": "$color-white"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LU9cE",
+                      "x": 195.07999999999998,
+                      "y": 322.20000000000005,
+                      "name": "Label HQ",
+                      "fill": "$color-dark",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "at95l",
+                          "name": "Text",
+                          "fill": "$color-white",
+                          "content": "Acme HQ · Springfield",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eM5N1",
+                      "x": 120.19999999999999,
+                      "y": 149.8,
+                      "name": "Pin Sherman",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "e4oIG",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "SoQL3",
+                      "x": 160.2,
+                      "y": 150.8,
+                      "name": "Label Sherman",
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KCFyJ",
+                          "name": "Text",
+                          "fill": "$color-heading-dark",
+                          "content": "Sherman",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cM6KX",
+                      "x": 400.2,
+                      "y": 140.2,
+                      "name": "Pin Riverton",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ymNwb",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vSykf",
+                      "x": 440.2,
+                      "y": 141.2,
+                      "name": "Label Riverton",
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VwSEP",
+                          "name": "Text",
+                          "fill": "$color-heading-dark",
+                          "content": "Riverton",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dLubP",
+                      "x": 139.79999999999998,
+                      "y": 419.79999999999995,
+                      "name": "Pin New Berlin",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "a8Yjg5",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k0msI8",
+                      "x": 179.79999999999998,
+                      "y": 420.79999999999995,
+                      "name": "Label New Berlin",
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WwZzD",
+                          "name": "Text",
+                          "fill": "$color-heading-dark",
+                          "content": "New Berlin",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jQN8c",
+                      "x": 410.28,
+                      "y": 400,
+                      "name": "Pin Rochester",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Q9GSjl",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gE53M",
+                      "x": 460.12,
+                      "y": 280,
+                      "name": "Pin Leland Grove",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "l48MjD",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qIzqd",
+                      "x": 299.96,
+                      "y": 500.20000000000005,
+                      "name": "Pin Chatham",
+                      "width": 34,
+                      "height": 34,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2433",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 16
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "L1mQr",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "map-pin",
+                          "library": "lucide",
+                          "fill": "$color-primary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "u2V88",
+                      "x": 339.96,
+                      "y": 501.20000000000005,
+                      "name": "Label Chatham",
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0C1F2422",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 14
+                      },
+                      "padding": [
+                        "$space-2xsm",
+                        "$space-xsm"
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eMBMp",
+                          "name": "Text",
+                          "fill": "$color-heading-dark",
+                          "content": "Chatham",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "t8nIn",
+          "name": "States",
+          "gap": 80,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Qndl7",
+              "name": "Step 5 hover",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hbhjp",
+                  "name": "Caption",
+                  "width": 1160,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "V1CGSb",
+                      "name": "Time",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "etKoF",
+                          "name": "Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dMvoC",
+                              "name": "N",
+                              "fill": "$color-white",
+                              "content": "5",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "y5IDe",
+                          "name": "When",
+                          "fill": "$color-primary",
+                          "content": "On hover or focus",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "XHXcW",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "content": "A town in the list lights up its pin",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 26,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "Zhjj2",
+                      "name": "Text",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Pointing at, or tabbing to, a town in the list lifts its pin 4px, turns it brand green and shows its name, even for pins drawn without a label. Leaving puts it back. Towns without a pin change nothing on the map. 200 ms, ease-out.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BELxS",
+                  "name": "List and map",
+                  "gap": 48,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "o4KV5m",
+                      "name": "Towns (part)",
+                      "width": 300,
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "eq1E3",
+                          "name": "Town Springfield",
+                          "width": "fill_container",
+                          "stroke": "$color-border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "padding": [
+                            12,
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UoTkf",
+                              "name": "Name",
+                              "fill": "$color-heading-dark",
+                              "content": "Springfield",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZhKbE",
+                              "name": "Arrow",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "xd8nT",
+                                  "name": "Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "arrow-up-right",
+                                  "library": "lucide",
+                                  "fill": "$color-primary"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "TeUb6",
+                          "name": "Town Chatham",
+                          "width": "fill_container",
+                          "stroke": "$color-border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "padding": [
+                            12,
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "q2ic6",
+                              "name": "Name",
+                              "fill": "$color-heading-dark",
+                              "content": "Chatham",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "U7Mijc",
+                              "name": "Arrow",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "in9VZ",
+                                  "name": "Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "arrow-up-right",
+                                  "library": "lucide",
+                                  "fill": "$color-primary"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a5Ihs",
+                          "name": "Town Rochester",
+                          "width": "fill_container",
+                          "stroke": "$color-border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "padding": [
+                            12,
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "i2QUI",
+                              "name": "Name",
+                              "fill": "$color-primary",
+                              "content": "Rochester",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Ag16A",
+                              "name": "Arrow",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "y6bvJ0",
+                                  "name": "Pointer",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "mouse-pointer-2",
+                                  "library": "lucide",
+                                  "fill": "$color-heading-dark"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "rzbXh",
+                                  "name": "Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "arrow-up-right",
+                                  "library": "lucide",
+                                  "fill": "$color-primary"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "K81z7D",
+                          "name": "Town Sherman",
+                          "width": "fill_container",
+                          "stroke": "$color-border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "padding": [
+                            12,
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vJp6H",
+                              "name": "Name",
+                              "fill": "$color-heading-dark",
+                              "content": "Sherman",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dpEzw",
+                              "name": "Arrow",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "AgOoo",
+                                  "name": "Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "arrow-up-right",
+                                  "library": "lucide",
+                                  "fill": "$color-primary"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Y1Yar5",
+                          "name": "Town Riverton",
+                          "width": "fill_container",
+                          "stroke": "$color-border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "padding": [
+                            12,
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "bZnbB",
+                              "name": "Name",
+                              "fill": "$color-heading-dark",
+                              "content": "Riverton",
+                              "fontFamily": "$font-body",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "cuCjV",
+                              "name": "Arrow",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "q3Nml",
+                                  "name": "Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "arrow-up-right",
+                                  "library": "lucide",
+                                  "fill": "$color-primary"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I2gAjC",
+                      "name": "Map",
+                      "clip": true,
+                      "width": 560,
+                      "height": 600,
+                      "fill": [
+                        "$color-tint",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "design-images/generated-16.png",
+                          "mode": "cover"
+                        }
+                      ],
+                      "cornerRadius": "$round-xl",
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "tyclK",
+                          "x": 11.079999999999984,
+                          "y": 21.200000000000045,
+                          "name": "Coverage circle",
+                          "fill": "#0B80701F",
+                          "width": 530,
+                          "height": 530,
+                          "stroke": "#0B807059",
+                          "strokeWidth": 1.5
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F9u9Cp",
+                          "x": 250.07999999999998,
+                          "y": 260.20000000000005,
+                          "name": "Pin HQ",
+                          "width": 52,
+                          "height": 52,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2433",
+                            "offset": {
+                              "x": 0,
+                              "y": 6
+                            },
+                            "blur": 16
+                          },
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "dyXgm",
+                              "name": "Icon",
+                              "width": 24,
+                              "height": 24,
+                              "icon": "droplets",
+                              "library": "lucide",
+                              "fill": "$color-white"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KLEj1",
+                          "x": 195.07999999999998,
+                          "y": 322.20000000000005,
+                          "name": "Label HQ",
+                          "fill": "$color-dark",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2422",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 14
+                          },
+                          "padding": [
+                            "$space-2xsm",
+                            "$space-xsm"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "R87Ro",
+                              "name": "Text",
+                              "fill": "$color-white",
+                              "content": "Acme HQ · Springfield",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-2xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qxHfP",
+                          "x": 120.19999999999999,
+                          "y": 149.8,
+                          "name": "Pin Sherman",
+                          "width": 34,
+                          "height": 34,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2433",
+                            "offset": {
+                              "x": 0,
+                              "y": 6
+                            },
+                            "blur": 16
+                          },
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "c0Ilry",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "map-pin",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZZGhh",
+                          "x": 160.2,
+                          "y": 150.8,
+                          "name": "Label Sherman",
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2422",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 14
+                          },
+                          "padding": [
+                            "$space-2xsm",
+                            "$space-xsm"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "zYZpb",
+                              "name": "Text",
+                              "fill": "$color-heading-dark",
+                              "content": "Sherman",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-2xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cwHbJ",
+                          "x": 400.2,
+                          "y": 140.2,
+                          "name": "Pin Riverton",
+                          "width": 34,
+                          "height": 34,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2433",
+                            "offset": {
+                              "x": 0,
+                              "y": 6
+                            },
+                            "blur": 16
+                          },
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "E0PC1h",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "map-pin",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ea32m",
+                          "x": 440.2,
+                          "y": 141.2,
+                          "name": "Label Riverton",
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2422",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 14
+                          },
+                          "padding": [
+                            "$space-2xsm",
+                            "$space-xsm"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UHydo",
+                              "name": "Text",
+                              "fill": "$color-heading-dark",
+                              "content": "Riverton",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-2xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Z5QAxY",
+                          "x": 139.79999999999998,
+                          "y": 419.79999999999995,
+                          "name": "Pin New Berlin",
+                          "width": 34,
+                          "height": 34,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2433",
+                            "offset": {
+                              "x": 0,
+                              "y": 6
+                            },
+                            "blur": 16
+                          },
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "s2T3f",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "map-pin",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uGsFn",
+                          "x": 179.79999999999998,
+                          "y": 420.79999999999995,
+                          "name": "Label New Berlin",
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2422",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 14
+                          },
+                          "padding": [
+                            "$space-2xsm",
+                            "$space-xsm"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Z1jRC",
+                              "name": "Text",
+                              "fill": "$color-heading-dark",
+                              "content": "New Berlin",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-2xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "t1gg9",
+                          "x": 460.12,
+                          "y": 280,
+                          "name": "Pin Leland Grove",
+                          "width": 34,
+                          "height": 34,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2433",
+                            "offset": {
+                              "x": 0,
+                              "y": 6
+                            },
+                            "blur": 16
+                          },
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "F1RG0L",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "map-pin",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hmeOF",
+                          "x": 299.96,
+                          "y": 500.20000000000005,
+                          "name": "Pin Chatham",
+                          "width": 34,
+                          "height": 34,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2433",
+                            "offset": {
+                              "x": 0,
+                              "y": 6
+                            },
+                            "blur": 16
+                          },
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "iSvPj",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "map-pin",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BU3mD",
+                          "x": 339.96,
+                          "y": 501.20000000000005,
+                          "name": "Label Chatham",
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2422",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 14
+                          },
+                          "padding": [
+                            "$space-2xsm",
+                            "$space-xsm"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jTZ6t",
+                              "name": "Text",
+                              "fill": "$color-heading-dark",
+                              "content": "Chatham",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-2xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "K892mj",
+                          "x": 408.23999999999995,
+                          "y": 393.96,
+                          "name": "Pin Rochester (hover)",
+                          "width": 38.080000000000005,
+                          "height": 38.080000000000005,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "stroke": "$color-white",
+                          "strokeWidth": 2,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2433",
+                            "offset": {
+                              "x": 0,
+                              "y": 6
+                            },
+                            "blur": 16
+                          },
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ZbPxV",
+                              "name": "Icon",
+                              "width": 17.92,
+                              "height": 17.92,
+                              "icon": "map-pin",
+                              "library": "lucide",
+                              "fill": "$color-white"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hoid2",
+                          "x": 452.28,
+                          "y": 397,
+                          "name": "Label Rochester (hover)",
+                          "fill": "$color-dark",
+                          "cornerRadius": "$round-pill",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0C1F2422",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 14
+                          },
+                          "padding": [
+                            "$space-2xsm",
+                            "$space-xsm"
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XW2U7",
+                              "name": "Text",
+                              "fill": "$color-white",
+                              "content": "Rochester",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-2xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Ls5RQ",
+              "name": "Step 6 phone",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VU8Si",
+                  "name": "Caption",
+                  "width": 358,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "hpytq",
+                      "name": "Time",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "DAzkn",
+                          "name": "Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "lMdnC",
+                              "name": "N",
+                              "fill": "$color-white",
+                              "content": "6",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "JVqeS",
+                          "name": "When",
+                          "fill": "$color-primary",
+                          "content": "Phones (below 768px)",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "XoLMg",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "content": "Only the office pin",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 26,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "U0IVA",
+                      "name": "Text",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "The same landing (step 2), then three pulses. Town pins stay hidden on phones, as drawn; the list below the map does the work.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uDckN",
+                  "name": "Phone map",
+                  "clip": true,
+                  "width": 358,
+                  "height": 260,
+                  "fill": [
+                    "$color-tint",
+                    {
+                      "type": "image",
+                      "enabled": true,
+                      "url": "design-images/generated-16.png",
+                      "mode": "cover"
+                    }
+                  ],
+                  "cornerRadius": "$round-lg",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "eL7YB",
+                      "x": 143,
+                      "y": 86,
+                      "name": "Office pulse",
+                      "opacity": 0.4,
+                      "width": 72,
+                      "height": 72,
+                      "stroke": "$color-primary",
+                      "strokeWidth": 2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EsPzs",
+                      "x": 157,
+                      "y": 100,
+                      "name": "Pin HQ",
+                      "width": 44,
+                      "height": 44,
+                      "fill": "$color-primary",
+                      "cornerRadius": "$round-pill",
+                      "stroke": "$color-white",
+                      "strokeWidth": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Nh24R",
+                          "name": "Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "droplets",
+                          "library": "lucide",
+                          "fill": "$color-white"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "w2emga",
+                      "x": 110,
+                      "y": 152,
+                      "name": "Label HQ",
+                      "height": 28,
+                      "fill": "$color-dark",
+                      "cornerRadius": "$round-pill",
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hM058",
+                          "name": "Text",
+                          "fill": "$color-white",
+                          "content": "Acme HQ · Springfield",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "H4FLRm",
+              "name": "Step 7 calm",
+              "width": 560,
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J1u6bZ",
+                  "name": "Caption",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "yWRDY",
+                      "name": "Time",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tI0Cj",
+                          "name": "Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mU8MM",
+                              "name": "N",
+                              "fill": "$color-white",
+                              "content": "7",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Z5gzlm",
+                          "name": "When",
+                          "fill": "$color-primary",
+                          "content": "Always",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "twz69",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "content": "Calm by default",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 26,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "w4Q0A",
+                      "name": "Text",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "• Reduced motion (the visitor’s setting): every pin, label and the coverage circle show at once; no drop, no pulse. Hover only changes the colour.\n• No JavaScript: the final state (step 4), without the pulse.\n• Plays once per page view; scrolling back up does not replay it.\n• Only transform and opacity move, so nothing shifts the page.\n• The pins stay hidden from screen readers; the town list and the map’s link text carry the meaning.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "IygIl",
+          "name": "Timing",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "vWcvq",
+              "name": "Title",
+              "fill": "$color-heading-dark",
+              "content": "Timing",
+              "fontFamily": "$font-heading",
+              "fontSize": 32,
+              "fontWeight": "600",
+              "letterSpacing": -0.6
+            },
+            {
+              "type": "text",
+              "id": "Ixq1m",
+              "name": "Trigger",
+              "fill": "$color-text-dark",
+              "content": "Starts once, when 40% of the map is on screen (GSAP ScrollTrigger, already in the project). Total under 1.5 s, then three pulses.",
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-sm",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "h8pXru",
+              "name": "Table",
+              "width": "fill_container",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PV345",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "stroke": "$color-heading-dark",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WPdPO",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "What",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "t5FhZp",
+                      "name": "Starts",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Starts",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "j2Gyw",
+                      "name": "Lasts",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "Lasts",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "nPDva",
+                      "name": "Easing",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "Easing",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XjeIo",
+                      "name": "Movement",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Movement",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XSmW2",
+                  "name": "Row Office pin",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "l2iAK",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Office pin",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "h6lMvF",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "0 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "oaiLj",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "450 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "g8RckR",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "back.out(1.6)",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SlmSy",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Drops 24px into place, grows 60% → 100%, fades in",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "l74zJL",
+                  "name": "Row Ripple ring",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "B6sJ2",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Ripple ring",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "j2C1Yk",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "150 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hfr7O",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "900 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dpzif",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "power2.out",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BvUeW",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Grows 1× → 2.4× around the office, fades out",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xnEv0",
+                  "name": "Row Office label",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XaHwe",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Office label",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "R83eg",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "300 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HQQEV",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "300 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "aofoe",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "power2.out",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "E9YQg",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Rises 8px, fades in",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "neD9m",
+                  "name": "Row Coverage circle",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SafcJ",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Coverage circle",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uiQ2o",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "450 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yJYkC",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "800 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "cg1Kr",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "power2.out",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PiEIt",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Grows from the office to just past the farthest pin; faint teal fill",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yt3IQ",
+                  "name": "Row Town pins",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "F7BnD",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Town pins",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "kxYum",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "As the circle reaches each (≈ 450 – 1150 ms)",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "CW9XN",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "350 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KqSrV",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "back.out(1.7)",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "rrwqA",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Grow 40% → 100%, rise 10px, fade in; nearest town first",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P06k4h",
+                  "name": "Row Town labels",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "K1gd0V",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Town labels",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "izT5a",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Their pin + 120 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "x1BZb1",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "250 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MIuMN",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "power2.out",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XMSJj",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Slide 8px out of the pin, fade in",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MtSO8",
+                  "name": "Row Office pulse",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KjiRW",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Office pulse",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qSUuM",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "1.6 s",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "LJciU",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "1.2 s each",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uxQGt",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "power1.out",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ISGnt",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "A ring like the ripple, 3 times, 2.4 s apart, then stops",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BCgCb",
+                  "name": "Row Hover / focus a town",
+                  "width": "fill_container",
+                  "stroke": "$color-border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 24,
+                  "padding": [
+                    14,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cYT3z",
+                      "name": "What",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Hover / focus a town",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DLKcR",
+                      "name": "Starts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "On hover or focus",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "NU3dx",
+                      "name": "Lasts",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 180,
+                      "content": "200 ms",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "cWolf",
+                      "name": "Easing",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "power2.out",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ixxnu",
+                      "name": "Movement",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Pin lifts 4px, grows to 112%, turns green; its label shows",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
