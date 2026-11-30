@@ -91,3 +91,7 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   subpage hero section" · Decided: inner pages get a short subpage banner, not the homepage hero.
 - 2026-11-30 · Subpage hero S1 (left) or S2 (centred)? · Jafar: "i like the center aligned" · Decided: S2 for every
   inner page; rules in `inner-pages.md`.
+- 2026-11-30 · Service-page hero with the form: F1 (text left, homepage form card right) or F2 (centred, form in
+  one row)? · Jafar: "ok aproved" to F2 · Decided: F2 for service and town pages; rules in `inner-pages.md`.
+- 2026-11-30 · (unasked) · Jafar: "the photos and the content are dummy, so don't worry about this content" ·
+  Decided: placeholder photo and copy mismatches are not raised in reviews; invented facts are still listed.

@@ -29,8 +29,10 @@ banner, not the homepage hero. Do not copy the homepage's tall open photo with t
   section, all on the first screen.
 - Per page, not a new design: no photo (legal, thank-you) gives a solid dark banner; service and town pages add the
   quote form; a long title (blog post) wraps to two lines. All three drawn 2026-11-30 under "S2 — does it hold on
-  every page?". Open: the form layout, F1 (text left, homepage form card right, overlapping the band) or F2
-  (centred hero, the form as one row inside it, hero 540).
+  every page?". Service and town pages use **F2** (Jafar, 2026-11-30): the centred hero
+  grows to 540 and holds the quote form as one row (service pre-filled, when as a dropdown, name, phone, ZIP code,
+  submit; the call number in the form's head) in place of the two buttons; the green band follows. Phone: the hero,
+  then the full stacked form. The one-row layout is a variant of `QuoteForm`, not a new component.
 
 ## 4. Reuse before drawing
 

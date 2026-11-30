@@ -21,15 +21,15 @@
 - [x] DesignPreference.md checks drawn 2026-11-30 in "Page hero — variants": long blog title (2 lines, still 440),
   no photo (solid dark, 360), service page with the form as F1 (text left, homepage form right) or F2 (centred, form
   in one row, hero 540)
-- [ ] Jafar picks F1 or F2 and reviews the About desktop page
+- [x] F2 chosen for service and town pages 2026-11-30
+- [ ] Jafar reviews the About desktop page
 - [ ] Phone 390 frame
 - [ ] Build: components `PageHero`, `WhyUs`, `Reviews` (variant prop), `CallToAction` (approved); `src/pages/about.astro`,
   copy in `trades/plumbing/data/about.js`; inner hero in `pages/inner/critical.css`
 
 ## Next
 
-Ask Jafar: F1 or F2 for service pages (phone is the same for both: the form stacks under the hero); then his
-comments on "About — desktop 1440 · v1"; apply them, then draw 390.
+Ask Jafar for his comments on "About — desktop 1440 · v1"; apply them, then draw 390.
 
 ## Notes
 
