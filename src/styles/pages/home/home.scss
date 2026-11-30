@@ -1997,3 +1997,173 @@
         grid-auto-flow: column;
     }
 }
+
+/*======== About & team ========*/
+// Phones: the team photo with the owner's photo over its lower-right corner, then the story, the owner's name, the
+// stats two a row and "Meet the team" full width. From 768px: the stats in one row. From 1200px: the photos left,
+// the text right.
+.about {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.about__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
+}
+// The owner's photo hangs below the team photo; the bottom padding (a share of the width) makes room for it.
+.about__photos {
+    position: relative;
+    padding-bottom: 14%;
+}
+.about__team {
+    width: 92%;
+    height: auto;
+    aspect-ratio: 330 / 250;
+    border-radius: var(--round-lg);
+    object-fit: cover;
+}
+.about__owner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 36%;
+    height: auto;
+    aspect-ratio: 1;
+    border: 5px solid var(--color-white);
+    border-radius: var(--round-lg);
+    object-fit: cover;
+    object-position: 34% 50%;
+}
+.about__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+.about__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.about__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.about__story {
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+}
+.about__signature {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.about__name {
+    font-family: var(--font-accent);
+    font-size: var(--fs-xl);
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.about__role {
+    font-size: var(--fs-3xsm);
+    line-height: 1.35;
+}
+.about__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm) var(--space-xsm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+}
+.about__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.about__value {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-md);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-heading-dark);
+}
+.about__label {
+    font-size: var(--fs-2xsm);
+    line-height: 1.3;
+}
+.about__link {
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-sm);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+
+@include respond-to(tablet) {
+    .about__photos {
+        width: min(100%, 600px);
+    }
+    .about__owner {
+        border-width: 8px;
+    }
+    .about__story {
+        font-size: var(--fs-md);
+    }
+    // Every stat in one row.
+    .about__stats {
+        grid-template-columns: none;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+    }
+    .about__link {
+        align-self: flex-start;
+        min-height: 46px;
+        padding-inline: var(--space-md);
+    }
+}
+
+@include respond-to(desktop) {
+    .about__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 600fr) minmax(0, 592fr);
+        align-items: center;
+    }
+    // 520 × 560 team photo, 260px owner photo, 600 × 620 in all.
+    .about__photos {
+        width: auto;
+        padding-bottom: 10%;
+    }
+    .about__team {
+        width: 86.667%;
+        aspect-ratio: 520 / 560;
+        border-radius: var(--round-xl);
+    }
+    .about__owner {
+        width: 43.333%;
+    }
+    .about__head {
+        gap: var(--space-xl);
+    }
+    .about__name {
+        font-size: var(--fs-fluid-md);
+    }
+    .about__role {
+        font-size: var(--fs-xsm);
+    }
+    .about__stats {
+        padding-top: var(--space-xl);
+    }
+    .about__stat {
+        gap: var(--space-2xsm);
+    }
+    .about__label {
+        font-size: var(--fs-xsm);
+    }
+}

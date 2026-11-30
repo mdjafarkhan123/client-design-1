@@ -77,4 +77,6 @@ export const facts = {
         google: "",
     },
     license: `Licensed & insured in ${state}`,
+    // The owner's state licence number, shown beside their name ("license #PL-058812"). "" hides it.
+    licenseNumber: "PL-058812",
 };

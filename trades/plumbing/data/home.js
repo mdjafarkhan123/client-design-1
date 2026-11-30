@@ -5,7 +5,7 @@
  * Keep all editable text in the trade's data files so .astro files stay presentation-only.
  */
 
-import { publicSite } from "../../../src/data/client.js";
+import { publicSite, yearsInBusiness } from "../../../src/data/client.js";
 
 export const homeSeo = {
     title: `${publicSite.name} | ${publicSite.city}, ${publicSite.region}`,
@@ -152,4 +152,25 @@ export const offersSection = {
     claim: "Claim offer",
     // Read after "Claim offer": "Claim offer, $50 off water heater installation".
     claimHint: (coupon) => `${coupon.amount} ${coupon.title.toLowerCase()}`,
+};
+
+// About & team: the team photo is images/home/team.jpg, the owner's photo images/home/owner.jpg. The title is
+// written before its accent words, which show in italics. The first stat counts the years since foundingYear in
+// client.js; the others are the client's own numbers. Leave a stat out and the row closes up.
+export const aboutSection = {
+    label: `About ${publicSite.name.split(" ")[0]}`,
+    title: "A family business,",
+    accent: `since ${publicSite.foundingYear}.`,
+    story: `${publicSite.owner.split(" ")[0]} started ${publicSite.name.split(" ")[0]} with one van and a simple rule: treat every home like your mother's. Today our team of twelve licensed plumbers still follows it — we show up when we say, explain the problem in plain words, and charge what we quoted.`,
+    owner: publicSite.owner,
+    role: `Owner & master plumber${publicSite.licenseNumber ? `, license #${publicSite.licenseNumber}` : ""}`,
+    stats: [
+        { value: `${yearsInBusiness} yrs`, label: `in ${publicSite.city}` },
+        { value: "9,800+", label: "jobs completed" },
+        { value: "12", label: "licensed plumbers" },
+        { value: "60 min", label: "emergency arrival" },
+    ],
+    link: "Meet the team",
+    teamAlt: "Five plumbers in matching teal uniforms standing in front of the company van",
+    ownerAlt: `${publicSite.owner}, the owner, holding a pipe wrench in the workshop`,
 };
