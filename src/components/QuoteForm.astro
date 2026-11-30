@@ -1,0 +1,126 @@
+---
+// Quote form card: homepage hero, contact, service and town pages. One step, so it sends without JavaScript.
+// It posts to the client's lead webhook (client.js `leadWebhookUrl`); until one is connected, the demo opens the
+// thank-you page. Styles: styles/pages/sections/critical/quote-form.css.
+import Icon from "./Svg.astro";
+import { contactLinks, publicSite } from "../data/client.js";
+import { quoteForm as copy } from "../trade/data/site.js";
+
+interface Props {
+    /** The form's id: quote buttons link to it ("/#quote"). Unique on the page; its fields' ids start with it. */
+    id?: string;
+    class?: string;
+}
+const { id = "quote", class: className } = Astro.props;
+const field = (name: string) => `${id}-${name}`;
+
+const webhook = publicSite.leadWebhookUrl;
+---
+
+<form
+    id={id}
+    class:list={["quote-form", className]}
+    action={webhook || "/thank-you/"}
+    method={webhook ? "post" : "get"}
+    aria-labelledby={field("title")}
+>
+    <div class="quote-form__head">
+        <p class="quote-form__availability">
+            <span class="quote-form__live" aria-hidden="true"></span>
+            {copy.availability}
+        </p>
+        <h2 id={field("title")} class="quote-form__title">{copy.title}</h2>
+        <p class="quote-form__lead">{copy.lead}</p>
+    </div>
+
+    <div class="quote-form__field">
+        <label class="quote-form__label" for={field("service")}>{copy.service.label}</label>
+        <div class="quote-form__control">
+            <Icon name="wrench" src="abovethefold" size={17} className="quote-form__icon" />
+            <select class="quote-form__input quote-form__input--select" id={field("service")} name="service" required>
+                <option value="" disabled selected hidden>{copy.service.placeholder}</option>
+                {copy.service.options.map((option) => <option>{option}</option>)}
+            </select>
+            <Icon name="chevron-down" src="abovethefold" size={17} className="quote-form__trail" />
+        </div>
+    </div>
+
+    <fieldset class="quote-form__field quote-form__when">
+        <legend class="quote-form__label">{copy.when.label}</legend>
+        <div class="quote-form__segments">
+            {
+                copy.when.options.map((option) => (
+                    <label class="quote-form__segment">
+                        <input class="quote-form__radio" type="radio" name="when" value={option.value} checked={option.checked} />
+                        {option.emergency && <span class="quote-form__urgent" aria-hidden="true" />}
+                        {option.label}
+                    </label>
+                ))
+            }
+        </div>
+    </fieldset>
+
+    <div class="quote-form__row">
+        <div class="quote-form__field">
+            <label class="quote-form__label" for={field("name")}>{copy.name.label}</label>
+            <input
+                class="quote-form__input"
+                id={field("name")}
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder={copy.name.placeholder}
+                required
+            />
+        </div>
+        <div class="quote-form__field">
+            <label class="quote-form__label" for={field("phone")}>{copy.phone.label}</label>
+            <input
+                class="quote-form__input"
+                id={field("phone")}
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder={copy.phone.placeholder}
+                required
+            />
+        </div>
+    </div>
+
+    <div class="quote-form__field">
+        <label class="quote-form__label" for={field("zip")}>{copy.zip.label}</label>
+        <div class="quote-form__control">
+            <Icon name="map-pin" src="abovethefold" size={17} className="quote-form__icon" />
+            <input
+                class="quote-form__input"
+                id={field("zip")}
+                name="zip"
+                type="text"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                pattern="[0-9]{5}"
+                maxlength="5"
+                placeholder={copy.zip.placeholder}
+                required
+            />
+        </div>
+    </div>
+
+    <input type="hidden" name="page" value={Astro.url.pathname} />
+
+    <button class="btn btn--primary btn--block quote-form__submit" type="submit">
+        {copy.submit}
+        <Icon name="arrow-right" src="abovethefold" size={18} />
+    </button>
+
+    <div class="quote-form__foot">
+        <a class="quote-form__call" href={contactLinks.tel}>
+            <Icon name="phone" src="abovethefold" size={14} />
+            {copy.call}
+        </a>
+        <p class="quote-form__privacy">
+            <Icon name="lock" src="abovethefold" size={13} />
+            {copy.privacy}
+        </p>
+    </div>
+</form>

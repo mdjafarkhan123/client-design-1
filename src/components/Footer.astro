@@ -1,9 +1,12 @@
 ---
 // Starter footer: brand, menu, contact and hours, social links and the copyright line.
 // Restyle and extend it to the new design. Styles: styles/pages/footer/footer.scss.
+// After it, the phone sticky bar (Call · Text · Free quote), fixed to the bottom of the screen below 1200px;
+// its styles are in critical.css and stickybar.js hides it while the hero call button or a quote form shows.
 import Brand from "./Brand.astro";
+import Icon from "./Svg.astro";
 import { contactLinks, publicSite } from "../data/client.js";
-import { footer, navigation } from "../trade/data/site.js";
+import { footer, navigation, stickyBar } from "../trade/data/site.js";
 
 const social = Object.entries(publicSite.social).filter(([, href]) => href);
 ---
@@ -59,3 +62,18 @@ const social = Object.entries(publicSite.social).filter(([, href]) => href);
         <p class="footer__copyright">{footer.copyright}</p>
     </div>
 </footer>
+
+<nav class="sticky-bar" aria-label={stickyBar.label}>
+    <a class="sticky-bar__link sticky-bar__link--call" href={contactLinks.tel}>
+        <Icon name="phone" src="abovethefold" size={18} />
+        {stickyBar.call}
+    </a>
+    <a class="sticky-bar__link sticky-bar__link--text" href={contactLinks.sms}>
+        <Icon name="message-circle" src="abovethefold" size={18} />
+        {stickyBar.text}
+    </a>
+    <a class="sticky-bar__link sticky-bar__link--quote" href={contactLinks.quote}>
+        <Icon name="file-text" src="abovethefold" size={18} />
+        {stickyBar.quote}
+    </a>
+</nav>

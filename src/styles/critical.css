@@ -181,6 +181,12 @@ textarea {
     padding: 0;
     list-style: none;
 }
+/* Here, not in base.scss, so styled links on the first screen never flash an underline. :where() keeps it at
+   zero specificity, so a link's own class sets its colour. */
+:where(a[class]) {
+    color: inherit;
+    text-decoration: none;
+}
 button,
 h3,
 h4,
@@ -244,14 +250,13 @@ h4 {
     align-items: center;
 }
 /*======== Buttons ========*/
-/* Starting rules only: the new design sets the look (shape, colours, icons). */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2xsm);
     min-height: 48px;
-    padding: var(--space-xsm) var(--space-lg);
+    padding: 0 var(--space-lg);
     border: 1px solid transparent;
     border-radius: var(--round-pill);
     font-family: var(--font-body);
@@ -281,6 +286,28 @@ h4 {
 .btn--outline:hover {
     border-color: var(--color-primary);
 }
+/* White button on photos and dark bands; its icon takes the brand colour. */
+.btn--light {
+    background-color: var(--color-white);
+    color: var(--color-heading-dark);
+}
+.btn--light .icon {
+    color: var(--color-primary);
+}
+.btn--light:hover {
+    background-color: var(--color-tint);
+}
+/* See-through button on photos and dark bands. */
+.btn--glass {
+    border-color: color-mix(in srgb, var(--color-white) 35%, transparent);
+    background-color: color-mix(in srgb, var(--color-white) 8%, transparent);
+    color: var(--color-white);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+.btn--glass:hover {
+    background-color: color-mix(in srgb, var(--color-white) 18%, transparent);
+}
 /*======== Brand ========*/
 .brand {
     display: inline-flex;
@@ -290,8 +317,8 @@ h4 {
 }
 .brand__mark {
     flex: none;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
 }
 .logo__bg {
     fill: var(--color-primary);
@@ -302,15 +329,19 @@ h4 {
 .brand__name {
     display: flex;
     flex-direction: column;
+    gap: 2px;
     font-family: var(--font-heading);
-    font-size: 2rem;
+    font-size: var(--fs-xl);
     font-weight: 700;
-    line-height: 1;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
 }
 .brand__subtitle {
     font-family: var(--font-body);
-    font-size: 1.2rem;
+    font-size: var(--fs-3xsm);
     font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.25;
     color: var(--color-text-dark);
 }
 .brand--light {
@@ -376,17 +407,56 @@ h2 .marked-text {
     clip-path: inset(50%);
     white-space: nowrap;
 }
+/*======== Announcement bar ========*/
+.announcement {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+.announcement__wrapper {
+    flex-flow: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    min-height: 38px;
+    padding-block: var(--space-2xsm);
+}
+.announcement__live {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+.announcement__text {
+    font-size: var(--fs-2xsm);
+    line-height: 1.25;
+}
+.announcement__link {
+    display: none;
+    font-size: var(--fs-xsm);
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    color: var(--color-tertiary);
+}
+.announcement__link:hover {
+    color: var(--color-tertiary-light);
+}
 /*======== Header ========*/
 .header {
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--color-white);
 }
 .header__wrapper {
     flex-flow: row;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    padding-block: var(--space-sm);
+    gap: var(--space-xsm);
+    min-height: 64px;
+}
+.header .brand {
+    margin-right: auto;
 }
 .header__nav,
 .header__phone,
@@ -396,7 +466,7 @@ h2 .marked-text {
 .header__actions {
     display: flex;
     align-items: center;
-    gap: var(--space-2xsm);
+    gap: var(--space-xsm);
 }
 .header__call,
 .header__menu-toggler {
@@ -406,45 +476,141 @@ h2 .marked-text {
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
     border-radius: var(--round-pill);
     background: none;
     color: var(--color-heading-dark);
     cursor: pointer;
 }
+.header__call {
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+}
+.header__menu-toggler {
+    border-color: color-mix(in srgb, var(--color-dark) 15%, transparent);
+}
 .header__list {
     display: flex;
     align-items: center;
-    gap: var(--space-2xsm);
+    gap: var(--space-xl);
+}
+.header__item {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 .header__link {
     display: inline-flex;
-    padding: var(--space-2xsm) var(--space-xsm);
-    color: var(--color-heading-dark);
+    padding-block: var(--space-2xsm);
+    font-size: var(--fs-sm);
     font-weight: 500;
+    color: var(--color-heading-dark);
+    transition: color var(--transition);
 }
+.header__link:hover,
 .header__link--current {
-    text-decoration: underline;
-    text-underline-offset: 6px;
+    color: var(--color-primary);
+}
+/* Dropdown button beside Services and Areas (menu.js); the panel opens on hover or from the button. */
+.header__sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-dark);
+    cursor: pointer;
+}
+.header__sub {
+    display: none;
+}
+.header__item--menu:hover .header__sub,
+.header__sub-toggle[aria-expanded="true"] + .header__sub {
+    display: grid;
 }
 .header__phone {
     align-items: center;
-    gap: var(--space-2xsm);
+    gap: var(--space-xsm);
     color: var(--color-heading-dark);
+}
+.header__phone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--round-pill);
+    background-color: var(--color-tint);
+    color: var(--color-primary);
 }
 .header__phone-text {
     display: none;
     flex-direction: column;
+    gap: 2px;
 }
 .header__phone-caption {
-    font-size: 1.2rem;
+    font-size: var(--fs-3xsm);
+    line-height: 1.25;
     color: var(--color-text-dark);
 }
 .header__phone-number {
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    line-height: 1.2;
 }
 .mobile-menu:not([open]) {
     display: none;
+}
+/*======== Phone sticky bar ========*/
+/* Below 1200px. stickybar.js adds is-hidden while the hero call button or a quote form is on screen. */
+body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+.sticky-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 15;
+    display: flex;
+    gap: var(--space-2xsm);
+    padding: var(--space-xsm) var(--space-xsm) calc(var(--space-sm) + env(safe-area-inset-bottom));
+    border-top: 1px solid color-mix(in srgb, var(--color-dark) 10%, transparent);
+    background-color: var(--color-white);
+    box-shadow: 0 -6px 20px color-mix(in srgb, var(--color-dark) 12%, transparent);
+    transition:
+        transform var(--transition),
+        visibility var(--transition);
+}
+.sticky-bar.is-hidden {
+    visibility: hidden;
+    transform: translateY(110%);
+}
+.sticky-bar__link {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    min-height: 52px;
+    border-radius: var(--round-md);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+}
+.sticky-bar__link--call {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.sticky-bar__link--text {
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+}
+.sticky-bar__link--quote {
+    background-color: var(--color-heading-dark);
+    color: var(--color-white);
 }
 @media (min-width: 768px) {
     .text-long {
@@ -453,14 +619,45 @@ h2 .marked-text {
     .text-short {
         display: none;
     }
+    .announcement__wrapper {
+        gap: var(--space-xsm);
+        min-height: 44px;
+    }
+    .announcement__live {
+        width: 8px;
+        height: 8px;
+    }
+    .announcement__text {
+        font-size: var(--fs-xsm);
+    }
+    .announcement__link {
+        display: inline;
+    }
 }
 @media (min-width: 1200px) {
+    body {
+        padding-bottom: 0;
+    }
+    .sticky-bar {
+        display: none;
+    }
+    .header__wrapper {
+        justify-content: space-between;
+        gap: var(--space-md);
+        min-height: 72px;
+    }
+    .header .brand {
+        margin-right: 0;
+    }
     .header__nav,
     .header__phone {
         display: flex;
     }
     .header__cta {
         display: inline-flex;
+    }
+    .header__actions {
+        gap: var(--space-md);
     }
     .header__call,
     .header__menu-toggler {

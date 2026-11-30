@@ -3,6 +3,225 @@
    utils/_mixins.scss. */
 
 /*======== Hero ========*/
+/* Photo with the headline at its foot, the review-sites band under it, then the quote form: below the hero on
+   phones, overlapping the photo's lower right and hanging into the next section from 1200px. */
+.hero {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+.hero__top {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(54rem, 45.83rem + 20.95vw, 76rem);
+    overflow: hidden;
+    background-color: var(--color-dark);
+}
+.hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero__top::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 78%;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        color-mix(in srgb, var(--color-dark) 60%, transparent) 45%,
+        color-mix(in srgb, var(--color-dark) 88%, transparent)
+    );
+}
 .hero__wrapper {
-    padding-block: var(--space-fluid-2xl);
+    position: relative;
+    z-index: 1;
+    gap: var(--space-sm);
+    padding-inline: max(var(--gutter), var(--space-md));
+    padding-bottom: var(--space-xl);
+}
+.hero__chips {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xsm);
+}
+.hero__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    min-height: 40px;
+    padding: 0 var(--space-sm);
+    border: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
+    border-radius: var(--round-pill);
+    background-color: color-mix(in srgb, var(--color-dark) 40%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+.hero__chip:has(> .rating-badge__logo) {
+    padding-left: var(--space-2xsm);
+}
+.hero__chip-icon {
+    color: var(--color-tertiary-light);
+}
+.hero__title {
+    font-weight: 600;
+    letter-spacing: -0.021em;
+    line-height: 1.08;
+    color: var(--color-white);
+}
+.hero__title .marked-text {
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--color-tertiary-light);
+}
+.hero__lead {
+    max-width: 58rem;
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    color: #e3ecec;
+}
+.hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding-top: var(--space-2xsm);
+}
+.hero__button {
+    min-height: 54px;
+    gap: var(--space-xsm);
+}
+.hero__button--text {
+    display: none;
+}
+
+/* Review sites band: two copies of the list slide left forever; the second is hidden from screen readers. */
+.hero__band {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.hero__marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 60px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 60px), transparent);
+}
+.hero__track {
+    display: flex;
+    width: max-content;
+    animation: hero-marquee 40s linear infinite;
+}
+.hero__logos {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+}
+.hero__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xl);
+    padding-right: var(--space-2xl);
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.hero__logo::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-white) 35%, transparent);
+}
+@keyframes hero-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero__track {
+        animation: none;
+    }
+}
+
+.hero__form-wrapper {
+    padding-block: var(--space-lg) var(--space-xl);
+    background-color: var(--color-background);
+}
+.hero__form {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+    .hero__chips,
+    .hero__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .hero__lead {
+        font-size: var(--fs-md);
+    }
+    .hero__button--text {
+        display: inline-flex;
+    }
+}
+@media (min-width: 1200px) {
+    .hero__top::after {
+        height: 68%;
+    }
+    .hero__wrapper {
+        gap: var(--space-lg);
+        padding-bottom: var(--space-3xl);
+    }
+    /* Leaves room on the right for the form card. */
+    .hero__wrapper > * {
+        max-width: calc(100% - 440px - var(--space-fluid-lg));
+    }
+    .hero__title {
+        letter-spacing: -0.025em;
+        line-height: 1.04;
+    }
+    /* The band's logos run from the screen edge to just before the form card. */
+    .hero__marquee {
+        width: calc(100% - max(0px, (100% - 1440px) / 2) - var(--gutter) - 440px - var(--space-3xl));
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 120px), transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 120px), transparent);
+    }
+    .hero__logos {
+        min-height: 84px;
+    }
+    .hero__logo {
+        gap: var(--space-fluid-lg);
+        padding-right: var(--space-fluid-lg);
+        font-size: var(--fs-xl);
+    }
+    /* The card's top sits 376px above the photo's foot (the band under the photo is 84px). */
+    .hero__form-wrapper {
+        position: absolute;
+        top: calc(100% - 84px - 376px);
+        left: 0;
+        right: 0;
+        align-items: flex-end;
+        padding-block: 0;
+        background: none;
+        pointer-events: none;
+    }
+    .hero__form {
+        width: 440px;
+        max-width: none;
+        margin: 0;
+        pointer-events: auto;
+    }
 }

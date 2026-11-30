@@ -12,6 +12,7 @@ import type { Crumb } from "../components/Breadcrumbs.astro";
 import { getImage } from "astro:assets";
 import { publicSite } from "../data/client.js";
 import { breadcrumbs as crumbLabels, navigation, seo } from "../trade/data/site.js";
+import { areas } from "../trade/data/areas.js";
 // Default sharing image (1200 x 630 at build). Replace the file with the new site's hero photo.
 import ShareImage from "../trade/images/share/share.jpg";
 
@@ -109,7 +110,7 @@ const business = {
     priceRange: seo.priceRange,
     foundingDate: String(publicSite.foundingYear),
     openingHours: hours.schema,
-    areaServed: publicSite.areas.map((name) => ({ "@type": "City", name })),
+    areaServed: areas.map(({ name }) => ({ "@type": "City", name })),
     address: {
         "@type": "PostalAddress",
         streetAddress: address.street,

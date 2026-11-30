@@ -58,10 +58,6 @@ a {
     background-color: transparent; /* Good reset for backgrounds */
 }
 
-a[class] {
-    text-decoration: none;
-}
-
 a:not([class]) {
     color: currentColor;
     text-decoration-skip-ink: auto;

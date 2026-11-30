@@ -1,0 +1,30 @@
+---
+// Rating chip: the review site's icon (Google only), five stars, the score and the review count, from the
+// rating in client.js. Used in the homepage hero and the final call to action; styles in
+// styles/pages/sections/critical/rating-badge.css (a page that shows it lower loads that file deferred).
+import Icon from "./Svg.astro";
+import { publicSite } from "../data/client.js";
+import { ratingBadge } from "../trade/data/site.js";
+
+interface Props {
+    class?: string;
+}
+const { class: className } = Astro.props;
+const { rating } = publicSite;
+---
+
+<div class:list={["rating-badge", className]}>
+    {
+        rating.source === "Google" && (
+            <span class="rating-badge__logo">
+                <Icon name="google-g" src="abovethefold" size={18} />
+            </span>
+        )
+    }
+    <span class="rating-badge__stars">
+        {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={14} />)}
+    </span>
+    <span class="rating-badge__score" aria-hidden="true">{rating.value}</span>
+    <span class="rating-badge__count" aria-hidden="true">{ratingBadge.count}</span>
+    <span class="visually-hidden">{ratingBadge.label}</span>
+</div>

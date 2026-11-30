@@ -1,0 +1,224 @@
+/* Quote form card (QuoteForm.astro): homepage hero, contact, service and town pages. Inlined by a page that
+   shows it on its first screen (`critical`), loaded deferred by the others (`criticalLater`). Plain CSS: media
+   queries use the breakpoints in utils/_mixins.scss. */
+.quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    /* Clears the sticky header when a "Free quote" link scrolls to it. */
+    scroll-margin-top: 88px;
+}
+.quote-form__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xsm);
+}
+.quote-form__availability {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    min-height: 26px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: #e3f6ec;
+    font-size: var(--fs-3xsm);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #17784a;
+}
+.quote-form__live,
+.quote-form__urgent {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-success);
+}
+.quote-form__urgent {
+    background-color: var(--color-accent);
+}
+.quote-form__title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+.quote-form__lead {
+    font-size: var(--fs-xsm);
+    line-height: 1.25;
+    color: var(--color-text-dark);
+}
+.quote-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.quote-form__label {
+    padding: 0;
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-heading-dark);
+}
+/* A legend sits outside the fieldset's flex gap. */
+.quote-form__when .quote-form__label {
+    margin-bottom: var(--space-2xsm);
+}
+.quote-form__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+/* 16px on phones, so iOS does not zoom into the field; narrower padding there keeps the placeholders whole. */
+.quote-form__input {
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 var(--space-xsm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-md);
+    background-color: var(--color-background);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color var(--transition);
+}
+.quote-form__input::placeholder {
+    color: #7d8e92;
+    opacity: 1;
+}
+.quote-form__input:hover,
+.quote-form__input:focus {
+    border-color: var(--color-primary);
+}
+.quote-form__control .quote-form__input {
+    padding-left: 45px;
+}
+.quote-form__input--select {
+    padding-right: 45px;
+    cursor: pointer;
+}
+.quote-form__input--select:invalid {
+    color: #7d8e92;
+}
+.quote-form__icon,
+.quote-form__trail {
+    position: absolute;
+    left: var(--space-sm);
+    color: #8a9a9e;
+    pointer-events: none;
+}
+.quote-form__trail {
+    left: auto;
+    right: var(--space-sm);
+    color: #7d8e92;
+}
+.quote-form__segments {
+    display: flex;
+    gap: var(--space-2xsm);
+}
+.quote-form__segment {
+    position: relative;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    min-height: 44px;
+    padding: 0 var(--space-2xsm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-md);
+    background-color: var(--color-background);
+    font-size: var(--fs-xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+    cursor: pointer;
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
+}
+.quote-form__segment:hover {
+    border-color: var(--color-primary);
+}
+.quote-form__segment:has(:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-tint);
+    font-weight: 600;
+    color: var(--color-secondary);
+}
+.quote-form__segment:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+/* The radio covers its whole segment, invisible, so the segment is the control. */
+.quote-form__radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.quote-form__row {
+    display: flex;
+    gap: var(--space-xsm);
+}
+.quote-form__row > * {
+    flex: 1;
+}
+.quote-form__submit {
+    min-height: 54px;
+    gap: var(--space-xsm);
+}
+.quote-form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xsm) var(--space-xsm);
+    font-size: var(--fs-2xsm);
+    line-height: 1.25;
+}
+.quote-form__call,
+.quote-form__privacy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+}
+.quote-form__call {
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.quote-form__call .icon {
+    color: var(--color-primary);
+}
+.quote-form__privacy {
+    color: var(--color-text-dark);
+}
+.quote-form__privacy .icon {
+    color: #7d8e92;
+}
+@media (min-width: 1200px) {
+    .quote-form {
+        padding: var(--space-xl);
+    }
+    .quote-form__input {
+        padding-inline: var(--space-sm);
+        font-size: var(--fs-sm);
+    }
+}

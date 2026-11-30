@@ -25,7 +25,7 @@ const state = "Illinois";
 
 export const facts = {
     // "First word" renders as the wordmark, the rest as its small subtitle (Brand.astro).
-    name: "Acme Home Services",
+    name: "Acme Plumbing & Drain",
     owner: "Alex Morgan",
     foundingYear: 2015,
     websiteUrl: "https://www.example.com",
@@ -33,7 +33,10 @@ export const facts = {
     region: "IL",
     state,
     areaName: "Greater Springfield",
-    areas: ["Springfield"],
+    // true: the business takes emergency calls day and night. It shows the announcement bar, the "24/7" header
+    // caption, the Emergency service card and the Emergency choice in the quote form. false hides them all.
+    emergency: true,
+    // The towns served are in areas.js.
     address: {
         street: "123 Main St",
         locality: "Springfield",
@@ -59,7 +62,7 @@ export const facts = {
     // self-serving).
     rating: {
         value: 4.9,
-        count: 100,
+        count: 1248,
         source: "Google",
     },
     // Where form leads are sent (Jafar's CRM webhook). Connected later.

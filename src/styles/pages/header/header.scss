@@ -2,6 +2,70 @@
 
 // Header styles that are not needed on the first screen. The first-screen header is in critical.css.
 
+// Services and Areas dropdown panels (desktop). Shown and hidden in critical.css; their look is here.
+.header__sub {
+    position: absolute;
+    top: calc(100% + var(--space-md));
+    left: calc(var(--space-sm) * -1);
+    z-index: 1;
+    min-width: 240px;
+    padding: var(--space-2xsm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--color-dark) 16%, transparent);
+
+    // Bridges the gap to the menu item, so the panel stays open while the pointer moves down to it.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: calc(var(--space-md) * -1) 0 auto;
+        height: var(--space-md);
+    }
+
+    &--columns {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+    }
+}
+
+.header__sub-link {
+    display: block;
+    padding: var(--space-2xsm) var(--space-xsm);
+    border-radius: var(--round-md);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--color-heading-dark);
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
+    &:hover,
+    &[aria-current="page"] {
+        background-color: var(--color-tint);
+        color: var(--color-secondary);
+    }
+}
+
+.header__sub-toggle .icon {
+    transition: transform var(--transition);
+}
+
+.header__sub-toggle[aria-expanded="true"] .icon {
+    transform: rotate(180deg);
+}
+
+.header__phone:hover .header__phone-number {
+    color: var(--color-primary);
+}
+
+.header__cta .icon {
+    transition: transform var(--transition);
+}
+
+.header__cta:hover .icon {
+    transform: translateX(3px);
+}
+
 // Mobile menu: full-screen dialog opened from the header (below 1200px), menu.js.
 .mobile-menu {
     width: 100%;
@@ -32,7 +96,7 @@
         width: 44px;
         height: 44px;
         padding: 0;
-        border: 1px solid var(--color-border);
+        border: 1px solid color-mix(in srgb, var(--color-dark) 15%, transparent);
         border-radius: var(--round-pill);
         background: none;
         color: var(--color-heading-dark);
@@ -53,7 +117,7 @@
         color: var(--color-heading-dark);
 
         &--current {
-            text-decoration: underline;
+            color: var(--color-primary);
         }
     }
 

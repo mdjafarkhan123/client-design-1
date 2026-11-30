@@ -14,7 +14,10 @@
 // 1. MOBILE MENU — loads immediately, it's ~20 lines
 // ─────────────────────────────────────────────
 import { initMobileMenu } from "./modules/menu.js";
+import { initStickyBar } from "./modules/stickybar.js";
 initMobileMenu();
+// Phone sticky bar — immediate too, so it hides before the visitor scrolls.
+initStickyBar();
 
 // ─────────────────────────────────────────────
 // 2. CORE (Lenis + GSAP + lazy load)

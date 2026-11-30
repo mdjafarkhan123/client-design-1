@@ -6,6 +6,11 @@
  */
 
 import { publicSite } from "../../../src/data/client.js";
+import { areas } from "./areas.js";
+import { services } from "./services.js";
+
+const { contact, emergency, rating } = publicSite;
+const shownServices = services.filter((service) => emergency || !service.emergency);
 
 /* ============================ Page metadata ============================ */
 export const seo = {
@@ -32,8 +37,26 @@ export const navigation = {
     mainLabel: "Main navigation",
     mobileLabel: "Mobile navigation",
     // Top items link to real pages. A page is marked current in the menu, and so is its parent for pages
-    // under it (/services/x/ marks Services). Add items as the pages are built.
-    items: [{ label: "Home", href: "/" }],
+    // under it (/services/x/ marks Services). An item with `children` gets a dropdown; `subLabel` names its
+    // open/close button for screen readers.
+    items: [
+        {
+            label: "Services",
+            href: "/services/",
+            subLabel: "Show services",
+            children: shownServices.map(({ name, slug }) => ({ label: name, href: `/services/${slug}/` })),
+        },
+        {
+            label: "Areas",
+            href: "/areas/",
+            subLabel: "Show towns we serve",
+            children: areas.map(({ name, slug }) => ({ label: name, href: `/areas/${slug}/` })),
+        },
+        { label: "About", href: "/about/" },
+        { label: "Reviews", href: "/reviews/" },
+        { label: "Blog", href: "/blog/" },
+        { label: "Contact", href: "/contact/" },
+    ],
 };
 
 export const breadcrumbs = {
@@ -42,9 +65,61 @@ export const breadcrumbs = {
 };
 
 export const header = {
-    phoneCaption: publicSite.hours.short,
-    callLabel: `Call ${publicSite.contact.phone}`,
+    phoneCaption: emergency ? "24/7 · Call or text" : publicSite.hours.short,
+    callLabel: `Call ${contact.phone}`,
     cta: "Free quote",
+};
+
+// One line above the header, on every page. Leave `text` "" to hide the bar. `live` shows the red dot, kept for
+// emergencies. `shortText` is the phone version.
+export const announcement = {
+    text: emergency ? "24/7 emergency plumbing — a licensed plumber at your door in about 60 minutes." : "",
+    shortText: "24/7 emergency · at your door in ~60 min",
+    link: `Call ${contact.phone}`,
+    live: emergency,
+};
+
+// Phones only: the bar fixed to the bottom of the screen.
+export const stickyBar = {
+    label: "Contact us",
+    call: "Call",
+    text: "Text",
+    quote: "Free quote",
+};
+
+/* ============================ Quote form ============================ */
+// The quote form (QuoteForm.astro): homepage hero, contact, service and town pages.
+export const quoteForm = {
+    availability: "3 plumbers available today",
+    title: "Book a plumber in 60 seconds",
+    lead: "Free estimate · Flat price before any work starts",
+    service: {
+        label: "What do you need?",
+        placeholder: "Choose a service",
+        options: [...shownServices.map(({ name }) => name), "Something else"],
+    },
+    when: {
+        label: "When do you need us?",
+        // `emergency: true` options show only for emergency businesses; `checked` is the starting choice.
+        options: [
+            { value: "emergency", label: "Emergency", emergency: true },
+            { value: "today", label: "Today", checked: true },
+            { value: "this-week", label: "This week" },
+        ].filter((option) => emergency || !option.emergency),
+    },
+    name: { label: "Your name", placeholder: "Full name" },
+    phone: { label: "Phone", placeholder: "(555) 000-0000" },
+    zip: { label: "ZIP code", placeholder: `e.g. ${publicSite.address.postalCode}` },
+    submit: "Get my free estimate",
+    call: `Or call ${contact.phone}`,
+    privacy: "No spam, ever",
+};
+
+/* ============================ Rating ============================ */
+// The rating chip (RatingBadge.astro). `label` is what screen readers hear instead of the stars.
+export const ratingBadge = {
+    count: `${rating.count.toLocaleString("en-US")} reviews`,
+    label: `Rated ${rating.value} out of 5 from ${rating.count.toLocaleString("en-US")} ${rating.source} reviews`,
 };
 
 /* ============================ Footer ============================ */

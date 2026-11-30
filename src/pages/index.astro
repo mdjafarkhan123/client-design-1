@@ -1,16 +1,75 @@
 ---
-// Homepage: empty until the new design is drawn in design.pen. Build it section by section, using the section
-// structure in CLAUDE.md; copy comes from trades/<trade>/data/home.js.
+// Homepage, built section by section from design.pen ("Home — desktop 1440 · review v3 (open hero)" and
+// "Home — mobile 390 · v3"). Copy comes from trades/<trade>/data/home.js.
+import { Image } from "astro:assets";
 import Layout from "../layout/Layout.astro";
-import { homeSeo, hero } from "../trade/data/home.js";
+import QuoteForm from "../components/QuoteForm.astro";
+import RatingBadge from "../components/RatingBadge.astro";
+import Icon from "../components/Svg.astro";
+import { photo } from "../assets/media";
+import { contactLinks } from "../data/client.js";
+import { homeSeo, hero, proofLogos } from "../trade/data/home.js";
 import homeCriticalCss from "../styles/pages/home/critical.css?raw";
+import quoteFormCss from "../styles/pages/sections/critical/quote-form.css?raw";
+import ratingBadgeCss from "../styles/pages/sections/critical/rating-badge.css?raw";
 import homeStyle from "../styles/pages/home/home.scss?url";
 ---
 
-<Layout critical={[homeCriticalCss]} title={homeSeo.title} description={homeSeo.description}>
+<Layout critical={[ratingBadgeCss, quoteFormCss, homeCriticalCss]} title={homeSeo.title} description={homeSeo.description}>
     <section id="hero" class="hero" aria-labelledby="hero-heading">
-        <div class="hero__wrapper container">
-            <h1 id="hero-heading">{hero.title}</h1>
+        <div class="hero__top">
+            <Image
+                class="hero__image"
+                src={photo("home/hero", "Hero")}
+                alt={hero.imageAlt}
+                widths={[480, 800, 1376]}
+                sizes="100vw"
+                loading="eager"
+                fetchpriority="high"
+            />
+            <div class="hero__wrapper container">
+                <ul class="hero__chips">
+                    <li><RatingBadge class="hero__chip" /></li>
+                    <li class="hero__chip">
+                        <Icon name="shield-check" src="abovethefold" size={17} className="hero__chip-icon" />
+                        {hero.licensed}
+                    </li>
+                </ul>
+                <h1 id="hero-heading" class="hero__title">
+                    {hero.title} <span class="marked-text">{hero.accent}</span>
+                </h1>
+                <p class="hero__lead">{hero.lead}</p>
+                <div class="hero__actions">
+                    <a class="btn btn--light hero__button" href={contactLinks.tel} data-sticky-trigger>
+                        <Icon name="phone" src="abovethefold" size={18} />
+                        {hero.call}
+                    </a>
+                    <a class="btn btn--glass hero__button hero__button--text" href={contactLinks.sms}>
+                        <Icon name="message-circle" src="abovethefold" size={18} />
+                        {hero.text}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero__band">
+            <div class="hero__marquee">
+                <div class="hero__track">
+                    {
+                        [false, true].map((copy) => (
+                            <ul class="hero__logos" aria-label={copy ? undefined : proofLogos.label} aria-hidden={copy ? "true" : undefined}>
+                                {proofLogos.items.map((name) => (
+                                    <li class="hero__logo">{name}</li>
+                                ))}
+                            </ul>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="hero__form-wrapper container">
+            <QuoteForm class="hero__form" />
         </div>
     </section>
 
