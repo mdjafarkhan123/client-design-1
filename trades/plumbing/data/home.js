@@ -191,3 +191,14 @@ export const faqSection = {
     // "Show all 7 questions".
     showAll: (count) => `Show all ${count} questions`,
 };
+
+// Tips & guides: the three newest posts in posts.js. The title is written before its accent words, which show
+// on their own line in italics.
+export const tipsSection = {
+    label: "Tips & guides",
+    title: "Advice from",
+    accent: "our plumbers.",
+    allLink: "Read the blog",
+    // "6 min read".
+    readTime: (minutes) => `${minutes} min read`,
+};

@@ -8,12 +8,13 @@ import RatingBadge from "../components/RatingBadge.astro";
 import Icon from "../components/Svg.astro";
 import { photo, video } from "../assets/media";
 import { contactLinks, publicSite } from "../data/client.js";
-import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection, workSection, offersSection, aboutSection, faqSection } from "../trade/data/home.js";
+import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection, workSection, offersSection, aboutSection, faqSection, tipsSection } from "../trade/data/home.js";
 import { services } from "../trade/data/services.js";
 import { reviews } from "../trade/data/reviews.js";
 import { beforeAfter, featuredJob, jobPhotos, jobVideos } from "../trade/data/work.js";
 import { coupons, financing, offersFinePrint } from "../trade/data/offers.js";
 import { questions } from "../trade/data/questions.js";
+import { posts } from "../trade/data/posts.js";
 import homeCriticalCss from "../styles/pages/home/critical.css?raw";
 import quoteFormCss from "../styles/pages/sections/critical/quote-form.css?raw";
 import ratingBadgeCss from "../styles/pages/sections/critical/rating-badge.css?raw";
@@ -49,6 +50,9 @@ const couponDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numer
 // data too.
 const faqQuestions = questions.filter((item) => (!item.emergency || publicSite.emergency) && (!item.financing || financing));
 const faqPhoneLimit = 5;
+
+// Tips & guides: the three newest posts. No posts hide the section.
+const latestPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 const faqSchema = faqQuestions.length
     ? [
           {
@@ -745,6 +749,47 @@ const faqSchema = faqQuestions.length
                             </a>
                         </div>
                     </div>
+                </div>
+            </section>
+        )
+    }
+
+    {
+        latestPosts.length > 0 && (
+            <section id="tips" class="tips" aria-labelledby="tips-heading">
+                <div class="tips__wrapper container">
+                    <div class="tips__head">
+                        <p class="eyebrow">{tipsSection.label}</p>
+                        <h2 id="tips-heading" class="tips__title">
+                            {tipsSection.title} <span class="marked-text marked-text--line">{tipsSection.accent}</span>
+                        </h2>
+                    </div>
+                    <a class="btn btn--outline tips__all" href="/blog/">
+                        {tipsSection.allLink}
+                        <Icon name="arrow-right" src="abovethefold" size={17} />
+                    </a>
+                    <ul class="tips__list">
+                        {latestPosts.map((post) => (
+                            <li class="tips__post">
+                                <Image
+                                    class="tips__photo"
+                                    src={photo(`blog/${post.slug}`, "Tips & guides")}
+                                    alt=""
+                                    widths={[400, 600, 800]}
+                                    sizes="(min-width: 1200px) 400px, (min-width: 768px) 33vw, 280px"
+                                />
+                                <p class="tips__meta">
+                                    <span class="tips__category">{post.category}</span>
+                                    <span>{tipsSection.readTime(post.minutes)}</span>
+                                </p>
+                                <h3 class="tips__name">
+                                    <a class="tips__link" href={`/blog/${post.slug}/`}>
+                                        {post.title}
+                                    </a>
+                                </h3>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
         )
