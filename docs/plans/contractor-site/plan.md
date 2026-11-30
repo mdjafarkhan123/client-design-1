@@ -1,7 +1,8 @@
 # Contractor site
 
-**Status:** Proposed 2026-11-29. Jafar has not yet approved the core or the topics. Homepage desktop design:
-`design.pen`, frame "Home — desktop 1440" (in review).
+**Status:** Proposed 2026-11-29. Homepage design approved by Jafar 2026-11-30: `design.pen`, frames "Home —
+desktop 1440 · review v3 (open hero)" and "Home — mobile 390 · v3". The core and the inner-page topics are not yet
+approved.
 
 ## Core
 
@@ -43,11 +44,13 @@ chat and online scheduler from Jafar's packages (added per client), and other tr
 | Topic | What it covers | Read when |
 | --- | --- | --- |
 | [homepage.md](homepage.md) | The homepage sections, their order and what each must do | Designing or building the homepage |
+| [section-content.md](section-content.md) | What a section shows when a trade has less content | Building Our work or Offers, adding a trade |
+| [design-system.md](design-system.md) | Tokens, spacing, type and colour rules | Any design or styling work |
 | [site-pages.md](site-pages.md) | Every page beyond the homepage and what each holds | Designing or building any inner page, menus, footer |
 | [getting-leads.md](getting-leads.md) | Quote form, calls, texts, sticky bar, thank-you, offers | Any form, button, header, sticky bar or contact work |
 | [research.md](research.md) | What the references share and what converts, with sources | Design direction questions |
 
 ## Still open for the whole campaign
 
-- Jafar's approval of the core, the homepage section list and the page list — blocks the full homepage design.
-- Design direction (colour, type, hero) from the sneak peek in design.pen — blocks the full homepage design.
+- Jafar's approval of the core and the page list. He chose to build the homepage next (2026-11-30); inner pages
+  wait for this approval.

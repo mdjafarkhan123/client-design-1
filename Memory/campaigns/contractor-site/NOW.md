@@ -2,16 +2,18 @@
 
 **Goal:** a high-converting contractor website design, plumbing first, reused for every trade by changing content.
 **Core — read on every resume:** `docs/plans/contractor-site/plan.md` § Core
-**Plan:** proposed 2026-11-29; Jafar has not yet approved the core or the topics.
-**Stage:** Design
+**Plan:** proposed 2026-11-29; homepage design approved 2026-11-30; core and page list not yet approved.
+**Stage:** Build (paused by Jafar 2026-11-30)
 
-**In progress:**
+**Done in design:** desktop and mobile homepage in `design.pen` ("Home — desktop 1440 · review v3 (open hero)",
+"Home — mobile 390 · v3"), both on the token variables; reference frame "Design system — tokens"; photos in
+`design-images/`.
 
-- 3 Homepage desktop design — drawn in `design.pen`, frame "Home — desktop 1440"; waiting for Jafar's review of
-  the whole page. Apply his comments to the frame, then save them in `homepage.md`. First: `design.pen` and
-  its 28 `generated-*.png` photos (project root, linked by the file) are not committed; move the photos into a
-  folder, re-link them in Pencil, then commit.
+**Next part:** 6 Tokens and fonts — copy the `design.pen` variables into `src/styles/critical.css`
+(`design-system.md`), then 7 Homepage build from the top: header, hero, logo band, quote form. Jafar: "in the next
+session we'll just develop" (2026-11-30); it may take several sessions.
 
-**Next part:** 4 Plan approval — Jafar approves the core, `homepage.md`, `site-pages.md` and `getting-leads.md`.
+**Later:** 7b map pin animation design before the Service areas section is built; inner pages are designed in
+`design.pen`, then built.
 
-**Blockers:** none for the campaign; part 5 onward waits for Jafar's review of the desktop homepage.
+**Blockers:** none. Content and photos are placeholders; Jafar replaces them per client.

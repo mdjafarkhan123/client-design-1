@@ -6,11 +6,12 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 Kickoff | — | campaign, plan draft, trade folder `plumbing` | — | files committed | Done 2026-11-29 |
 | 2 Homework | — | reference and conversion research | 1 | `research.md` saved | Done 2026-11-29 — proof: `docs/plans/contractor-site/research.md` |
-| 3 Homepage desktop design | `homepage.md`, `getting-leads.md` | full homepage at 1440 in `design.pen` | 2 | Jafar approves the whole page | In review |
-| 4 Plan approval | all topics | approved core, sections, page list, lead rules | 3 | Jafar's yes saved in `NOW.md` | Not started |
-| 5 Homepage phone design | `homepage.md` | homepage at 390, sticky bar, form on phone | 3 | Jafar approves the phone page | Not started |
-| 6 Tokens and fonts | — | `design.pen` variables into `critical.css`, fonts in `public/fonts` | 3 | build passes; tokens match the design | Not started |
-| 7 Homepage build | `homepage.md`, `getting-leads.md` | Header, Footer, all sections, data in `trades/plumbing/data/` | 4, 5, 6 | both builds pass; 1440 and 390 match the design; form works without JavaScript | Not started |
+| 3 Homepage desktop design | `homepage.md`, `getting-leads.md` | full homepage at 1440 in `design.pen` | 2 | Jafar approves the whole page | Done 2026-11-30 — proof: `design.pen` frame "Home — desktop 1440 · review v3 (open hero)" |
+| 4 Plan approval | all topics | approved core, sections, page list, lead rules | 3 | Jafar's yes saved in `NOW.md` | Homepage approved 2026-11-30; core and page list wait |
+| 5 Homepage phone design | `homepage.md` | homepage at 390, sticky bar, form on phone | 3 | Jafar approves the phone page | Done 2026-11-30 — proof: `design.pen` frame "Home — mobile 390 · v3" |
+| 6 Tokens and fonts | `design-system.md` | `design.pen` variables into `critical.css`, fonts in `public/fonts` | 3 | build passes; tokens match the design | Design side done 2026-11-30; `critical.css` next |
+| 7 Homepage build | `homepage.md`, `section-content.md`, `design-system.md`, `getting-leads.md` | Header, Footer, all sections, data in `trades/plumbing/data/` | 5, 6; Jafar chose to build before 4 (2026-11-30) | both builds pass; 1440 and 390 match the design; form works without JavaScript | Not started |
+| 7b Map pin animation | `homepage.md` § Still open | design in `design.pen` of animated town pins on the static map | 3 | Jafar approves | Not started |
 | 8 Service page | `site-pages.md` | design, then build, of `/services/` and one page per service | 7 | Jafar approves; every service in data has its page | Not started |
 | 9 Town page | `site-pages.md` | design, then build, of `/areas/` and one page per town | 7 | Jafar approves; every town in data has its page | Not started |
 | 10 About, reviews, our work | `site-pages.md` | three pages, designed then built | 7 | Jafar approves each | Not started |

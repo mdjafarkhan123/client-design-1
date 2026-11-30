@@ -12,14 +12,14 @@ light and white alternate, with dark bands for reviews, the final call to action
 | --- | --- | --- |
 | 0 | Announcement bar (optional) | One line for urgency or an offer: "24/7 emergency — a plumber at your door in 60 minutes · Call". Empty in data → not shown. |
 | 1 | Header | Logo; menu: Services ▾, Areas ▾, About, Reviews, Blog, Contact; phone with "24/7 · call or text"; Free quote button. Stays at the top on scroll. |
-| 2 | Hero (one.webp layout) | Job photo; trust chips (Google rating, licensed & insured, 24/7, upfront prices); headline with one accent word; one-line promise; Call and Text buttons; the quote form card overlapping the photo's lower right and spilling below it. |
-| 3 | Proof strip | Sits left of the form where it spills below the photo: a looping carousel of review-platform and award logos with scores (Google, Yelp, Angi, BBB, HomeAdvisor, Nextdoor, Facebook), then the licence and insurance line (Jafar, 2026-11-29). |
+| 2 | Hero (one.webp layout) | Job photo; two trust chips: a rating badge (Google icon, five stars, score, review count, as on upliftcontractor.com) and "Licensed & insured"; they wrap onto two lines on phones (Jafar, 2026-11-30); headline with one accent word; one-line promise; Call and Text buttons; the quote form card overlapping the photo's lower right and spilling below it. |
+| 3 | Logo carousel | Sits left of the form where it spills below the photo: a full-width brand-colour band under the photo, ending where the form starts: a looping carousel of review-platform and award logos only (Google, Yelp, Angi, BBB, HomeAdvisor, Nextdoor, Facebook). No title, scores or licence line: the hero chips already carry the rating (Jafar, 2026-11-29). |
 | 4 | Services | 6–8 photo cards (plumbing: emergency, drains, water heaters, leaks, sewer, toilets & faucets, repiping, gas lines), each with a "from $" price when the client allows and a link to its page. An "Emergency? Call now" card stands out. |
 | 5 | Why choose us | Our own promises only, no comparison with other companies (Jafar, 2026-11-29): 4 guarantees (flat price first, on time or $50 off, 1-year labour warranty, clean-up) beside a job photo with floating licence and owner cards. |
-| 6 | How it works | 4 steps: book → we arrive on time and give a fixed price → we fix it and clean up → guaranteed. Button. |
+| 6 | How it works | 4 step cards with a large faint step number in each corner; step 1 filled in the brand colour; no separate progress track (Jafar, 2026-11-30). Book and call buttons in the head. |
 | 7 | Reviews | Overall rating, count and source; 6+ review cards (name, town, service, date); link to all reviews on Google. |
-| 8 | Our work | Before/after slider with job facts (town, time on site, price, warranty, customer line), then "Watch us work": 4 short vertical job videos, at least one a customer story (Jafar, 2026-11-29). Link to the work page. |
-| 9 | Offers & financing | 2–3 coupons (e.g. "$50 off water heater install"), financing line ("from $X/month"), with a quote button. Hidden when the trade has none. |
+| 8 | Our work | Bento grid of job photos with a before/after slider as the large tile; or, when the client sends job facts, the slider beside those facts (service · town, title, time on site, price, warranty, customer line, quote button). Then "Watch us work": 4 short job videos, at least one a customer story (Jafar, 2026-11-29). Link to the work page. Content-driven fallbacks, see [section-content.md](section-content.md) (Jafar, 2026-11-30). |
+| 9 | Offers & financing | Centred heading (Jafar, 2026-11-30). 0–3 coupon cards plus an optional financing card, one short fine-print line under them. Deals, not a price list: plumbing gets no separate pricing section. See [section-content.md](section-content.md). |
 | 10 | About & team | Owner photo and short note, years in business, team photo, stats (jobs done, years, rating, response time). |
 | 11 | Service areas | Map with the main towns linking to their pages, grouped by county or region; "Not sure we cover you? Call". |
 | 12 | FAQ | 6–8 questions (prices, emergency hours, warranty, licence, payment), beside a "still have questions? call or text" card. Marked up for search. |
@@ -27,6 +27,15 @@ light and white alternate, with dark bands for reviews, the final call to action
 | 14 | Final call to action | Dark band: "Problem now? We can be there today." Call, text and quote buttons, with the rating. |
 | 15 | Footer | Brand, licence, contact, hours; columns: services, areas, company, legal; review badges; social links. |
 | — | Phone sticky bar | Call · Text · Free quote, always on screen on phones. |
+
+## Content rules and design system
+
+- [section-content.md](section-content.md) — what each section shows when a trade has less content.
+- [design-system.md](design-system.md) — tokens, spacing and type rules both pages use.
+- Phones get their own layout of every section, not a shrunk desktop (Jafar, 2026-11-30): frame "Home — mobile 390
+  · v3" in `design.pen`. Swipe rows for reviews, job photos, videos, offers and posts; the service list as rows; FAQ
+  shows 5 questions and "Show all"; footer link groups open and close; the sticky bar shows after the hero's Call
+  button scrolls away.
 
 ## Checks
 
@@ -37,9 +46,9 @@ light and white alternate, with dark bands for reviews, the final call to action
 
 ## Still open
 
-- Prices on service cards: show "from $" when the client allows? Proposed: optional data field, shown in the demo.
-- Map in service areas: a static styled map image (fast) or a live Google map (slow)? Proposed: static image linking
-  to Google Maps.
+- Prices on service cards: optional "from $" data field, shown in the demo; each client decides.
+- Map in service areas: a static styled map image linking to Google Maps (Jafar, 2026-11-30), with the town pins
+  over it animated. How the pins move is open: design it next, before building the section.
 
 ## Not doing
 

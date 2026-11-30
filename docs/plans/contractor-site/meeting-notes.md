@@ -42,3 +42,30 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-11-29 · (unasked) · Jafar: "Each section back ground color should be difer than its prevois and next sesion
   so that section is distuingshable right?" and "if you put white color in a row for 3 sections, that means the 3
   section is a 1 section, right?" · Decided: neighbouring sections never share a background colour.
+- 2026-11-29 · Which logo carousel variant? · Jafar: "in the design B, I remove the bottom text line" and "we
+  don't have to write that in this logo carousel ... only the logos" · Decided: the strip under the hero shows
+  logos only, with no title, scores or licence line; the hero chips already show the rating.
+- 2026-11-30 · Which logo strip? · Jafar: "apply that on the home page" (version C, the brand band) and "dont
+  show rating next to them since contractor website usuallay dont show in carousel" · Decided: green band under
+  the hero photo, logos only; the licence row under it removed.
+- 2026-11-30 · (unasked) · Jafar: "the forum and the hero text is a bit lower in the hero section" (one.webp) and
+  "through the empty space we can see the background images or the background video" · Decided: open hero —
+  no full-photo shade, text and form low, the form overlapping into Services.
+- 2026-11-30 · (unasked) · Jafar: "instead of writing Google, we can show Google icon" · Decided: rating chip as on
+  upliftcontractor.com (Google icon, stars, score, count) beside a "Licensed & insured" chip.
+- 2026-11-30 · Our work option with project tabs? · Jafar: "no i like the original one", then of the bento grid
+  "yeah I like the new version" · Decided: bento grid is the default; the job-details layout when a client sends
+  facts.
+- 2026-11-30 · How it works with big numbers? · Jafar: "i likje the yours one" · Decided: adopted.
+- 2026-11-30 · Offers with a centred heading? · Jafar: "ok apply option B" · Decided: adopted; plumbing gets no
+  separate pricing section.
+- 2026-11-30 · (unasked) · Jafar: "we add no more seciton" and "for mobile we have to change the design so that
+  works in mobile" · Decided: phones get their own layout per section, not a shrunk desktop.
+- 2026-11-30 · (unasked) · Jafar: "based on that create a design system, then we implement all this spacing,
+  fonts, variable, everything" · Decided: designs use only the `critical.css` tokens.
+- 2026-11-30 · Keep the orange? · Jafar: "ok go with #C2410C and change the badge to teal" · Decided: accent
+  `#C2410C`, emergencies only. Background: Jafar "ok" to `#EFF6F2`.
+- 2026-11-30 · Map in Service areas? · Jafar: "we can use static image" with location icons "animated or something
+  like that ... but not in the session" · Decided: static map; pin animation designed next.
+- 2026-11-30 · (unasked) · Jafar: "in the next session we'll just develop" the homepage, then design and build the
+  other pages · Decided: next session builds the homepage.
