@@ -806,3 +806,321 @@
         margin-top: calc(var(--space-fluid-lg) - var(--space-md));
     }
 }
+
+/*======== Reviews ========*/
+// Phones: label and heading, the overall rating, the review cards in a swipe row, dots under them.
+// From 768px: wider cards with arrow buttons in place of the dots. From 1200px: the rating sits right of the
+// heading. The card row starts at the content's left edge and runs off the right edge of the screen.
+.reviews {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-dark);
+    color: var(--color-text-white);
+}
+.reviews__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.reviews__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: var(--color-heading-white);
+
+    .marked-text {
+        color: var(--color-tertiary-light);
+    }
+}
+.reviews__score {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+.reviews__value {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-lg);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--color-white);
+}
+.reviews__summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3xsm);
+    font-size: var(--fs-2xsm);
+    line-height: 1.2;
+}
+.reviews__stars,
+.reviews__card-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--color-star);
+}
+.reviews__stars .icon {
+    width: 15px;
+    height: 15px;
+}
+.reviews__all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    font-weight: 600;
+    color: var(--color-tertiary-light);
+    text-decoration: none;
+
+    .icon {
+        width: 14px;
+        height: 14px;
+        transition: transform var(--transition);
+    }
+
+    &:hover {
+        text-decoration: underline;
+
+        .icon {
+            transform: translate(2px, -2px);
+        }
+    }
+}
+
+// The swipe row. Its side padding lines the first card up with the content above (the container's gutter, plus
+// the margin a screen wider than 1440px leaves); the snap keeps a card at that edge.
+.reviews__slider {
+    --reviews-edge: max(var(--gutter), calc(50% - 720px + var(--gutter)));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--reviews-edge);
+
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+
+    // With the arrows and dots in place, the scrollbar goes.
+    &.is-ready {
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+}
+.reviews__list {
+    display: flex;
+    gap: var(--space-xsm);
+    width: max-content;
+    padding-inline: var(--reviews-edge);
+}
+.reviews__card {
+    display: flex;
+    flex: none;
+    width: 300px;
+    scroll-snap-align: start;
+}
+.reviews__figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    width: 100%;
+    margin: 0;
+    padding: var(--space-md);
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: var(--round-lg);
+    background-color: #132c32;
+}
+.reviews__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xsm);
+}
+.reviews__card-stars .icon {
+    width: 14px;
+    height: 14px;
+}
+.reviews__star-off {
+    opacity: 0.25;
+}
+.reviews__source {
+    font-size: var(--fs-3xsm);
+    line-height: 1.2;
+}
+.reviews__quote {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: #e6eeee;
+}
+// Name and service at the foot of the card, under a faint line.
+.reviews__who {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    margin-top: auto;
+    padding-top: var(--space-xsm);
+    border-top: 1px solid rgb(255 255 255 / 8%);
+}
+.reviews__avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    font-size: var(--fs-xsm);
+    font-weight: 600;
+    color: var(--color-white);
+}
+.reviews__person {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.3;
+}
+.reviews__name {
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    color: var(--color-white);
+}
+.reviews__service {
+    font-size: var(--fs-3xsm);
+}
+
+// Arrows and dots, shown by reviews.js once it runs and only when the cards overflow.
+.reviews__nav[hidden] {
+    display: none;
+}
+.reviews__arrows {
+    display: none;
+    gap: var(--space-xsm);
+}
+.reviews__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1.5px solid rgb(255 255 255 / 25%);
+    border-radius: 50%;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-tertiary-light);
+    }
+
+    // At either end of the row: an empty ring.
+    &:disabled {
+        background-color: transparent;
+        color: var(--color-white);
+        cursor: default;
+    }
+}
+.reviews__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+}
+.reviews__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--round-pill);
+    background-color: rgb(255 255 255 / 25%);
+    transition:
+        width var(--transition),
+        background-color var(--transition);
+
+    &.is-active {
+        width: 22px;
+        background-color: var(--color-white);
+    }
+}
+
+@include respond-to(tablet) {
+    .reviews__list {
+        gap: var(--space-md);
+    }
+    .reviews__card {
+        width: 380px;
+        min-height: 272px;
+    }
+    .reviews__figure {
+        gap: var(--space-md);
+        padding: var(--space-xl);
+    }
+    .reviews__card-stars .icon {
+        width: 16px;
+        height: 16px;
+    }
+    .reviews__source {
+        font-size: var(--fs-2xsm);
+        font-weight: 600;
+    }
+    .reviews__quote {
+        font-size: var(--fs-base);
+        line-height: 1.6;
+    }
+    .reviews__who {
+        padding-top: var(--space-sm);
+    }
+    .reviews__avatar {
+        width: 40px;
+        height: 40px;
+        font-size: var(--fs-base);
+        font-weight: 700;
+    }
+    .reviews__person {
+        gap: 2px;
+    }
+    .reviews__name {
+        font-size: var(--fs-sm);
+    }
+    .reviews__service {
+        font-size: var(--fs-2xsm);
+    }
+    .reviews__arrows {
+        display: flex;
+    }
+    .reviews__dots {
+        display: none;
+    }
+}
+
+@include respond-to(desktop) {
+    .reviews__wrapper {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+    .reviews__head {
+        gap: var(--space-md);
+    }
+    .reviews__score {
+        gap: var(--space-md);
+    }
+    .reviews__summary {
+        gap: var(--space-2xsm);
+        font-size: var(--fs-sm);
+    }
+    .reviews__stars .icon {
+        width: 20px;
+        height: 20px;
+    }
+    .reviews__all .icon {
+        width: 16px;
+        height: 16px;
+    }
+}

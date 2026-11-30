@@ -250,3 +250,12 @@ hr {
         font-size: var(--fs-2xsm);
     }
 }
+// On a dark section (Reviews): a faint white pill with light teal text.
+.eyebrow--dark {
+    background-color: rgb(255 255 255 / 8%);
+    color: #bdefe4;
+
+    &::before {
+        background-color: var(--color-tertiary-light);
+    }
+}

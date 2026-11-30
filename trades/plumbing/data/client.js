@@ -64,6 +64,8 @@ export const facts = {
         value: 4.9,
         count: 1248,
         source: "Google",
+        // The business's reviews on that site ("Read them all"). "" links to the site's /reviews/ page.
+        url: "",
     },
     // Where form leads are sent (Jafar's CRM webhook). Connected later.
     leadWebhookUrl: "",

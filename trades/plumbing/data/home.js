@@ -105,3 +105,18 @@ export const howItWorks = {
         },
     ],
 };
+
+// Reviews: the overall rating from client.js, then one card per review in reviews.js. The title is written before
+// its accent words, which show on their own line in italics. The labels are read by screen readers only.
+export const reviewsSection = {
+    label: "Reviews",
+    title: "Your neighbors",
+    accent: "say it best.",
+    count: `${publicSite.rating.count.toLocaleString("en-US")} reviews on ${publicSite.rating.source}`,
+    // What screen readers hear instead of a row of stars.
+    ratingLabel: (value) => `Rated ${value} out of 5`,
+    allLink: "Read them all",
+    listLabel: "Customer reviews",
+    previous: "Previous reviews",
+    next: "Next reviews",
+};
