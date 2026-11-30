@@ -38,4 +38,6 @@ class; the H2 pattern is `title <span class="marked-text">accent</span>` (see Se
   sends to `/thank-you/` (GET) until a client's `leadWebhookUrl` is set; that page comes in part 11.
 - Service photos are `images/services/<slug>.jpg` with `photoAlt` in `services.js`. A trade without
   `emergency` shows the photo cards only, three to a row.
+- Placeholder copy a client must confirm: How it works step 4 says "monthly payments" (edit it if the client
+  offers no financing); the Why choose us review (Laura M.) is placeholder text until real reviews arrive.
 - The dropdown panels and the phone menu are not in `design.pen`; they use the card style of the form.
