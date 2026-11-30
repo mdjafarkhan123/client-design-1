@@ -73,3 +73,7 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   (was 34 / 38, the same as H2); big numbers sharing `--fs-fluid-lg` grow with it.
 - 2026-11-30 · New components QuoteForm and RatingBadge? · Jafar chose both · Decided: `QuoteForm.astro` (hero,
   contact, service and town pages) and `RatingBadge.astro` (hero, final call to action).
+- 2026-11-30 · (unasked, after the still-pin animation storyboard) · Jafar: "in Astrosite we will use real map with
+  multi-location ... Because contractor will basically want some real map" and it "will only load after user
+  interaction" · Decided: a real map with several locations replaces the static map image, loaded by the section's
+  script; the map photo stays as its placeholder. Open: map provider; what "multi-location" covers.

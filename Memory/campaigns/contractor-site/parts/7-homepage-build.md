@@ -21,7 +21,7 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 
 ## Next
 
-Jafar reviews the homepage at 1440, then 390. Then 7b: pin animation, added to `.areas__pin`. Phone swipe rows:
+Jafar reviews the homepage at 1440, then 390. Then 7b (real map). Phone swipe rows:
 negative-gutter scroll-snap list (see `.work__photos`); give a card `position: relative` when it holds
 `.visually-hidden` text, or it widens the page. Labels use `.eyebrow`; H2 is `title <span class="marked-text">`.
 
