@@ -10,8 +10,9 @@
 ## Steps
 
 - [x] Section list and reuse agreed 2026-11-30 (Jafar deleted the earlier v1 and asked to plan sections first)
-- [x] Desktop 1440 redrawn 2026-11-30: header (About in teal); page hero (team photo `about-0`, breadcrumbs, 3
-  chips, Call / Get a free quote / Text, stats strip); Our story (owner `about-1`, letter, signature, 2015–2026
+- [x] Desktop 1440 redrawn 2026-11-30: header (About in teal); page hero laid out like the homepage hero (Jafar, 2026-11-30: bottom fade only, text low, stats in a green band
+  under the photo where home has logos; team photo `about-0`, breadcrumbs, 3
+  chips, Call / Get a free quote / Text); Our story (owner `about-1`, letter, signature, 2015–2026
   timeline); Why choose us (copied from home); Meet the team (`about-3/4/5/2`, "ask for them by name" row);
   Licensed & insured (dark, 4 credentials, Verify our license); Reviews (copied from home, light variant); final
   call to action and footer (copied from home)
