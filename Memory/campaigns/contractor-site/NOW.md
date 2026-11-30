@@ -14,7 +14,7 @@ reviews the homepage ([note](parts/7-homepage-build.md)).
 Colours the design uses outside the
 tokens go into the section styles as they are built.
 
-**Later:** 7b map pin animation design before the Service areas section is built; inner pages are designed in
+**Later:** 7b pin animation drawn 2026-11-30, waits for Jafar's yes, then built; inner pages are designed in
 `design.pen`, then built.
 
 **Blockers:** none. Content and photos are placeholders; Jafar replaces them per client.

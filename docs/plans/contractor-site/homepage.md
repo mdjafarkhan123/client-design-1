@@ -48,7 +48,8 @@ light and white alternate, with dark bands for reviews, the final call to action
 
 - Prices on service cards: optional "from $" data field, shown in the demo; each client decides.
 - Map in service areas: a static styled map image linking to Google Maps (Jafar, 2026-11-30), with the town pins
-  over it animated. Built with still pins (2026-11-30); part 7b designs how they move.
+  over it animated. Built with still pins; how they move is drawn in `design.pen` frame "Service areas — pin
+  animation (7b)" (2026-11-30), waiting for Jafar's yes.
 
 ## Not doing
 
