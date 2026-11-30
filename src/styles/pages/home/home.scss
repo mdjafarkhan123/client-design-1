@@ -1124,3 +1124,588 @@
         height: 16px;
     }
 }
+
+/*======== Our work ========*/
+// Phones: heading and intro, the before/after slider, the job photos and the videos in swipe rows, then the link.
+// From 768px: the photos in a row of four and the videos two to a row. From 1200px: the intro and link sit right
+// of the heading; the slider is a large tile beside a 2 × 2 grid of photos, the videos four to a row.
+// A featured job (`work--facts`) puts its facts beside a wider slider in place of the photo grid.
+.work {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.work__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.work__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+// Sits right under the heading on phones (the wrapper's gap is the larger section gap).
+.work__intro {
+    margin-top: calc(var(--space-xsm) - var(--space-fluid-lg));
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.work__all {
+    order: 1;
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-sm);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+.work__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+
+// Photos fill their tile; the before photo is cut at the slider's position.
+.work__shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.work__shot--before {
+    clip-path: inset(0 calc(100% - var(--position)) 0 0);
+}
+.work__compare,
+.work__tile--lead {
+    position: relative;
+    height: 280px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-offwhite);
+}
+.work__tag {
+    position: absolute;
+    left: var(--space-xsm);
+    bottom: var(--space-xsm);
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: rgb(12 31 36 / 70%);
+    backdrop-filter: blur(10px);
+    font-size: var(--fs-3xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+.work__tag--before,
+.work__tag--after {
+    top: var(--space-xsm);
+    bottom: auto;
+}
+.work__tag--after {
+    right: var(--space-xsm);
+    left: auto;
+}
+// The line and its round knob follow the slider's position.
+.work__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--position);
+    width: 3px;
+    translate: -50% 0;
+    background-color: var(--color-white);
+    pointer-events: none;
+}
+.work__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    box-shadow: 0 6px 18px rgb(12 31 36 / 25%);
+    color: var(--color-heading-dark);
+
+    .icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+// An invisible range input over the whole photo: drag anywhere, or use the arrow keys.
+.work__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+}
+.work__compare:has(.work__range:focus-visible) .work__knob {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+// Phones: the photos (and the videos below) are swipe rows running to the screen's edges.
+.work__photos,
+.work__video-list {
+    display: flex;
+    gap: var(--space-xsm);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+.work__tile {
+    position: relative;
+    flex: none;
+    width: 200px;
+    height: 170px;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-offwhite);
+    scroll-snap-align: start;
+}
+
+// A featured job's facts.
+.work__job {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-top: var(--space-xsm);
+}
+.work__job-tag {
+    font-size: var(--fs-3xsm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+.work__job-title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+.work__facts {
+    margin: 0;
+}
+.work__fact {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block: var(--space-xsm);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--fs-sm);
+
+    dd {
+        margin: 0;
+        font-weight: 600;
+        text-align: right;
+        color: var(--color-heading-dark);
+    }
+}
+.work__job-quote {
+    margin: 0;
+    font-size: var(--fs-sm);
+    font-style: italic;
+    line-height: 1.6;
+
+    cite {
+        font-style: normal;
+    }
+}
+.work__job-button {
+    align-self: flex-start;
+    min-height: 50px;
+    font-size: var(--fs-sm);
+}
+
+// Watch us work.
+.work__videos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
+    padding-top: var(--space-xsm);
+}
+.work__videos-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.2;
+}
+.work__videos-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--round-md);
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+
+    .icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+.work__videos-note {
+    display: none;
+    font-size: var(--fs-sm);
+}
+// A video card: the poster, a dark shade at its foot, the play button; the whole card follows the title's link.
+.work__video {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 220px;
+    height: 320px;
+    padding: var(--space-sm);
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+    scroll-snap-align: start;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgb(12 31 36 / 0%) 40%, rgb(12 31 36 / 90%) 100%);
+    }
+
+    &:hover .work__play {
+        scale: 1.08;
+    }
+}
+.work__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.work__badge {
+    position: absolute;
+    top: var(--space-xsm);
+    left: var(--space-xsm);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    min-height: 26px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-primary);
+    font-size: var(--fs-3xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-white);
+
+    .icon {
+        color: var(--color-star);
+    }
+}
+.work__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 90%);
+    color: var(--color-heading-dark);
+    transition: scale var(--transition);
+
+    .icon {
+        width: 18px;
+        height: 18px;
+        margin-left: 2px;
+    }
+}
+.work__caption {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+}
+.work__video-title {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-white);
+}
+.work__video-link {
+    color: inherit;
+    text-decoration: none;
+
+    // The whole card is the link's target.
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -100vh -100vw;
+        z-index: 2;
+    }
+}
+.work__video:has(.work__video-link:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+.work__video-link:focus-visible {
+    outline: none;
+}
+.work__video-meta {
+    font-size: var(--fs-3xsm);
+    line-height: 1.2;
+    color: #cfdcdc;
+}
+
+// The player opened by work.js, sized to the video; without JavaScript the link opens the video file itself.
+.work__player {
+    width: fit-content;
+    max-width: 92vw;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+
+    &::backdrop {
+        background-color: rgb(12 31 36 / 85%);
+    }
+}
+.work__player-video {
+    display: block;
+    width: auto;
+    max-width: 92vw;
+    height: auto;
+    max-height: 86vh;
+}
+.work__close {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 90%);
+    color: var(--color-heading-dark);
+    cursor: pointer;
+}
+
+@include respond-to(tablet) {
+    .work__intro {
+        max-width: 600px;
+        font-size: var(--fs-md);
+    }
+    .work__all {
+        align-self: flex-start;
+    }
+    .work__body {
+        gap: var(--space-md);
+    }
+    .work__compare,
+    .work__tile--lead {
+        height: 460px;
+    }
+    .work__tag {
+        left: var(--space-sm);
+        bottom: var(--space-sm);
+        min-height: 30px;
+        font-size: var(--fs-2xsm);
+    }
+    .work__tag--before,
+    .work__tag--after {
+        top: var(--space-md);
+        left: var(--space-md);
+        bottom: auto;
+        font-weight: 600;
+    }
+    .work__tag--after {
+        right: var(--space-md);
+        left: auto;
+    }
+    .work__knob {
+        width: 48px;
+        height: 48px;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .work__photos,
+    .work__video-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-md);
+        margin-inline: 0;
+        padding-inline: 0;
+        overflow: visible;
+    }
+    .work__tile {
+        width: auto;
+        height: 200px;
+    }
+    .work__job {
+        gap: var(--space-lg);
+    }
+    .work__videos {
+        padding-top: var(--space-lg);
+    }
+    .work__videos-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+    }
+    .work__videos-title {
+        font-size: var(--fs-xl);
+        letter-spacing: -0.015em;
+    }
+    .work__videos-icon {
+        width: 40px;
+        height: 40px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+    .work__videos-note {
+        display: block;
+    }
+    .work__video-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .work__video {
+        width: auto;
+        height: 440px;
+        padding: var(--space-md);
+    }
+    .work__badge {
+        top: var(--space-sm);
+        left: var(--space-sm);
+        min-height: 28px;
+    }
+    .work__play {
+        width: 58px;
+        height: 58px;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .work__caption {
+        gap: var(--space-2xsm);
+    }
+    .work__video-title {
+        font-family: var(--font-heading);
+        font-size: var(--fs-lg);
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+    }
+    .work__video-meta {
+        font-size: var(--fs-2xsm);
+    }
+}
+
+@include respond-to(desktop) {
+    // Heading left; intro and link right, stacked at the heading's foot.
+    .work__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        column-gap: var(--space-fluid-xl);
+    }
+    .work__head {
+        grid-row: span 2;
+        align-self: end;
+        gap: var(--space-md);
+    }
+    .work__intro {
+        align-self: end;
+        margin-top: 0;
+    }
+    .work__all {
+        order: 0;
+        margin-top: calc(var(--space-md) - var(--space-fluid-lg));
+        justify-self: start;
+        min-height: 46px;
+        padding-inline: var(--space-md);
+    }
+    .work__body,
+    .work__videos {
+        grid-column: 1 / -1;
+    }
+    .work__body {
+        display: grid;
+        grid-template-columns: minmax(0, 630fr) minmax(0, 590fr);
+    }
+    .work__compare,
+    .work__tile--lead {
+        height: 560px;
+    }
+    .work__photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+    }
+    .work__tile {
+        height: auto;
+    }
+    // An odd last photo takes the whole row.
+    .work__tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+    .work__video-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .work--facts .work__body {
+        grid-template-columns: minmax(0, 800fr) minmax(0, 392fr);
+        align-items: center;
+        gap: var(--space-3xl) var(--space-fluid-lg);
+    }
+    .work--facts .work__compare {
+        height: 540px;
+    }
+    .work__job {
+        padding-top: 0;
+    }
+}

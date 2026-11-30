@@ -120,3 +120,23 @@ export const reviewsSection = {
     previous: "Previous reviews",
     next: "Next reviews",
 };
+
+// Our work: the jobs are in work.js. The labels on the before/after photos, the slider and the video player are
+// read or seen on every job.
+export const workSection = {
+    label: "Our work",
+    title: "Real jobs.",
+    accent: "Real results.",
+    intro: "Every job is photographed before and after, so you can see exactly what you are paying for.",
+    allLink: "See all projects",
+    before: "Before",
+    after: "After",
+    sliderLabel: "Slide to compare before and after",
+    quoteButton: "Get a price for your job",
+    videosTitle: "Watch us work",
+    videosNote: "Real jobs, filmed by our crew — no actors.",
+    storyBadge: "Customer story",
+    // Read after each video's title: "Burst pipe at 11 p.m., play the video".
+    playHint: "play the video",
+    close: "Close the video",
+};

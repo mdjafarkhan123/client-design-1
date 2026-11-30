@@ -6,11 +6,12 @@ import Layout from "../layout/Layout.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import RatingBadge from "../components/RatingBadge.astro";
 import Icon from "../components/Svg.astro";
-import { photo } from "../assets/media";
+import { photo, video } from "../assets/media";
 import { contactLinks, publicSite } from "../data/client.js";
-import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection } from "../trade/data/home.js";
+import { homeSeo, hero, proofLogos, servicesSection, whyUs, howItWorks, reviewsSection, workSection } from "../trade/data/home.js";
 import { services } from "../trade/data/services.js";
 import { reviews } from "../trade/data/reviews.js";
+import { beforeAfter, featuredJob, jobPhotos, jobVideos } from "../trade/data/work.js";
 import homeCriticalCss from "../styles/pages/home/critical.css?raw";
 import quoteFormCss from "../styles/pages/sections/critical/quote-form.css?raw";
 import ratingBadgeCss from "../styles/pages/sections/critical/rating-badge.css?raw";
@@ -25,6 +26,14 @@ const cardServices = services.filter((service) => !service.emergency);
 const { rating } = publicSite;
 const allReviewsUrl = rating.url || "/reviews/";
 const reviewMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+// Our work: the large tile is the before/after slider, or the first job photo when there is none. A featured job
+// with facts takes the place of the photo grid (it needs the slider). No photos and no videos hide the section.
+const showFacts = Boolean(beforeAfter && featuredJob);
+const leadPhoto = beforeAfter ? undefined : jobPhotos[0];
+const gridPhotos = showFacts ? [] : jobPhotos.slice(leadPhoto ? 1 : 0, leadPhoto ? 5 : 4);
+const showWorkBody = Boolean(beforeAfter || jobPhotos.length);
+const showWork = showWorkBody || jobVideos.length > 0;
 ---
 
 <Layout critical={[ratingBadgeCss, quoteFormCss, homeCriticalCss]} title={homeSeo.title} description={homeSeo.description}>
@@ -345,6 +354,179 @@ const reviewMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "nu
             </div>
         </div>
     </section>
+
+    {
+        showWork && (
+            <section id="work" class:list={["work", { "work--facts": showFacts }]} aria-labelledby="work-heading">
+                <div class="work__wrapper container">
+                    <div class="work__head">
+                        <p class="eyebrow">{workSection.label}</p>
+                        <h2 id="work-heading" class="work__title">
+                            {workSection.title} <span class="marked-text marked-text--line">{workSection.accent}</span>
+                        </h2>
+                    </div>
+                    <p class="work__intro">{workSection.intro}</p>
+                    <a class="btn btn--outline work__all" href="/our-work/">
+                        {workSection.allLink}
+                        <Icon name="arrow-right" src="abovethefold" size={17} />
+                    </a>
+
+                    {
+                        showWorkBody && (
+                            <div class="work__body">
+                                {beforeAfter && (
+                                    <div class="work__compare" style="--position: 50%">
+                                        <Image
+                                            class="work__shot"
+                                            src={photo(beforeAfter.after, "Our work")}
+                                            alt={beforeAfter.afterAlt}
+                                            widths={[400, 800, 1260, 1600]}
+                                            sizes={showFacts ? "(min-width: 1200px) 800px, 100vw" : "(min-width: 1200px) 630px, 100vw"}
+                                        />
+                                        <Image
+                                            class="work__shot work__shot--before"
+                                            src={photo(beforeAfter.before, "Our work")}
+                                            alt={beforeAfter.beforeAlt}
+                                            widths={[400, 800, 1260, 1600]}
+                                            sizes={showFacts ? "(min-width: 1200px) 800px, 100vw" : "(min-width: 1200px) 630px, 100vw"}
+                                        />
+                                        <span class="work__tag work__tag--before" aria-hidden="true">
+                                            {workSection.before}
+                                        </span>
+                                        <span class="work__tag work__tag--after" aria-hidden="true">
+                                            {workSection.after}
+                                        </span>
+                                        <span class="work__handle" aria-hidden="true">
+                                            <span class="work__knob">
+                                                <Icon name="chevrons-left-right" size={22} />
+                                            </span>
+                                        </span>
+                                        <input
+                                            class="work__range"
+                                            type="range"
+                                            min="0"
+                                            max="100"
+                                            value="50"
+                                            aria-label={workSection.sliderLabel}
+                                            hidden
+                                        />
+                                    </div>
+                                )}
+                                {leadPhoto && (
+                                    <figure class="work__tile work__tile--lead">
+                                        <Image
+                                            class="work__shot"
+                                            src={photo(leadPhoto.photo, "Our work")}
+                                            alt={leadPhoto.alt}
+                                            widths={[400, 800, 1260]}
+                                            sizes="(min-width: 1200px) 630px, 100vw"
+                                        />
+                                        {leadPhoto.label && <figcaption class="work__tag">{leadPhoto.label}</figcaption>}
+                                    </figure>
+                                )}
+                                {showFacts && featuredJob && (
+                                    <div class="work__job">
+                                        <p class="work__job-tag">{featuredJob.tag}</p>
+                                        <h3 class="work__job-title">{featuredJob.title}</h3>
+                                        {featuredJob.facts?.length > 0 && (
+                                            <dl class="work__facts">
+                                                {featuredJob.facts.map((fact) => (
+                                                    <div class="work__fact">
+                                                        <dt>{fact.label}</dt>
+                                                        <dd>{fact.value}</dd>
+                                                    </div>
+                                                ))}
+                                            </dl>
+                                        )}
+                                        {featuredJob.quote && (
+                                            <blockquote class="work__job-quote">
+                                                <p>
+                                                    “{featuredJob.quote}” {featuredJob.by && <cite>— {featuredJob.by}</cite>}
+                                                </p>
+                                            </blockquote>
+                                        )}
+                                        <a class="btn btn--primary work__job-button" href={contactLinks.quote}>
+                                            {workSection.quoteButton}
+                                            <Icon name="arrow-right" src="abovethefold" size={17} />
+                                        </a>
+                                    </div>
+                                )}
+                                {gridPhotos.length > 0 && (
+                                    <ul class="work__photos">
+                                        {gridPhotos.map((job) => (
+                                            <li class="work__tile">
+                                                <Image
+                                                    class="work__shot"
+                                                    src={photo(job.photo, "Our work")}
+                                                    alt={job.alt}
+                                                    widths={[400, 620]}
+                                                    sizes="(min-width: 1200px) 300px, (min-width: 768px) 25vw, 200px"
+                                                />
+                                                {job.label && <span class="work__tag">{job.label}</span>}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+                        )
+                    }
+
+                    {
+                        jobVideos.length > 0 && (
+                            <div class="work__videos">
+                                <div class="work__videos-head">
+                                    <h3 class="work__videos-title">
+                                        <span class="work__videos-icon">
+                                            <Icon name="clapperboard" size={20} />
+                                        </span>
+                                        {workSection.videosTitle}
+                                    </h3>
+                                    <p class="work__videos-note">{workSection.videosNote}</p>
+                                </div>
+                                <ul class="work__video-list">
+                                    {jobVideos.map((clip) => (
+                                        <li class="work__video">
+                                            <Image
+                                                class="work__poster"
+                                                src={photo(clip.poster, "Watch us work")}
+                                                alt=""
+                                                widths={[440, 640]}
+                                                sizes="(min-width: 1200px) 305px, (min-width: 768px) 50vw, 220px"
+                                            />
+                                            {clip.story && (
+                                                <span class="work__badge">
+                                                    <Icon name="star-filled" src="abovethefold" size={12} />
+                                                    {workSection.storyBadge}
+                                                </span>
+                                            )}
+                                            <span class="work__play" aria-hidden="true">
+                                                <Icon name="play-filled" size={22} />
+                                            </span>
+                                            <div class="work__caption">
+                                                <h4 class="work__video-title">
+                                                    <a class="work__video-link" href={video(clip.file, clip.title)} data-video>
+                                                        {clip.title}
+                                                        <span class="visually-hidden">, {workSection.playHint}</span>
+                                                    </a>
+                                                </h4>
+                                                <p class="work__video-meta">{clip.meta}</p>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <dialog class="work__player" aria-label={workSection.videosTitle}>
+                                    <button class="work__close" type="button" aria-label={workSection.close}>
+                                        <Icon name="x" src="abovethefold" size={22} />
+                                    </button>
+                                    <video class="work__player-video" controls playsinline preload="none" />
+                                </dialog>
+                            </div>
+                        )
+                    }
+                </div>
+            </section>
+        )
+    }
 
     <Fragment slot="bottom-style">
         <link rel="stylesheet" href={homeStyle} media="print" onload="this.media='all'" />

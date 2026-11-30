@@ -75,6 +75,7 @@ const SECTION_MODULES = {
     // Add one entry per section that needs a script, e.g.:
     // ".faq": () => import("./modules/accordion.js"),
     ".reviews": () => import("./modules/reviews.js"),
+    ".work": () => import("./modules/work.js"),
 };
 
 const sectionObserver = new IntersectionObserver(
