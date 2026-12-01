@@ -16,7 +16,7 @@ Pages that sell (services, towns, about, reviews, offers…): header → page he
 call to action → footer. No two neighbouring sections share a background colour.
 
 A page whose kind has its own look follows that look instead, without the hero, band or final call to action; only
-the brand stays the same (Jafar, 2026-12-01, `DesignPreference.md` § General rule). Ask what that kind of page
+the brand stays the same (Jafar, 2026-12-01, `DesignPreference.md` § General rules). Ask what that kind of page
 looks like on good websites before drawing.
 
 **Example, the thank-you page** (Jafar, 2026-12-01: "should looks like a real thank you page", "people does not

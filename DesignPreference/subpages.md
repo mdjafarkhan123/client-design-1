@@ -15,7 +15,9 @@ Draw every subpage in Pencil first, as a whole page, before any code.
     - finished with a thin band in the brand colour showing a few key facts or the rating;
     - clean: no more than two small badges, and none is fine.
 
-    Design this hero once. Every subpage uses it, so check it still works with a long title, with no photo, and with a quote form for service pages.
+    Design this hero once. Subpages use it unless their kind of page looks different (see the general rules in
+    [DesignPreference.md](../DesignPreference.md)). Check it still works with a long title, with no photo, and with a
+    quote form for service pages.
 
 4. **Keep the look the same as the homepage.** Same fonts, colours, buttons and spacing, so it feels like one website. Two sections next to each other never share a background colour.
 
