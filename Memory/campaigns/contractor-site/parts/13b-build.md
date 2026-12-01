@@ -9,16 +9,20 @@ in data has its page; Jafar approves each page (desktop first)
 
 ## Steps
 
-- [x] About built and approved 2026-12-01 (`e05d3b7`); shared PageHero, WhyUs, Reviews, CallToAction
+- [x] About built and approved 2026-12-01 (`e05d3b7`)
 - [x] Services, HowItWorks, OurWork, Offers, ServiceAreas, Faq made components (Jafar: "Yes, all six"),
   homepage unchanged (`4ab8d6a`); copy in `sections.js`, styles in `sections.scss`
 - [x] Service page `/services/<slug>/` built and checked against its design at 1440 and 390, 2026-12-01
   (`ed88a64`, `0e4206f`, `6a51254`); waiting for Jafar's approval
-- [ ] `/services/` ([note](8-service-page.md)), then town, reviews, our work, contact, offers, thank-you, blog list
+- [ ] Reviews page `/reviews/` nearly done ([note](13b-reviews.md))
+- [ ] `/services/` ([note](8-service-page.md)), then town, our work, contact, offers, thank-you, blog list
   and post, legal, 404, form states
 
 ## Next
 
+**Reviews page:** finish it first, per [its note](13b-reviews.md).
+
+**Service page:**
 1. Ask Jafar to approve the service page, desktop then phone, with the three questions in
    [the service note](8-service-page.md).
 2. Then build `/services/` (`Y5Cgt3` 1440, `k1YCL` 390). Ask before making the All services cards or the prices
@@ -26,11 +30,12 @@ in data has its page; Jafar approves each page (desktop first)
 
 ## Rules for this part
 
-- Never start a dev or preview server: Jafar runs `astro dev` on port 4321; screenshot it with Playwright
-  (`/home/jafar/Projects/Ucrm/node_modules/playwright`, script idea: scroll, wait 2.5 s, full page; crop with
-  `magick`). Export `design.pen` frames as `html-css` to read exact sizes.
+- Never start a server: screenshot Jafar's port 4321 with Playwright (`/home/jafar/Projects/Ucrm/node_modules/
+  playwright`; scroll, wait 2.5 s).
 - Ask Jafar before a new component: the blog post's Related guides needs the homepage Tips section as one.
 - Show Jafar each built page at desktop; he approves before the next.
+- **Every value is a token (Jafar, 2026-12-01):** no raw sizes, gaps or font sizes; add missing tokens to
+  `critical.css` and `design.pen`. Only design differences matter, not content.
 - **Check every build against its design before showing it (Jafar, 2026-12-01).** Export each top-level section
   of the desktop and phone frames on its own (`Export([id], "png", dir, {scale: 1})`; a whole frame is shrunk to
   fit 8192 px), screenshot the page at 1440 and 390, measure section tops and heights in the browser, and put

@@ -12,7 +12,8 @@ page for now. Built: homepage (2026-11-30), About (2026-12-01), service page (20
 1440 and 390 ([how](parts/13b-build.md)), show it at desktop, then the next. Never start a dev
 or preview server: Jafar runs his own (`CLAUDE.md`).
 
-**Current part:** 13b build ([note](parts/13b-build.md)): service page needs Jafar's approval and three answers; then `/services/`. Forms stay
+**Current part:** 13b build ([note](parts/13b-build.md)): Reviews page nearly done (tokens, band logo, last
+checks); service page needs Jafar's approval and three answers; then `/services/`. Forms stay
 minimal until the CRM is connected. What the site needs from Jafar's UCRM CMS: `docs/plans/contractor-site/cms-needs.md`.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
