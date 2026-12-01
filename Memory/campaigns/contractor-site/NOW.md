@@ -13,9 +13,8 @@ and the Chatham town page designed at 1440 and 390 in `design.pen` (approved 202
 (part 13b); phone frames leave out the sticky bar. The started About build is in `git stash`
 ([note](parts/10-about.md)).
 
-**Current part:** 11 — Offers & financing (paused desktop draft "Offers — desktop 1440 · v1": ask Jafar whether
-to continue it, and show him its section list first), then Thank-you; then 12's post template. No agent holds a
-claim (Jafar, 2026-12-01).
+**Current part:** 11 — Thank-you, then 12's blog post page, then 13. Offers is low priority (Jafar, 2026-12-01):
+its paused draft "Offers — desktop 1440 · v1" waits until the rest is designed.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
 
