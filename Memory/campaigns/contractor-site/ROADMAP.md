@@ -1,6 +1,7 @@
 # Contractor site — roadmap
 
 **Plan:** `docs/plans/contractor-site/plan.md` — proposed; build order below is a proposal for Jafar.
+**Workflow (Jafar, 2026-12-01):** one page designed per session; no page is built until parts 8–13 are all designed, then part 13b builds them.
 
 | Part | Reads | Delivers | Waits for | Done when | State |
 | --- | --- | --- | --- | --- | --- |
@@ -12,10 +13,11 @@
 | 6 Tokens and fonts | `design-system.md` | `design.pen` variables into `critical.css`, fonts in `public/fonts` | 3 | build passes; tokens match the design | Done 2026-11-30 — colours, `--fs-2xsm`/`--fs-3xsm`, `--color-tertiary-light` in `critical.css`; fluid tokens and fonts already matched |
 | 7 Homepage build | `homepage.md`, `section-content.md`, `design-system.md`, `getting-leads.md` | Header, Footer, all sections, data in `trades/plumbing/data/` | 5, 6; Jafar chose to build before 4 (2026-11-30) | both builds pass; 1440 and 390 match the design; form works without JavaScript | Built 2026-11-30; Jafar: "good building" (2026-11-30). Map stays still pins until 7b; [note](parts/7-homepage-build.md) |
 | 7b Real map | `homepage.md` § Still open, `meeting-notes.md` 2026-11-30 | provider chosen with Jafar; markers and their animation redrawn for the real map in `design.pen`; built as the `.areas` section module (`interaction.js`), `pin` x/y in `areas.js` becoming coordinates | 7 | Jafar approves; no first-screen cost; photo shows without JavaScript | Redirected 2026-11-30 to a real map; waits for the questions in `NOW.md`. Still-pin storyboard frame "Service areas — pin animation (7b)" reusable for timing |
-| 8 Service page | `site-pages.md` | design, then build, of `/services/` and one page per service | 7 | Jafar approves; every service in data has its page | Not started |
-| 9 Town page | `site-pages.md` | design, then build, of `/areas/` and one page per town | 7 | Jafar approves; every town in data has its page | Not started |
-| 10 About, reviews, our work | `site-pages.md` | three pages, designed then built | 7 | Jafar approves each | About desktop redrawn 2026-11-30 after section plan, waits for review; [note](parts/10-about.md) |
-| 11 Offers, contact, thank-you | `site-pages.md`, `getting-leads.md` | three pages, designed then built | 7 | form lands on thank-you; Jafar approves | Not started |
-| 12 Blog | `site-pages.md` | blog list and post template with 3 posts | 7 | Jafar approves | Not started |
-| 13 Legal and 404 | `site-pages.md` | privacy, terms, accessibility, 404 | 7 | pages build and read well | Not started |
-| 14 Launch checks | plan core | titles, structured data, speed budget, demo build | 8–13 | `npm run build` and `build:demos` pass with no warnings; inline CSS under 14 KB | Not started |
+| 8 Service page | `site-pages.md`, `inner-pages.md` | design of `/services/` and one service page, 1440 then 390 | 7 | Jafar approves both widths | Not started — next |
+| 9 Town page | `site-pages.md`, `inner-pages.md` | design of `/areas/` and one town page | 7 | Jafar approves both widths | Not started |
+| 10 About, reviews, our work | `site-pages.md`, `inner-pages.md` | three pages designed, one per session | 7 | Jafar approves each at both widths | About designed 2026-12-01 (desktop and phone approved); reviews and our work not started; [note](parts/10-about.md) |
+| 11 Offers, contact, thank-you | `site-pages.md`, `getting-leads.md`, `inner-pages.md` | three pages designed | 7 | Jafar approves each | Not started |
+| 12 Blog | `site-pages.md`, `inner-pages.md` | blog list and post template designed | 7 | Jafar approves | Not started |
+| 13 Legal and 404 | `site-pages.md`, `inner-pages.md` | privacy, terms, accessibility, 404 designed | 7 | Jafar approves | Not started |
+| 13b Build inner pages | `inner-pages.md`, each page's topic, [About note](parts/10-about.md) | every designed page built; start from the About stash | 8–13 | both builds pass; 1440 and 390 match the designs; every service and town in data has its page | Waits for 8–13 |
+| 14 Launch checks | plan core | titles, structured data, speed budget, demo build | 13b | `npm run build` and `build:demos` pass with no warnings; inline CSS under 14 KB | Not started |
