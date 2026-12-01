@@ -1,0 +1,93 @@
+---
+// Offers & financing: up to three coupons and the financing card. Coupons past their last day are left out of
+// the build (offers.js also hides them in the browser when the build is older than the date). No coupons and no
+// financing hide the section. Shown on the homepage and inner pages (service, town). Copy: offersSection in
+// trades/<trade>/data/sections.js; deals from offers.js. Styles: pages/sections/sections.scss.
+import Icon from "./Svg.astro";
+import { contactLinks } from "../data/client.js";
+import { offersSection } from "../trade/data/sections.js";
+import { coupons, financing, offersFinePrint } from "../trade/data/offers.js";
+
+const today = new Date().toISOString().slice(0, 10);
+const liveCoupons = coupons.filter((coupon) => !coupon.ends || coupon.ends >= today).slice(0, 3);
+const showOffers = liveCoupons.length > 0 || Boolean(financing);
+const couponDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+---
+
+{
+    showOffers && (
+        <section id="offers" class="offers" aria-labelledby="offers-heading">
+            <div class="offers__wrapper container">
+                <div class="offers__head">
+                    <p class="eyebrow">{offersSection.label}</p>
+                    <h2 id="offers-heading" class="offers__title">
+                        {offersSection.title} <span class="marked-text marked-text--line">{offersSection.accent}</span>
+                    </h2>
+                    <p class="offers__intro">{offersSection.intro}</p>
+                </div>
+                <div class="offers__deals">
+                    {liveCoupons.length > 0 && (
+                        <ul class="offers__list">
+                            {liveCoupons.map((coupon) => (
+                                <li class="offers__coupon" data-ends={coupon.ends}>
+                                    <div class="offers__top">
+                                        <p class="offers__amount">{coupon.amount}</p>
+                                        <h3 class="offers__name">{coupon.title}</h3>
+                                        <p class="offers__text">{coupon.text}</p>
+                                    </div>
+                                    <span class="offers__perforation" aria-hidden="true" />
+                                    <div class="offers__bottom">
+                                        <p class="offers__ends">
+                                            {coupon.ends ? (
+                                                <>
+                                                    {offersSection.ends}{" "}
+                                                    <time datetime={coupon.ends}>{couponDay.format(new Date(coupon.ends))}</time>
+                                                </>
+                                            ) : (
+                                                offersSection.always
+                                            )}
+                                        </p>
+                                        <a
+                                            class="offers__claim"
+                                            href={`/?offer=${coupon.id}${contactLinks.quote.slice(1)}`}
+                                            data-offer={coupon.id}
+                                            data-offer-name={`${coupon.amount} ${coupon.title}`}
+                                        >
+                                            {offersSection.claim}
+                                            <span class="visually-hidden">, {offersSection.claimHint(coupon)}</span>
+                                            <Icon name="arrow-right" src="abovethefold" size={16} />
+                                        </a>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                    {financing && (
+                        <div class="offers__financing">
+                            <div class="offers__financing-top">
+                                <p class="offers__financing-label">
+                                    <span class="offers__financing-icon" aria-hidden="true">
+                                        <Icon name="wallet" size={18} />
+                                    </span>
+                                    {financing.label}
+                                </p>
+                                <h3 class="offers__financing-title">{financing.title}</h3>
+                                <p class="offers__financing-text">{financing.text}</p>
+                            </div>
+                            <a
+                                class="btn btn--light offers__rate"
+                                href={financing.url || "/offers/"}
+                                target={financing.url ? "_blank" : undefined}
+                                rel={financing.url ? "noopener" : undefined}
+                            >
+                                {financing.button}
+                                <Icon name="arrow-right" src="abovethefold" size={17} />
+                            </a>
+                        </div>
+                    )}
+                </div>
+                {offersFinePrint && <p class="offers__fine">{offersFinePrint}</p>}
+            </div>
+        </section>
+    )
+}

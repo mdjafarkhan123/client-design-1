@@ -776,3 +776,1945 @@
         margin-top: 0;
     }
 }
+
+/*======== Services ========*/
+// Phones: heading, the emergency photo card, the services as rows, then "See all services".
+// From 768px: photo cards in three columns. From 1200px: the emergency card is a tall column beside them, and the
+// link sits right of the heading, low enough to clear the quote form that hangs 166px into this section.
+.services {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.services__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.services__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.services__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.services__all {
+    order: 1;
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-sm);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+.services__grid {
+    display: grid;
+    gap: var(--space-xsm);
+}
+
+// The emergency card: photo, a dark shade from the middle down, and the call button at its foot.
+.services__emergency {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 380px;
+    margin-bottom: calc(var(--space-fluid-lg) - var(--space-xsm));
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--color-dark) 0%, transparent) 20%,
+            color-mix(in srgb, var(--color-dark) 95%, transparent) 75%
+        );
+    }
+}
+.services__emergency-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.services__emergency-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding: var(--space-lg);
+}
+.services__tag {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--space-2xsm);
+    min-height: 26px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-accent);
+    font-size: var(--fs-3xsm);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+.services__emergency-title {
+    font-weight: 600;
+    color: var(--color-white);
+}
+.services__emergency-text {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+    color: #e3ecec;
+}
+.services__call {
+    min-height: 50px;
+    margin-top: var(--space-2xsm);
+    background-color: var(--color-accent);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--color-white);
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--color-accent) 85%, var(--color-dark));
+    }
+}
+
+// A service card: the whole card follows the link in its name.
+.services__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-2xsm);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+
+    &:focus-within {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+.services__photo {
+    flex: none;
+    width: 68px;
+    height: 68px;
+    border-radius: var(--round-md);
+    object-fit: cover;
+}
+// Phones: name and price in the left column, the arrow on the right (the foot's box is dropped so its price
+// and arrow join this grid).
+.services__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px var(--space-sm);
+    min-width: 0;
+}
+.services__name {
+    font-size: var(--fs-md);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.services__link {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+}
+.services__desc {
+    display: none;
+}
+.services__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.services__foot {
+    display: contents;
+}
+.services__price {
+    grid-row: 2;
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+.services__go {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+.services__card:hover .services__go {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+@include respond-to(tablet) {
+    .services__head {
+        max-width: 600px;
+        gap: var(--space-md);
+    }
+    .services__intro {
+        font-size: var(--fs-md);
+    }
+    .services__all {
+        align-self: flex-start;
+    }
+    .services__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-3xl) var(--space-lg);
+    }
+    .services__emergency {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+    .services__emergency-body {
+        max-width: 560px;
+        gap: var(--space-sm);
+        padding: var(--space-xl);
+    }
+    .services__emergency-title {
+        font-size: var(--fs-fluid-md);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+    .services__emergency-text {
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+    }
+    .services__call {
+        min-height: 52px;
+        margin-top: 0;
+    }
+    .services__card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        background-color: transparent;
+
+        &:hover .services__photo {
+            transform: scale(1.03);
+        }
+    }
+    .services__photo {
+        width: 100%;
+        height: 200px;
+        border-radius: var(--round-lg);
+        transition: transform var(--transition);
+    }
+    .services__body {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-sm);
+        padding: var(--space-md) var(--space-3xsm) 0;
+    }
+    .services__text {
+        gap: var(--space-2xsm);
+    }
+    .services__name {
+        font-size: var(--fs-lg);
+    }
+    .services__desc {
+        display: block;
+        font-size: var(--fs-xsm);
+        line-height: 1.5;
+    }
+    .services__foot {
+        display: flex;
+        flex: 1;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+    .services__price {
+        font-size: var(--fs-sm);
+        font-weight: 700;
+    }
+    // Keeps the arrow at the right when a service has no price.
+    .services__go {
+        margin-left: auto;
+        background-color: var(--color-tint);
+        color: var(--color-secondary);
+    }
+}
+
+@include respond-to(desktop) {
+    .services__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--space-fluid-xl);
+    }
+    .services__head {
+        max-width: 560px;
+    }
+    // Bottom of the heading's row, below the quote form card.
+    .services__all {
+        order: 0;
+        align-self: end;
+        min-height: 46px;
+        padding-inline: var(--space-md);
+    }
+    .services__grid {
+        grid-column: 1 / -1;
+    }
+    .services__grid--emergency {
+        grid-template-columns: 392fr repeat(3, minmax(0, 259fr));
+    }
+    .services__emergency {
+        grid-column: 1;
+        grid-row: span 2;
+    }
+    .services__emergency-body {
+        max-width: none;
+    }
+}
+
+/*======== How it works ========*/
+// Phones: heading, the four steps stacked, the book button. From 768px: two steps a row and the call button too.
+// From 1200px: label and heading left, intro and buttons right, then the four steps in one row.
+.how {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.how__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.how__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.how__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.how__actions {
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xsm);
+}
+.how__button {
+    flex: 1;
+    min-height: 50px;
+    font-size: var(--fs-sm);
+}
+// The phone sticky bar already carries the call button on phones.
+.how__button--call {
+    display: none;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+
+    .icon {
+        color: var(--color-heading-dark);
+    }
+
+    &:hover {
+        border-color: var(--color-primary);
+    }
+}
+
+.how__steps {
+    display: grid;
+    gap: var(--space-xsm);
+}
+.how__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xsm);
+    padding: var(--space-md);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.how__number {
+    position: absolute;
+    top: 10px;
+    right: var(--space-md);
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-lg);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: color-mix(in srgb, var(--color-dark) 6%, transparent);
+}
+.how__top,
+.how__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.how__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--round-md);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+
+    .icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+.how__step-title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.0125em;
+    line-height: 1.25;
+}
+.how__step-desc {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+}
+.how__proof {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    padding-top: var(--space-3xsm);
+    font-size: var(--fs-2xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.how__check {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--color-success);
+}
+
+// The first step is filled in the brand colour.
+.how__step:first-child {
+    background-color: var(--color-primary);
+    color: color-mix(in srgb, var(--color-white) 85%, transparent);
+
+    .how__number {
+        color: color-mix(in srgb, var(--color-white) 15%, transparent);
+    }
+    .how__step-title,
+    .how__proof {
+        color: var(--color-white);
+    }
+    .how__proof {
+        border-color: color-mix(in srgb, var(--color-white) 20%, transparent);
+    }
+    .how__check {
+        color: #7fe3cf;
+    }
+}
+
+@include respond-to(tablet) {
+    .how__head {
+        max-width: 600px;
+        gap: var(--space-md);
+    }
+    .how__intro {
+        font-size: var(--fs-md);
+    }
+    .how__button {
+        flex: none;
+        min-height: 52px;
+    }
+    .how__button--call {
+        display: inline-flex;
+    }
+    .how__steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg);
+    }
+    .how__step {
+        min-height: 320px;
+        gap: var(--space-lg);
+        padding: var(--space-xl);
+    }
+    .how__number {
+        top: var(--space-sm);
+    }
+    .how__top {
+        gap: var(--space-md);
+    }
+    .how__icon {
+        width: 48px;
+        height: 48px;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .how__step-title {
+        font-size: var(--fs-xl);
+        line-height: 1.2;
+    }
+    .how__step-desc {
+        font-size: var(--fs-sm);
+        line-height: 1.55;
+    }
+    .how__proof {
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--color-border);
+        font-size: var(--fs-xsm);
+    }
+    .how__check {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@include respond-to(desktop) {
+    // The head's three parts join this grid: label over heading on the left, intro over buttons on the right.
+    .how__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 440px;
+        grid-template-areas:
+            "label ."
+            "title intro"
+            "title actions"
+            "steps steps";
+        gap: var(--space-md) var(--space-fluid-xl);
+    }
+    .how__head {
+        display: contents;
+    }
+    .how__label {
+        grid-area: label;
+    }
+    .how__title {
+        grid-area: title;
+        align-self: end;
+    }
+    .how__intro {
+        grid-area: intro;
+    }
+    .how__actions {
+        grid-area: actions;
+        align-self: end;
+    }
+    .how__steps {
+        grid-area: steps;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: calc(var(--space-fluid-lg) - var(--space-md));
+    }
+}
+
+/*======== Our work ========*/
+// Phones: heading and intro, the before/after slider, the job photos and the videos in swipe rows, then the link.
+// From 768px: the photos in a row of four and the videos two to a row. From 1200px: the intro and link sit right
+// of the heading; the slider is a large tile beside a 2 × 2 grid of photos, the videos four to a row.
+// A featured job (`work--facts`) puts its facts beside a wider slider in place of the photo grid.
+.work {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.work__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.work__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+// Sits right under the heading on phones (the wrapper's gap is the larger section gap).
+.work__intro {
+    margin-top: calc(var(--space-xsm) - var(--space-fluid-lg));
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.work__all {
+    order: 1;
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-sm);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+.work__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+
+// Photos fill their tile; the before photo is cut at the slider's position.
+.work__shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.work__shot--before {
+    clip-path: inset(0 calc(100% - var(--position)) 0 0);
+}
+.work__compare,
+.work__tile--lead {
+    position: relative;
+    height: 280px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-offwhite);
+}
+.work__tag {
+    position: absolute;
+    left: var(--space-xsm);
+    bottom: var(--space-xsm);
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: rgb(12 31 36 / 70%);
+    backdrop-filter: blur(10px);
+    font-size: var(--fs-3xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-white);
+}
+.work__tag--before,
+.work__tag--after {
+    top: var(--space-xsm);
+    bottom: auto;
+}
+.work__tag--after {
+    right: var(--space-xsm);
+    left: auto;
+}
+// The line and its round knob follow the slider's position.
+.work__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--position);
+    width: 3px;
+    translate: -50% 0;
+    background-color: var(--color-white);
+    pointer-events: none;
+}
+.work__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    box-shadow: 0 6px 18px rgb(12 31 36 / 25%);
+    color: var(--color-heading-dark);
+
+    .icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+// An invisible range input over the whole photo: drag anywhere, or use the arrow keys.
+.work__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+}
+.work__compare:has(.work__range:focus-visible) .work__knob {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+// Phones: the photos (and the videos below) are swipe rows running to the screen's edges.
+.work__photos,
+.work__video-list {
+    display: flex;
+    gap: var(--space-xsm);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+.work__tile {
+    position: relative;
+    flex: none;
+    width: 200px;
+    height: 170px;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-offwhite);
+    scroll-snap-align: start;
+}
+
+// A featured job's facts.
+.work__job {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-top: var(--space-xsm);
+}
+.work__job-tag {
+    font-size: var(--fs-3xsm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+.work__job-title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+.work__facts {
+    margin: 0;
+}
+.work__fact {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block: var(--space-xsm);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--fs-sm);
+
+    dd {
+        margin: 0;
+        font-weight: 600;
+        text-align: right;
+        color: var(--color-heading-dark);
+    }
+}
+.work__job-quote {
+    margin: 0;
+    font-size: var(--fs-sm);
+    font-style: italic;
+    line-height: 1.6;
+
+    cite {
+        font-style: normal;
+    }
+}
+.work__job-button {
+    align-self: flex-start;
+    min-height: 50px;
+    font-size: var(--fs-sm);
+}
+
+// Watch us work.
+.work__videos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
+    padding-top: var(--space-xsm);
+}
+.work__videos-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.2;
+}
+.work__videos-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--round-md);
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+
+    .icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+.work__videos-note {
+    display: none;
+    font-size: var(--fs-sm);
+}
+// A video card: the poster, a dark shade at its foot, the play button; the whole card follows the title's link.
+.work__video {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 220px;
+    height: 320px;
+    padding: var(--space-sm);
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+    scroll-snap-align: start;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgb(12 31 36 / 0%) 40%, rgb(12 31 36 / 90%) 100%);
+    }
+
+    &:hover .work__play {
+        scale: 1.08;
+    }
+}
+.work__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.work__badge {
+    position: absolute;
+    top: var(--space-xsm);
+    left: var(--space-xsm);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    min-height: 26px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-primary);
+    font-size: var(--fs-3xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-white);
+
+    .icon {
+        color: var(--color-star);
+    }
+}
+.work__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 90%);
+    color: var(--color-heading-dark);
+    transition: scale var(--transition);
+
+    .icon {
+        width: 18px;
+        height: 18px;
+        margin-left: 2px;
+    }
+}
+.work__caption {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+}
+.work__video-title {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-white);
+}
+.work__video-link {
+    color: inherit;
+    text-decoration: none;
+
+    // The whole card is the link's target.
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -100vh -100vw;
+        z-index: 2;
+    }
+}
+.work__video:has(.work__video-link:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+.work__video-link:focus-visible {
+    outline: none;
+}
+.work__video-meta {
+    font-size: var(--fs-3xsm);
+    line-height: 1.2;
+    color: #cfdcdc;
+}
+
+// The player opened by work.js, sized to the video; without JavaScript the link opens the video file itself.
+.work__player {
+    width: fit-content;
+    max-width: 92vw;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+
+    &::backdrop {
+        background-color: rgb(12 31 36 / 85%);
+    }
+}
+.work__player-video {
+    display: block;
+    width: auto;
+    max-width: 92vw;
+    height: auto;
+    max-height: 86vh;
+}
+.work__close {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 90%);
+    color: var(--color-heading-dark);
+    cursor: pointer;
+}
+
+@include respond-to(tablet) {
+    .work__intro {
+        max-width: 600px;
+        font-size: var(--fs-md);
+    }
+    .work__all {
+        align-self: flex-start;
+    }
+    .work__body {
+        gap: var(--space-md);
+    }
+    .work__compare,
+    .work__tile--lead {
+        height: 460px;
+    }
+    .work__tag {
+        left: var(--space-sm);
+        bottom: var(--space-sm);
+        min-height: 30px;
+        font-size: var(--fs-2xsm);
+    }
+    .work__tag--before,
+    .work__tag--after {
+        top: var(--space-md);
+        left: var(--space-md);
+        bottom: auto;
+        font-weight: 600;
+    }
+    .work__tag--after {
+        right: var(--space-md);
+        left: auto;
+    }
+    .work__knob {
+        width: 48px;
+        height: 48px;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .work__photos,
+    .work__video-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-md);
+        margin-inline: 0;
+        padding-inline: 0;
+        overflow: visible;
+    }
+    .work__tile {
+        width: auto;
+        height: 200px;
+    }
+    .work__job {
+        gap: var(--space-lg);
+    }
+    .work__videos {
+        padding-top: var(--space-lg);
+    }
+    .work__videos-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+    }
+    .work__videos-title {
+        font-size: var(--fs-xl);
+        letter-spacing: -0.015em;
+    }
+    .work__videos-icon {
+        width: 40px;
+        height: 40px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+    .work__videos-note {
+        display: block;
+    }
+    .work__video-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .work__video {
+        width: auto;
+        height: 440px;
+        padding: var(--space-md);
+    }
+    .work__badge {
+        top: var(--space-sm);
+        left: var(--space-sm);
+        min-height: 28px;
+    }
+    .work__play {
+        width: 58px;
+        height: 58px;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .work__caption {
+        gap: var(--space-2xsm);
+    }
+    .work__video-title {
+        font-family: var(--font-heading);
+        font-size: var(--fs-lg);
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+    }
+    .work__video-meta {
+        font-size: var(--fs-2xsm);
+    }
+}
+
+@include respond-to(desktop) {
+    // Heading left; intro and link right, stacked at the heading's foot.
+    .work__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        column-gap: var(--space-fluid-xl);
+    }
+    .work__head {
+        grid-row: span 2;
+        align-self: end;
+        gap: var(--space-md);
+    }
+    .work__intro {
+        align-self: end;
+        margin-top: 0;
+    }
+    .work__all {
+        order: 0;
+        margin-top: calc(var(--space-md) - var(--space-fluid-lg));
+        justify-self: start;
+        min-height: 46px;
+        padding-inline: var(--space-md);
+    }
+    .work__body,
+    .work__videos {
+        grid-column: 1 / -1;
+    }
+    .work__body {
+        display: grid;
+        grid-template-columns: minmax(0, 630fr) minmax(0, 590fr);
+    }
+    .work__compare,
+    .work__tile--lead {
+        height: 560px;
+    }
+    .work__photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+    }
+    .work__tile {
+        height: auto;
+    }
+    // An odd last photo takes the whole row.
+    .work__tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+    .work__video-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .work--facts .work__body {
+        grid-template-columns: minmax(0, 800fr) minmax(0, 392fr);
+        align-items: center;
+        gap: var(--space-3xl) var(--space-fluid-lg);
+    }
+    .work--facts .work__compare {
+        height: 540px;
+    }
+    .work__job {
+        padding-top: 0;
+    }
+}
+
+/*======== Offers & financing ========*/
+// Phones: centred heading, the coupons in a swipe row, the financing card under them, the fine print.
+// From 768px: the coupons and the financing card share one row and stretch to fill it, so two coupons and
+// financing still look complete; a coupon gets a torn-ticket line between its offer and its foot.
+.offers {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.offers__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xsm);
+    text-align: center;
+
+    .eyebrow {
+        align-self: center;
+    }
+}
+.offers__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.offers__intro {
+    max-width: 560px;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.offers__deals {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+.offers__list {
+    display: flex;
+    gap: var(--space-xsm);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+// Positioned, so the claim link's hidden screen-reader text stays inside the swipe row.
+.offers__coupon {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 270px;
+    min-height: 220px;
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+    scroll-snap-align: start;
+}
+// Past its last day (offers.js).
+.offers__coupon[hidden] {
+    display: none;
+}
+.offers__top {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    padding: var(--space-lg) var(--space-lg) var(--space-sm);
+}
+.offers__amount {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-ml);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--color-primary);
+}
+.offers__name {
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    line-height: 1.3;
+}
+.offers__text {
+    font-size: var(--fs-2xsm);
+    line-height: 1.5;
+}
+.offers__perforation {
+    display: none;
+}
+.offers__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xsm);
+    padding: var(--space-sm) var(--space-lg) var(--space-md);
+    border-top: 1px solid var(--color-border);
+}
+.offers__ends {
+    font-size: var(--fs-3xsm);
+    line-height: 1.2;
+}
+.offers__claim {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary);
+    text-decoration: none;
+
+    .icon {
+        width: 14px;
+        height: 14px;
+        transition: translate var(--transition);
+    }
+
+    &:hover .icon {
+        translate: 3px 0;
+    }
+}
+.offers__financing {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding: var(--space-lg);
+    border-radius: var(--round-lg);
+    background-color: var(--color-primary);
+    color: rgb(255 255 255 / 85%);
+}
+.offers__financing-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.offers__financing-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-2xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #cdebe5;
+}
+.offers__financing-icon {
+    display: none;
+}
+.offers__financing-title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--color-white);
+}
+.offers__financing-text {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+}
+.offers__rate {
+    min-height: 50px;
+    font-size: var(--fs-sm);
+
+    .icon {
+        color: var(--color-heading-dark);
+    }
+}
+.offers__fine {
+    margin-top: calc(var(--space-sm) - var(--space-fluid-lg));
+    font-size: var(--fs-3xsm);
+    line-height: 1.5;
+    text-align: center;
+}
+
+@include respond-to(tablet) {
+    .offers__head {
+        gap: var(--space-md);
+    }
+    .offers__intro {
+        font-size: var(--fs-md);
+    }
+    // Two cards a row; four are too narrow below 1200px.
+    .offers__deals {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+    }
+    .offers__list {
+        display: contents;
+    }
+    .offers__coupon {
+        width: auto;
+        min-height: 262px;
+        overflow: hidden;
+    }
+    .offers__top {
+        gap: var(--space-xsm);
+        padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .offers__amount {
+        font-size: var(--fs-fluid-md);
+    }
+    .offers__name {
+        font-family: var(--font-heading);
+        font-size: var(--fs-lg);
+        letter-spacing: -0.015em;
+    }
+    .offers__text {
+        font-size: var(--fs-xsm);
+    }
+    // The torn-ticket line: a half circle cut from each side and a dashed rule between them.
+    .offers__perforation {
+        position: relative;
+        display: block;
+        height: 20px;
+        margin-inline: var(--space-lg);
+        background: linear-gradient(90deg, var(--color-border) 4px, transparent 4px) 0 50% / 12px 2px repeat-x;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--color-background);
+        }
+        &::before {
+            left: calc(-1 * var(--space-lg) - 10px);
+        }
+        &::after {
+            right: calc(-1 * var(--space-lg) - 10px);
+        }
+    }
+    .offers__bottom {
+        padding: var(--space-sm) var(--space-lg) var(--space-lg);
+        border-top: 0;
+    }
+    .offers__ends {
+        font-size: var(--fs-2xsm);
+    }
+    .offers__claim {
+        gap: var(--space-2xsm);
+        font-size: var(--fs-xsm);
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+    }
+    .offers__financing {
+        justify-content: space-between;
+        gap: var(--space-lg);
+        padding: var(--space-xl);
+    }
+    .offers__financing-label {
+        font-size: var(--fs-xsm);
+        font-weight: 600;
+        color: #d2efe9;
+    }
+    .offers__financing-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--round-md);
+        background-color: rgb(255 255 255 / 12%);
+        color: var(--color-white);
+    }
+    .offers__rate {
+        min-height: 48px;
+    }
+}
+
+@include respond-to(desktop) {
+    // Every card in one row, stretched to fill it.
+    .offers__deals {
+        grid-template-columns: none;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+    }
+}
+
+/*======== Service areas ========*/
+// Phones: heading and intro, the map with the office pin, the towns two to a row, the "not listed" line.
+// From 768px: every pin on the map, the towns three to a row. From 1200px: heading, towns (three columns) and the line left, centred beside
+// the tall map. The towns fill each column top to bottom, so the list keeps its order at every width.
+.areas {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.areas__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+.areas__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.areas__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.areas__intro {
+    max-width: 520px;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+
+// The map opens the business on Google Maps; the pins sit on it at their town's spot (areas.js).
+.areas__map {
+    position: relative;
+    display: block;
+    aspect-ratio: 358 / 260;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-tint);
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 4px;
+    }
+}
+.areas__map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+
+    .areas__map:hover & {
+        transform: scale(1.03);
+    }
+}
+.areas__pin {
+    position: absolute;
+    top: var(--y);
+    left: calc(var(--x) - 17px);
+    display: none;
+    align-items: center;
+    gap: 6px;
+    transform: translateY(-50%);
+}
+.areas__dot {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    box-shadow: 0 6px 16px rgb(12 31 36 / 20%);
+    color: var(--color-primary);
+}
+.areas__pin-label {
+    padding: var(--space-2xsm) var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    box-shadow: 0 4px 14px rgb(12 31 36 / 13%);
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-heading-dark);
+}
+// The office: the brand mark in a large brand-coloured pin, its name in a dark label under it.
+.areas__pin--office {
+    left: var(--x);
+    top: calc(var(--y) - 22px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    transform: translateX(-50%);
+
+    .areas__dot {
+        width: 44px;
+        height: 44px;
+        border: 2px solid var(--color-white);
+        background-color: var(--color-primary);
+    }
+    .areas__pin-label {
+        padding-block: 7px;
+        background-color: var(--color-dark);
+        font-size: var(--fs-3xsm);
+        color: var(--color-white);
+    }
+}
+.areas__logo {
+    flex: none;
+    width: 38px;
+    height: 38px;
+
+    .logo__bg {
+        fill: transparent;
+    }
+    .logo__icon {
+        color: var(--color-white);
+    }
+}
+
+.areas__towns {
+    columns: 2;
+    column-gap: var(--space-sm);
+}
+.areas__towns li {
+    break-inside: avoid;
+}
+.areas__town {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xsm);
+    // 46px rows with their line.
+    padding-block: 14px 13px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+    transition: color var(--transition);
+
+    .icon {
+        flex: none;
+        width: 15px;
+        height: 15px;
+        color: var(--color-primary);
+        transition: transform var(--transition);
+    }
+    &:hover {
+        color: var(--color-primary);
+
+        .icon {
+            transform: translate(2px, -2px);
+        }
+    }
+}
+
+.areas__note {
+    display: flex;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+    color: var(--color-heading-dark);
+
+    .icon {
+        flex: none;
+        width: 17px;
+        height: 17px;
+        margin-top: 2px;
+        color: var(--color-primary);
+    }
+}
+.areas__call {
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+        color: var(--color-hover);
+    }
+}
+
+@include respond-to(tablet) {
+    .areas__pin {
+        display: flex;
+    }
+    .areas__towns {
+        columns: 3;
+        column-gap: var(--space-lg);
+    }
+}
+
+@include respond-to(desktop) {
+    // 632 text · 560 × 600 map, the text centred beside it.
+    .areas__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 632fr) minmax(0, 560fr);
+        grid-template-rows: 1fr auto auto auto 1fr;
+        grid-template-areas:
+            ". map"
+            "head map"
+            "towns map"
+            "note map"
+            ". map";
+        // No gap around the empty rows that centre the text; the towns' margins space the text blocks.
+        gap: 0 var(--space-fluid-lg);
+    }
+    .areas__head {
+        grid-area: head;
+        gap: var(--space-xl);
+    }
+    .areas__title {
+        line-height: 1.06;
+    }
+    .areas__intro {
+        font-size: var(--fs-md);
+    }
+    .areas__map {
+        grid-area: map;
+        aspect-ratio: 560 / 600;
+        border-radius: var(--round-xl);
+    }
+    .areas__pin--office {
+        top: calc(var(--y) - 26px);
+        gap: 10px;
+
+        .areas__dot {
+            width: 52px;
+            height: 52px;
+            border: 0;
+            box-shadow: 0 6px 16px rgb(12 31 36 / 20%);
+        }
+        .areas__pin-label {
+            padding-block: var(--space-2xsm);
+            font-size: var(--fs-2xsm);
+        }
+    }
+    .areas__logo {
+        width: 44px;
+        height: 44px;
+    }
+    .areas__towns {
+        grid-area: towns;
+        margin-block: var(--space-xl);
+    }
+    .areas__town {
+        padding-block: var(--space-xsm) 11px;
+        font-size: var(--fs-base);
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+    }
+    .areas__note {
+        grid-area: note;
+        align-items: center;
+        font-size: var(--fs-sm);
+        font-weight: 500;
+        line-height: 1.2;
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            margin-top: 0;
+        }
+    }
+}
+
+/*======== FAQ ========*/
+// Phones: heading, the questions (the first five until "Show all", see faq.js), then the call-or-text card.
+// From 768px: every question shows. From 1200px: heading and the call-or-text block left, questions right.
+.faq {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.faq__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
+}
+.faq__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.faq__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.faq__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+
+.faq__item {
+    border-bottom: 1px solid var(--color-border);
+}
+.faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xsm);
+    padding-block: var(--space-md);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-heading-dark);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+    &:hover .faq__toggle {
+        background-color: var(--color-tertiary-light);
+    }
+}
+.faq__toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+    transition: background-color var(--transition);
+
+    .icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+.faq__minus,
+.faq__item[open] .faq__plus {
+    display: none;
+}
+.faq__item[open] .faq__minus {
+    display: block;
+}
+.faq__item[open] .faq__toggle {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.faq__answer {
+    margin-top: calc(var(--space-xsm) - var(--space-md));
+    padding-bottom: var(--space-md);
+    font-size: var(--fs-xsm);
+    line-height: 1.6;
+}
+// faq.js hides the questions past the first five on phones until "Show all" is pressed.
+.faq--collapsed .faq__item:nth-child(n + 6) {
+    display: none;
+}
+.faq__more[hidden] {
+    display: none;
+}
+.faq__more,
+.faq__button--text {
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-sm);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+
+.faq__contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.faq__person {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+}
+.faq__avatar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.faq__person-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--fs-2xsm);
+    line-height: 1.3;
+}
+.faq__person-name {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.faq__actions {
+    display: flex;
+    gap: var(--space-xsm);
+}
+.faq__button {
+    flex: 1;
+    min-height: 50px;
+    padding-inline: var(--space-sm);
+    font-size: var(--fs-sm);
+}
+
+@include respond-to(tablet) {
+    .faq__head {
+        max-width: 600px;
+        gap: var(--space-lg);
+    }
+    .faq__intro {
+        font-size: var(--fs-md);
+    }
+    .faq__item:first-child {
+        border-top: 1px solid var(--color-border);
+    }
+    .faq__question {
+        gap: var(--space-lg);
+        padding-block: var(--space-lg);
+        font-family: var(--font-heading);
+        font-size: var(--fs-lg);
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+    }
+    .faq__toggle {
+        width: 36px;
+        height: 36px;
+        color: var(--color-secondary);
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+    }
+    .faq__answer {
+        max-width: 640px;
+        margin-top: calc(var(--space-xsm) - var(--space-lg));
+        padding-bottom: var(--space-lg);
+        font-size: var(--fs-base);
+        line-height: 1.65;
+    }
+    // Every question shows from here; the button is for phones only.
+    .faq--collapsed .faq__item:nth-child(n + 6) {
+        display: block;
+    }
+    .faq__more:not([hidden]) {
+        display: none;
+    }
+    .faq__contact {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding: var(--space-lg);
+    }
+    .faq__avatar {
+        width: 48px;
+        height: 48px;
+    }
+    .faq__button {
+        flex: none;
+        min-height: 48px;
+        padding-inline: var(--space-md);
+    }
+}
+
+@include respond-to(desktop) {
+    // Heading and the call-or-text block left, at the top; the questions right.
+    .faq__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 440fr) minmax(0, 752fr);
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+            "head list"
+            "contact list"
+            ". list";
+        gap: 0 var(--space-fluid-lg);
+    }
+    .faq__head {
+        grid-area: head;
+        gap: var(--space-xl);
+    }
+    .faq__title {
+        line-height: 1.06;
+    }
+    .faq__list {
+        grid-area: list;
+    }
+    .faq__contact {
+        grid-area: contact;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: var(--space-xl);
+        padding: var(--space-lg) 0 0;
+        border-top: 1px solid var(--color-border);
+        border-radius: 0;
+        background-color: transparent;
+    }
+}

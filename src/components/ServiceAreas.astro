@@ -1,0 +1,76 @@
+---
+// Service areas: every town in the list on the map; the towns with a pin on the map, the first (the office)
+// apart from the others. No towns hide the section. Shown on the homepage and inner pages (town, contact).
+// Copy: areasSection in trades/<trade>/data/sections.js; towns from areas.js. Styles: pages/sections/sections.scss.
+import { Image } from "astro:assets";
+import Icon from "./Svg.astro";
+import Logo from "./Logo.astro";
+import { photo } from "../assets/media";
+import { contactLinks } from "../data/client.js";
+import { areasSection } from "../trade/data/sections.js";
+import { areas } from "../trade/data/areas.js";
+
+const [officeTown, ...otherTowns] = areas;
+const mapPins = otherTowns.filter((town) => town.pin);
+const pinPosition = (pin: { x: number; y: number }) => `--x: ${pin.x}%; --y: ${pin.y}%`;
+---
+
+{
+    areas.length > 0 && (
+        <section id="service-areas" class="areas" aria-labelledby="areas-heading">
+            <div class="areas__wrapper container">
+                <div class="areas__head">
+                    <p class="eyebrow">{areasSection.label}</p>
+                    <h2 id="areas-heading" class="areas__title">
+                        {areasSection.title} <span class="marked-text marked-text--line">{areasSection.accent}</span>
+                    </h2>
+                    <p class="areas__intro">{areasSection.intro}</p>
+                </div>
+                <a class="areas__map" href={contactLinks.map} target="_blank" rel="noopener noreferrer">
+                    <Image
+                        class="areas__map-image"
+                        src={photo("home/service-map", "Service areas")}
+                        alt={areasSection.mapAlt}
+                        widths={[480, 960, 1408]}
+                        sizes="(min-width: 1200px) 1100px, 125vw"
+                    />
+                    <span class="areas__pins" aria-hidden="true">
+                        {officeTown.pin && (
+                            <span class="areas__pin areas__pin--office" style={pinPosition(officeTown.pin)}>
+                                <span class="areas__dot">
+                                    <Logo class="areas__logo" width={44} height={44} />
+                                </span>
+                                <span class="areas__pin-label">{areasSection.office}</span>
+                            </span>
+                        )}
+                        {mapPins.map((town) => (
+                            <span class="areas__pin" style={pinPosition(town.pin)}>
+                                <span class="areas__dot">
+                                    <Icon name="map-pin" size={16} />
+                                </span>
+                                {town.pin.label && <span class="areas__pin-label">{town.name}</span>}
+                            </span>
+                        ))}
+                    </span>
+                </a>
+                <ul class="areas__towns" aria-label={areasSection.townsLabel}>
+                    {areas.map((town) => (
+                        <li>
+                            <a class="areas__town" href={`/areas/${town.slug}/`}>
+                                {town.name}
+                                <Icon name="arrow-up-right" src="abovethefold" size={16} />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <p class="areas__note">
+                    <Icon name="map-pin" size={18} />
+                    <span>
+                        {areasSection.notListed} <a class="areas__call" href={contactLinks.tel}>{areasSection.call}</a>{" "}
+                        {areasSection.notListedEnd}
+                    </span>
+                </p>
+            </div>
+        </section>
+    )
+}

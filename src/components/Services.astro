@@ -1,0 +1,88 @@
+---
+// Services: the emergency service gets the tall call card when the business takes emergency calls; the others
+// get photo cards. A business without emergency calls shows its other services only. Shown on the homepage and
+// inner pages (service, town). Copy: servicesSection in trades/<trade>/data/sections.js. Styles:
+// pages/sections/sections.scss.
+import { Image } from "astro:assets";
+import Icon from "./Svg.astro";
+import { photo } from "../assets/media";
+import { contactLinks, publicSite } from "../data/client.js";
+import { servicesSection } from "../trade/data/sections.js";
+import { services } from "../trade/data/services.js";
+
+const emergencyService = publicSite.emergency ? services.find((service) => service.emergency) : undefined;
+const cardServices = services.filter((service) => !service.emergency);
+---
+
+<section id="services" class="services" aria-labelledby="services-heading">
+    <div class="services__wrapper container">
+        <div class="services__head">
+            <p class="eyebrow">{servicesSection.label}</p>
+            <h2 id="services-heading" class="services__title">
+                {servicesSection.title} <span class="marked-text">{servicesSection.accent}</span>
+            </h2>
+            <p class="services__intro">{servicesSection.intro}</p>
+        </div>
+        <a class="btn btn--outline services__all" href="/services/">
+            {servicesSection.allLink}
+            <Icon name="arrow-right" src="abovethefold" size={17} />
+        </a>
+        <ul class:list={["services__grid", { "services__grid--emergency": emergencyService }]}>
+            {
+                emergencyService && (
+                    <li class="services__emergency">
+                        <Image
+                            class="services__emergency-image"
+                            src={photo(`services/${emergencyService.slug}`, emergencyService.name)}
+                            alt={emergencyService.photoAlt}
+                            widths={[400, 800]}
+                            sizes="(min-width: 1200px) 392px, 100vw"
+                        />
+                        <div class="services__emergency-body">
+                            <p class="services__tag">
+                                <Icon name="siren" size={14} />
+                                {servicesSection.emergencyTag}
+                            </p>
+                            <h3 class="services__emergency-title">{emergencyService.name}</h3>
+                            <p class="services__emergency-text">{emergencyService.text}</p>
+                            <a class="btn services__call" href={contactLinks.tel}>
+                                <Icon name="phone" src="abovethefold" size={17} />
+                                {servicesSection.emergencyCall}
+                            </a>
+                        </div>
+                    </li>
+                )
+            }
+            {
+                cardServices.map((service) => (
+                    <li class="services__card">
+                        <Image
+                            class="services__photo"
+                            src={photo(`services/${service.slug}`, service.name)}
+                            alt={service.photoAlt}
+                            widths={[160, 320, 560]}
+                            sizes="(min-width: 1200px) 260px, (min-width: 768px) 33vw, 68px"
+                        />
+                        <div class="services__body">
+                            <div class="services__text">
+                                <h3 class="services__name">
+                                    <a class="services__link" href={`/services/${service.slug}/`}>
+                                        {service.name}
+                                        <span class="visually-hidden">, {servicesSection.cardLinkHint}</span>
+                                    </a>
+                                </h3>
+                                <p class="services__desc">{service.text}</p>
+                            </div>
+                            <div class="services__foot">
+                                {service.price && <p class="services__price">{service.price}</p>}
+                                <span class="services__go" aria-hidden="true">
+                                    <Icon name="arrow-up-right" src="abovethefold" size={17} />
+                                </span>
+                            </div>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>

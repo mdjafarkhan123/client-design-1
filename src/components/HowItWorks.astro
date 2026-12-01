@@ -1,0 +1,53 @@
+---
+// How it works: the steps from the first call to the finished job. Shown on the homepage and service pages.
+// Copy: howItWorks in trades/<trade>/data/sections.js. Styles: pages/sections/sections.scss.
+import Icon from "./Svg.astro";
+import { contactLinks } from "../data/client.js";
+import { howItWorks } from "../trade/data/sections.js";
+---
+
+<section id="how-it-works" class="how" aria-labelledby="how-heading">
+    <div class="how__wrapper container">
+        <div class="how__head">
+            <p class="eyebrow how__label">{howItWorks.label}</p>
+            <h2 id="how-heading" class="how__title">
+                {howItWorks.title} <span class="marked-text marked-text--line">{howItWorks.accent}</span>
+            </h2>
+            <p class="how__intro">{howItWorks.intro}</p>
+        </div>
+        <div class="how__actions">
+            <a class="btn btn--primary how__button" href={contactLinks.quote}>
+                {howItWorks.book}
+                <Icon name="arrow-right" src="abovethefold" size={18} />
+            </a>
+            <a class="btn btn--outline how__button how__button--call" href={contactLinks.tel}>
+                <Icon name="phone" src="abovethefold" size={18} />
+                {howItWorks.call}
+            </a>
+        </div>
+        <ol class="how__steps">
+            {
+                howItWorks.steps.map((step, index) => (
+                    <li class="how__step">
+                        <span class="how__number" aria-hidden="true">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div class="how__top">
+                            <span class="how__icon">
+                                <Icon name={step.icon} size={22} />
+                            </span>
+                            <div class="how__text">
+                                <h3 class="how__step-title">{step.title}</h3>
+                                <p class="how__step-desc">{step.text}</p>
+                            </div>
+                        </div>
+                        <p class="how__proof">
+                            <Icon name="circle-check" size={16} className="how__check" />
+                            {step.proof}
+                        </p>
+                    </li>
+                ))
+            }
+        </ol>
+    </div>
+</section>

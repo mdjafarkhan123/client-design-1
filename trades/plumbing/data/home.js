@@ -29,90 +29,6 @@ export const proofLogos = {
     items: ["Google", "Yelp", "Angi", "BBB", "HomeAdvisor", "Nextdoor", "Facebook"],
 };
 
-// Services: one card per service in services.js, its photo images/services/<slug>.jpg. The emergency service
-// becomes the tall photo card with the call button (only when client.js has `emergency: true`).
-export const servicesSection = {
-    label: "Our services",
-    title: "Every plumbing job, fixed",
-    accent: "right the first time.",
-    intro: "From a dripping faucet to a burst pipe at 2 a.m. — one call, one licensed plumber, one flat price agreed before we start.",
-    allLink: "See all services",
-    emergencyTag: "24/7 · nights & weekends",
-    emergencyCall: `Call now ${publicSite.contact.phone}`,
-    // Read after each card's name by screen readers: "Drain cleaning, see the service".
-    cardLinkHint: "see the service",
-};
-
-// How it works: four steps, the first filled in the brand colour. `icon` is a symbol id in public/sprite.svg;
-// `proof` is the short promise under each step.
-export const howItWorks = {
-    label: "How it works",
-    title: "From your call to fixed,",
-    accent: "in four easy steps.",
-    intro: "Here's exactly what happens after you reach out — no surprises on the day, and none on the bill.",
-    book: "Book my visit",
-    call: `Call ${publicSite.contact.phone}`,
-    steps: [
-        {
-            icon: "message-circle",
-            title: "Tell us what's wrong",
-            text: "Call, text a photo or book online. We confirm your arrival window within minutes.",
-            proof: "Replies in under 5 minutes",
-        },
-        {
-            icon: "clipboard-check",
-            title: "Get a flat price first",
-            text: "Your plumber finds the cause and quotes one fixed price. Nothing starts until you say yes.",
-            proof: "Price agreed before any work",
-        },
-        {
-            icon: "wrench",
-            title: "We fix it and clean up",
-            text: "Most repairs are done in a single visit, with shoe covers on and the mess taken away.",
-            proof: "Most jobs finished in one visit",
-        },
-        {
-            icon: "shield-check",
-            title: "Pay when it's done",
-            text: "Card, cash or monthly payments. Job photos and your warranty arrive by text.",
-            proof: "1-year labor warranty",
-        },
-    ],
-};
-
-// Our work: the jobs are in work.js. The labels on the before/after photos, the slider and the video player are
-// read or seen on every job.
-export const workSection = {
-    label: "Our work",
-    title: "Real jobs.",
-    accent: "Real results.",
-    intro: "Every job is photographed before and after, so you can see exactly what you are paying for.",
-    allLink: "See all projects",
-    before: "Before",
-    after: "After",
-    sliderLabel: "Slide to compare before and after",
-    quoteButton: "Get a price for your job",
-    videosTitle: "Watch us work",
-    videosNote: "Real jobs, filmed by our crew — no actors.",
-    storyBadge: "Customer story",
-    // Read after each video's title: "Burst pipe at 11 p.m., play the video".
-    playHint: "play the video",
-    close: "Close the video",
-};
-
-// Offers & financing: the deals are in offers.js. A coupon's end date shows as "Ends Dec 31".
-export const offersSection = {
-    label: "Offers & financing",
-    title: "Save on your",
-    accent: "next repair.",
-    intro: "Mention an offer when you book. Bigger job? Spread the cost with simple monthly payments.",
-    ends: "Ends",
-    always: "Always on",
-    claim: "Claim offer",
-    // Read after "Claim offer": "Claim offer, $50 off water heater installation".
-    claimHint: (coupon) => `${coupon.amount} ${coupon.title.toLowerCase()}`,
-};
-
 // About & team: the team photo is images/home/team.jpg, the owner's photo images/home/owner.jpg. The title is
 // written before its accent words, which show in italics. The first stat counts the years since foundingYear in
 // client.js; the others are the client's own numbers. Leave a stat out and the row closes up.
@@ -132,39 +48,6 @@ export const aboutSection = {
     link: "Meet the team",
     teamAlt: "Five plumbers in matching teal uniforms standing in front of the company van",
     ownerAlt: `${publicSite.owner}, the owner, holding a pipe wrench in the workshop`,
-};
-
-// Service areas: the towns in areas.js, each linking to its page, beside the map images/home/service-map.jpg,
-// which opens the business on Google Maps. The title is written before its accent words, which show on their own
-// line in italics. `notListed`, the call link and `notListedEnd` make one line under the towns.
-export const areasSection = {
-    label: "Service areas",
-    title: "Proudly serving",
-    accent: `Greater ${publicSite.city}.`,
-    intro: "Local plumbers based minutes from you, with vans across the county so help is never far away.",
-    townsLabel: "Towns we serve",
-    mapAlt: `Map of the towns we serve around ${publicSite.city}. Opens ${publicSite.name} in Google Maps`,
-    office: `${publicSite.name.split(" ")[0]} HQ · ${publicSite.city}`,
-    notListed: "Don't see your town?",
-    call: `Call ${publicSite.contact.phone}`,
-    notListedEnd: "— we'll tell you right away.",
-};
-
-// FAQ: the questions are in questions.js. The person card is whoever answers the phones; their photo is
-// images/home/office.jpg. Phones show the first five questions and a button for the rest.
-export const faqSection = {
-    label: "FAQ",
-    title: "Questions?",
-    accent: "We've got answers.",
-    intro: "Straight answers about prices, timing and guarantees. Anything else, just ask — a real person answers.",
-    helper: {
-        name: "Sarah answers the phones",
-        note: "Texts answered in under 5 minutes",
-    },
-    call: "Call us",
-    text: "Text us",
-    // "Show all 7 questions".
-    showAll: (count) => `Show all ${count} questions`,
 };
 
 // Tips & guides: the three newest posts in posts.js. The title is written before its accent words, which show
