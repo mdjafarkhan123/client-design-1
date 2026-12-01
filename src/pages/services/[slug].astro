@@ -120,12 +120,14 @@ const schema = [
                             <li class:list={["prices__card", { "prices__card--featured": option.featured }]}>
                                 <div class="prices__top">
                                     <span class="prices__icon">
-                                        <Icon name={option.icon} size={20} />
+                                        <Icon name={option.icon} size={24} />
                                     </span>
                                     {option.featured && <p class="prices__tag">{shared.featuredTag}</p>}
                                 </div>
-                                <p class="prices__kind">{option.kind}</p>
-                                <h3 class="prices__name">{option.title}</h3>
+                                <div class="prices__heading">
+                                    <p class="prices__kind">{option.kind}</p>
+                                    <h3 class="prices__name">{option.title}</h3>
+                                </div>
                                 <p class="prices__price">
                                     {option.price}
                                     <span class="prices__note">{option.priceNote}</span>

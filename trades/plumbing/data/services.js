@@ -34,7 +34,7 @@ export const services = [
                     { value: "60 min", label: "average arrival" },
                     { value: "24/7", label: "nights & weekends" },
                     { value: "1 flat", label: "after-hours fee" },
-                    { value: "1-yr", label: "warranty on labor" },
+                    { value: "1-yr", label: "labor warranty", long: "warranty on labor" },
                 ],
             },
             signs: {
@@ -211,7 +211,7 @@ export const services = [
                     { value: "4.9", label: "312 reviews", long: "312 water heater reviews", star: true },
                     { value: "Same day", label: "most repairs" },
                     { value: "From $149", label: "repair visit" },
-                    { value: "1-yr", label: "warranty on labor" },
+                    { value: "1-yr", label: "labor warranty", long: "warranty on labor" },
                 ],
             },
             signs: {
@@ -306,7 +306,7 @@ export const services = [
                     { value: "4.9", label: "leak reviews", star: true },
                     { value: "Same day", label: "most checks" },
                     { value: "From $129", label: "leak check" },
-                    { value: "1-yr", label: "warranty on labor" },
+                    { value: "1-yr", label: "labor warranty", long: "warranty on labor" },
                 ],
             },
             signs: {
@@ -480,7 +480,7 @@ export const services = [
                     { value: "4.9", label: "fixture reviews", star: true },
                     { value: "Same day", label: "most repairs" },
                     { value: "From $89", label: "repair visit" },
-                    { value: "1-yr", label: "warranty on labor" },
+                    { value: "1-yr", label: "labor warranty", long: "warranty on labor" },
                 ],
             },
             signs: {

@@ -218,7 +218,14 @@
 /* Phones: the hero's Call button, the band, then the full form on white, ending with the section padding.
    From 992px: a taller banner holding the one-row form in place of the buttons, the band under it. */
 .page-hero__form {
-    padding-block: var(--space-lg) 72px;
+    padding-block: 20px 72px;
+    background-color: var(--color-white);
+}
+.page-hero__form .quote-form {
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-dark) 10%, transparent);
 }
 @media (min-width: 992px) {
     .page-hero--form {
@@ -230,7 +237,7 @@
         align-items: flex-start;
     }
     .page-hero--form .page-hero__wrapper {
-        padding-block: 58px 0;
+        padding-block: 88px 0;
     }
     .page-hero--form .page-hero__actions {
         display: none;
@@ -240,6 +247,13 @@
         z-index: 2;
         grid-area: 1 / 1;
         align-self: end;
-        padding-block: 0 75px;
+        padding-block: 0 88px;
+        background-color: transparent;
+    }
+    .page-hero__form .quote-form {
+        gap: 20px 12px;
+        padding: 24px 28px;
+        border: 0;
+        box-shadow: 0 16px 40px color-mix(in srgb, var(--color-dark) 20%, transparent);
     }
 }
