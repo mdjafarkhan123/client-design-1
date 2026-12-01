@@ -48,9 +48,11 @@ done, work in a separate copy as `.claude/skills/campaign-memory/copies.md` says
   yet, still plan it and draw it in `design.pen`; hold back only the code. If unsure, ask "design now, code later?"
 - **Dictation slips.** Jafar speaks his messages; match odd words by sound ("city card" meant the CTA card) and
   say which element you took it to mean.
-- **Headless checks.** When the Chrome extension is not connected, screenshot the built site with Playwright's
-  Chromium headless (`npm run build`, `npx astro preview`, scroll the page and wait ~2.5 s before capturing),
-  and export `design.pen` sections one top-level frame at a time (export caps images at 8192 px).
+- **Never start a server.** Jafar runs the dev server himself; never run `npm run dev`, `astro dev` or
+  `astro preview`. Check pages on his running dev server (`http://localhost:4321/`).
+- **Headless checks.** When the Chrome extension is not connected, screenshot his dev server with Playwright's
+  Chromium headless (scroll the page and wait ~2.5 s before capturing), and export `design.pen` sections one
+  top-level frame at a time (export caps images at 8192 px).
 
 ## Components
 
