@@ -139,3 +139,10 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · Is an `/areas/` list page needed, or is it redundant next to the Areas dropdown? · Jafar: "skip
   this" · Decided: no `/areas/` page; town breadcrumbs read Home › Plumber in <town>; Areas and "All areas" links go
   to the homepage's Service areas section.
+- 2026-12-01 · `/reviews/` sections: S2 hero → band → Rating summary → All reviews → Why choose us → final call to
+  action? · Jafar: "approve" · Decided: as listed; "Leave a review" is a row inside the rating summary.
+- 2026-12-01 · (unasked) · Jafar: reviews usually come from a Google widget or are added by hand, so a service
+  filter "is not possible" · Decided: no filters; also no star-split bars and no "new reviews this month" fact, as
+  neither can be kept current; service and town review sections fall back to all reviews when untagged.
+- 2026-12-01 · Jafar: "show review platform icon on each review card" · Decided: the source's icon beside the date.
+- 2026-12-01 · Reviews desktop 1440 and phone 390 · Jafar: "approved" · Decided: both approved.
