@@ -2,36 +2,31 @@
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
 `site-pages.md` § Blog, `design-system.md`
-**Stage:** Design — list done, post page next
+**Stage:** Designed — kept as the build note for 13b
 **Code:** `main`
 **Done when:** blog list and post page approved at 1440 and 390 (build in 13b)
-**Read next:** `design.pen` frames "Blog — desktop 1440 · v1" (`KWwgL`, x 27640) and "Blog — mobile 390 · v1"
-(`h3AuAJ`, x 29280); homepage "Tips & guides" (`AA6tt`) for the post card
+**Read next (13b):** `design.pen` frames "Blog — desktop 1440 · v1" (`KWwgL`), "Blog — mobile 390 · v1" (`h3AuAJ`),
+"Blog post — desktop 1440 · v1 (Tank or tankless)" (`sppaO`, x 34000), "Blog post — mobile 390 · v1" (`hlNDe`, x 35640)
 
 ## Steps
 
-- [x] Blog list desktop 1440 approved 2026-12-01 (no banner inside the list)
-- [x] Blog list phone 390 approved 2026-12-01 (latest guide boxed)
-- [ ] Post page `/blog/<post>/`: show Jafar the section list, then 1440, then 390 (new session)
+- [x] Blog list desktop and phone approved 2026-12-01
+- [x] Post page desktop and phone approved 2026-12-01 (`d3636ce`)
 - [ ] Build in 13b
 
-## Next
+## Notes for the build
 
-Show Jafar this proposed post-page list (2026-12-01, not yet approved), then draw it at x 30920 or further right:
-
-1. S2 hero, long-title variant (two lines); band: author, updated date, read time, "Checked by a licensed plumber".
-2. Article (new, white): table of contents that stays in view, text with photos and tip boxes, a call to action box
-   in the text ("Water heater acting up? We can check it today"), author box at the end.
-3. Related guides (homepage Tips & guides, light green).
-4. Final call to action, footer.
-
-Use the featured post "Tank or tankless: which water heater fits your home?" (photo `generated-3.png`).
-
-## Notes
-
-- Open question for Jafar: box the desktop latest guide too, so it matches the phone? Unasked answer: desktop stays
-  as approved.
-- Category chips are links to category lists (`/blog/category/…`), so filtering works without JavaScript; the
-  build needs those list pages. On phones the chip row scrolls to the screen edge.
-- The list's section heading is not drawn; the build needs a visually hidden `h2` ("All guides").
-- Invented facts for the client: author "Mike Reyes, master plumber, 18 years", 38 guides, post titles and dates.
+- List: category chips are links to category lists (`/blog/category/…`), so filtering works without JavaScript; on
+  phones the chip row scrolls to the screen edge and the latest guide sits in a light green box. Its section heading is not drawn: add a visually hidden `h2`
+  ("All guides").
+- Post page, filled in by code, not by the writer: contents list from the post's H2s, read time, the call box after
+  the second H2 (copy shared by all posts, in `sections.js`), author box from an authors list, related guides
+  (same category first, three).
+- Desktop contents column stays in view while reading (sticky), current heading highlighted; the "Not sure which
+  fits?" call box under it is desktop only. Phone: contents folded into an "On this page" bar that opens the list.
+- Post body blocks: short answer box, photo pair with captions, comparison table (phone: row name above its two
+  values), two checklists, tip box. Each post's text needs a format the UCRM CMS can edit:
+  `docs/plans/contractor-site/cms-needs.md`; decide the format in 13b with an ADR.
+- Invented facts for the client: author "Mike Reyes, master plumber, 18 years", "more than 2,000 water heaters",
+  38 guides, post titles and dates, the price ranges, lifespans and "about 20% lower" running cost in the table,
+  "Same-day visits, 7 days a week".

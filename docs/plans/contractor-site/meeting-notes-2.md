@@ -31,3 +31,8 @@ The plan is the agreement; agents that design or build read the plan, not these 
 - 2026-12-01 · Thank-you desktop 1440 · Jafar: "looks good" · Decided: approved.
 - 2026-12-01 · Thank-you phone 390 · Jafar: "approved" · Decided: approved; Contact and Blog frames given the
   footer fix and platform logos ("if you still see issue fix").
+- 2026-12-01 · Blog post sections: S2 hero (long title) and band → Article (contents, text with photos and tip boxes, call box, author box) → Related guides → final call to action? · Jafar: "Approve as listed" · Decided: as listed; a small "Not sure which fits?" call box under the desktop contents was shown and kept.
+- 2026-12-01 · (unasked, footer link and Contact address reported cut off) · Jafar: "you can fix the bug" · Decided: footer Contact column 250 px on Blog, Blog post and Contact; the Contact page address on two lines.
+- 2026-12-01 · (unasked) · Jafar: can a CMS update this content? His UCRM CMS is being built for contractors · Decided: gaps listed in cms-needs.md for his CMS agent; the CMS keeps no fixed fields: field types only, each site brings its field list, a check that no text is missed, click-to-edit on the preview. Jafar sends the message himself.
+- 2026-12-01 · Blog post desktop 1440 · Jafar: "all the design you made approved" · Decided: approved.
+- 2026-12-01 · Blog post phone 390 · Jafar: "approved" · Decided: approved; part 12 done.

@@ -5,7 +5,7 @@
 **Plan:** proposed 2026-11-29; homepage design approved 2026-11-30; core and page list not yet approved.
 **Stage:** Design — inner pages, from 2026-11-30
 
-**Done:** homepage, About, Reviews, Our work, Contact, Offers, Thank-you, the blog list, the water heater service page, `/services/`
+**Done:** homepage, About, Reviews, Our work, Contact, Offers, Thank-you, the blog list and post page, the water heater service page, `/services/`
 and the Chatham town page designed at 1440 and 390 in `design.pen` (approved 2026-12-01); homepage built
 2026-11-30. No `/areas/` page (Jafar, 2026-12-01).
 
@@ -13,8 +13,8 @@ and the Chatham town page designed at 1440 and 390 in `design.pen` (approved 202
 (part 13b); phone frames leave out the sticky bar. The started About build is in `git stash`
 ([note](parts/10-about.md)).
 
-**Current part:** the blog post page (part 12, section list proposed in its [note](parts/12-blog.md)); then
-Legal and 404 (13). Part 11 is done; Contact and Blog frames have the footer fix and platform logos.
+**Current part:** Legal and 404 (13), claimed by another session (`legal-design`); then 13b builds every page.
+Parts 8–12 are done. What the site needs from Jafar's UCRM CMS: `docs/plans/contractor-site/cms-needs.md`.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
 

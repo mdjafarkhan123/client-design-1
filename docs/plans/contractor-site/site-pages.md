@@ -15,7 +15,7 @@ Each page is one design for every trade. Pages listed in a data file (services, 
 | Reviews | `/reviews/` | Approved 2026-12-01: S2 hero and band; Rating summary (new, white: Google card, other platforms, "Had us out?" row); All reviews (new, light green: Google widget or `reviews.js` cards, no filters); Why choose us (white); final call to action. |
 | Our work | `/our-work/` | Approved 2026-12-01, with viewers: S2 hero and band; Projects (new, light green: videos first, then photo jobs as before/after sliders; All/Videos/Photos switch and service chips, a dropdown on phones; any card opens one viewer across all projects); Featured job (white); final call to action. |
 | Offers & financing | `/offers/` | Approved 2026-12-01: S2 hero and band; Current offers (new, white: a ticket per coupon with amount, end date, terms, Claim offer, Call to claim; stacked on phones); Claim your offer (light green: quote form with the offer chosen, three steps; phone: form first, offer on two lines); Financing explained (new, white: steps, Check my rate, monthly examples); FAQ; final call to action. |
-| Blog | `/blog/` and `/blog/<post>/` | List approved 2026-12-01: S2 hero, band; Guides (new, white: category chips as links, latest guide large, 6 cards, page numbers; phone: chips swipe, latest guide boxed, posts as compact rows); final call to action. No banner inside the list. Post page: author, date, table of contents, a call to action box in the text, related posts. |
+| Blog | `/blog/` and `/blog/<post>/` | Both approved 2026-12-01 at 1440 and 390. List: S2 hero, band; Guides (white: category chips as links, latest guide large, 6 cards, page numbers); final call to action; no banner. Post: S2 hero, band; Article (contents, short answer, call box, author box); Related guides; final call to action. |
 | Contact | `/contact/` | Approved 2026-12-01: S2 hero and band; Contact (new, white): message form beside the ways to reach us (emergency line, text, email, office and hours); Service areas; FAQ; final call to action. Phone: ways first, then the form. |
 | Thank you | `/thank-you/` | Approved 2026-12-01 at 1440 and 390; kept out of Google. Its own layout, not the inner-page frame: see [inner-pages.md](inner-pages.md) § 2. |
 | Legal | `/privacy/`, `/terms/`, `/accessibility/` | Plain text pages from data. |
@@ -44,6 +44,7 @@ How to design an inner page and its hero: [inner-pages.md](inner-pages.md).
 
 - Careers page? Proposed: later version.
 - A separate FAQ page? Proposed: no; FAQ stays on the pages.
+- UCRM's CMS will edit this content (Jafar, 2026-12-01): see [cms-needs.md](cms-needs.md).
 
 ## Not doing
 
