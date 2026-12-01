@@ -16,8 +16,10 @@ interface Props {
     layout?: "card" | "row";
     /** The service chosen at the start (its name in the list). */
     service?: string;
+    /** The live line in place of the site's ("2 plumbers near Chatham today" on a town page). */
+    availability?: string;
 }
-const { id = "quote", class: className, layout = "card", service } = Astro.props;
+const { id = "quote", class: className, layout = "card", service, availability = copy.availability } = Astro.props;
 const row = layout === "row";
 const field = (name: string) => `${id}-${name}`;
 
@@ -34,7 +36,7 @@ const webhook = publicSite.leadWebhookUrl;
     <div class="quote-form__head">
         <p class="quote-form__availability">
             <span class="quote-form__live" aria-hidden="true"></span>
-            {copy.availability}
+            {availability}
         </p>
         <h2 id={field("title")} class="quote-form__title">{copy.title}</h2>
         <p class="quote-form__lead">{copy.lead}</p>

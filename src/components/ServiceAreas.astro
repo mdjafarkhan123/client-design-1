@@ -1,7 +1,9 @@
 ---
 // Service areas: every town in the list on the map; the towns with a pin on the map, the first (the office)
 // apart from the others. No towns hide the section. Shown on the homepage and inner pages (town, contact).
-// Copy: areasSection in trades/<trade>/data/sections.js; towns from areas.js. Styles: pages/sections/sections.scss.
+// On a town page (`current`) that town is marked "You're here" in the list and on the map, where phones also show
+// its pin. Copy: areasSection in trades/<trade>/data/sections.js; towns from areas.js. Styles:
+// pages/sections/sections.scss.
 import { Image } from "astro:assets";
 import Icon from "./Svg.astro";
 import Logo from "./Logo.astro";
@@ -9,6 +11,15 @@ import { photo } from "../assets/media";
 import { contactLinks } from "../data/client.js";
 import { areasSection } from "../trade/data/sections.js";
 import { areas } from "../trade/data/areas.js";
+
+interface Props {
+    /** A town page's slug: that town is marked "You're here". */
+    current?: string;
+    /** The page's own heading, with `here` (the list's tag) and `pinLabel` (the town's map label). */
+    copy?: Partial<typeof areasSection> & { here?: string; pinLabel?: string };
+}
+const { current, copy = {} } = Astro.props;
+const section = { ...areasSection, ...copy };
 
 const [officeTown, ...otherTowns] = areas;
 const mapPins = otherTowns.filter((town) => town.pin);
@@ -20,17 +31,17 @@ const pinPosition = (pin: { x: number; y: number }) => `--x: ${pin.x}%; --y: ${p
         <section id="service-areas" class="areas" aria-labelledby="areas-heading">
             <div class="areas__wrapper container">
                 <div class="areas__head">
-                    <p class="eyebrow">{areasSection.label}</p>
+                    <p class="eyebrow">{section.label}</p>
                     <h2 id="areas-heading" class="areas__title">
-                        {areasSection.title} <span class="marked-text marked-text--line">{areasSection.accent}</span>
+                        {section.title} <span class="marked-text marked-text--line">{section.accent}</span>
                     </h2>
-                    <p class="areas__intro">{areasSection.intro}</p>
+                    <p class="areas__intro">{section.intro}</p>
                 </div>
                 <a class="areas__map" href={contactLinks.map} target="_blank" rel="noopener noreferrer">
                     <Image
                         class="areas__map-image"
                         src={photo("home/service-map", "Service areas")}
-                        alt={areasSection.mapAlt}
+                        alt={section.mapAlt}
                         widths={[480, 960, 1408]}
                         sizes="(min-width: 1200px) 1100px, 125vw"
                     />
@@ -40,34 +51,53 @@ const pinPosition = (pin: { x: number; y: number }) => `--x: ${pin.x}%; --y: ${p
                                 <span class="areas__dot">
                                     <Logo class="areas__logo" width={44} height={44} />
                                 </span>
-                                <span class="areas__pin-label">{areasSection.office}</span>
+                                <span class="areas__pin-label">{section.office}</span>
                             </span>
                         )}
                         {mapPins.map((town) => (
-                            <span class="areas__pin" style={pinPosition(town.pin)}>
+                            <span
+                                class:list={["areas__pin", { "areas__pin--current": town.slug === current }]}
+                                style={pinPosition(town.pin)}
+                            >
                                 <span class="areas__dot">
                                     <Icon name="map-pin" size={16} />
                                 </span>
-                                {town.pin.label && <span class="areas__pin-label">{town.name}</span>}
+                                {town.slug === current ? (
+                                    <span class="areas__pin-label">{section.pinLabel ?? town.name}</span>
+                                ) : (
+                                    town.pin.label && <span class="areas__pin-label">{town.name}</span>
+                                )}
                             </span>
                         ))}
                     </span>
                 </a>
-                <ul class="areas__towns" aria-label={areasSection.townsLabel}>
+                <ul class="areas__towns" aria-label={section.townsLabel}>
                     {areas.map((town) => (
                         <li>
-                            <a class="areas__town" href={`/areas/${town.slug}/`}>
-                                {town.name}
-                                <Icon name="arrow-up-right" src="abovethefold" size={16} />
-                            </a>
+                            {town.slug === current ? (
+                                <span class="areas__town areas__town--current" aria-current="page">
+                                    {town.name}
+                                    {section.here && (
+                                        <span class="areas__here">
+                                            <Icon name="map-pin" size={12} />
+                                            {section.here}
+                                        </span>
+                                    )}
+                                </span>
+                            ) : (
+                                <a class="areas__town" href={`/areas/${town.slug}/`}>
+                                    {town.name}
+                                    <Icon name="arrow-up-right" src="abovethefold" size={16} />
+                                </a>
+                            )}
                         </li>
                     ))}
                 </ul>
                 <p class="areas__note">
                     <Icon name="map-pin" size={18} />
                     <span>
-                        {areasSection.notListed} <a class="areas__call" href={contactLinks.tel}>{areasSection.call}</a>{" "}
-                        {areasSection.notListedEnd}
+                        {section.notListed} <a class="areas__call" href={contactLinks.tel}>{section.call}</a>{" "}
+                        {section.notListedEnd}
                     </span>
                 </p>
             </div>

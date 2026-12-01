@@ -38,7 +38,8 @@ export const navigation = {
     mobileLabel: "Mobile navigation",
     // Top items link to real pages. A page is marked current in the menu, and so is its parent for pages
     // under it (/services/x/ marks Services). An item with `children` gets a dropdown; `subLabel` names its
-    // open/close button for screen readers.
+    // open/close button for screen readers. `section` is the path of an item's pages when its link is elsewhere:
+    // there is no /areas/ page, so Areas links to the homepage's Service areas and is current on /areas/<town>/.
     items: [
         {
             label: "Services",
@@ -48,7 +49,8 @@ export const navigation = {
         },
         {
             label: "Areas",
-            href: "/areas/",
+            href: "/#service-areas",
+            section: "/areas/",
             subLabel: "Show towns we serve",
             children: areas.map(({ name, slug }) => ({ label: name, href: `/areas/${slug}/` })),
         },

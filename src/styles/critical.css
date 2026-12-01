@@ -112,6 +112,9 @@
     --round-pill: 999px;
     --transition: 0.3s ease;
     --line-thickness: 2px;
+    /* Shadows of white cards over photos: large (a person's card), medium (a rating chip). */
+    --shadow-lg: 0 20px 50px color-mix(in srgb, var(--color-dark) 18%, transparent);
+    --shadow-md: 0 16px 40px color-mix(in srgb, var(--color-dark) 15%, transparent);
 }
 section,
 footer {

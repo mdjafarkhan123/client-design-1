@@ -2,8 +2,9 @@
 // Services: the emergency service gets the tall call card when the business takes emergency calls; the others
 // get photo cards. A business without emergency calls shows its other services only. Shown on the homepage and
 // inner pages (service, town). Copy: servicesSection in trades/<trade>/data/sections.js. Styles:
-// pages/sections/sections.scss. `variant="tint"` gives the light green background; `current` marks the page's own
-// service "You're here" in place of its link.
+// pages/sections/sections.scss. `variant="tint"` gives the light green background, `"tint-phone"` only below 992px
+// (town pages, where the white quote form sits above it on phones); `current` marks the page's own service
+// "You're here" in place of its link.
 import { Image } from "astro:assets";
 import Icon from "./Svg.astro";
 import { photo } from "../assets/media";
@@ -12,7 +13,7 @@ import { servicesSection } from "../trade/data/sections.js";
 import { services } from "../trade/data/services.js";
 
 interface Props {
-    variant?: "white" | "tint";
+    variant?: "white" | "tint" | "tint-phone";
     /** The slug of the service whose page this is. */
     current?: string;
 }
@@ -22,7 +23,7 @@ const emergencyService = publicSite.emergency ? services.find((service) => servi
 const cardServices = services.filter((service) => !service.emergency);
 ---
 
-<section id="services" class:list={["services", { "services--tint": variant === "tint" }]} aria-labelledby="services-heading">
+<section id="services" class:list={["services", { "services--tint": variant === "tint", "services--tint-phone": variant === "tint-phone" }]} aria-labelledby="services-heading">
     <div class="services__wrapper container">
         <div class="services__head">
             <p class="eyebrow">{servicesSection.label}</p>

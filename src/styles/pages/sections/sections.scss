@@ -2406,6 +2406,52 @@
     }
 }
 
+// A town page's own town: primary text and a "You're here" tag in the list, a primary label on the map. Phones,
+// which show only the office pin, show this one too.
+.areas__town--current {
+    justify-content: flex-start;
+    font-weight: 600;
+    color: var(--color-primary);
+
+    &:hover {
+        color: var(--color-primary);
+
+        .icon {
+            transform: none;
+        }
+    }
+}
+.areas__here {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    margin-left: auto;
+    padding: 5px var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-tint);
+    font-size: var(--fs-3xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-secondary);
+
+    .areas__town & .icon {
+        width: 12px;
+        height: 12px;
+        color: var(--color-secondary);
+    }
+}
+.areas__pin--current {
+    display: flex;
+
+    .areas__pin-label {
+        padding: var(--space-2xsm) var(--space-xsm);
+        background-color: var(--color-primary);
+        font-size: var(--fs-2xsm);
+        color: var(--color-white);
+    }
+}
+
 @include respond-to(tablet) {
     .areas__pin {
         display: flex;
@@ -2745,8 +2791,13 @@
 .how--tint .how__step:not(:first-child) {
     background-color: var(--color-white);
 }
+// Light green below 992px only (town pages: the white quote form sits above it on phones).
+.services--tint-phone {
+    background-color: var(--color-background);
+}
 // On light green, the phone service rows turn white so they still read as cards.
-.services--tint .services__card {
+.services--tint .services__card,
+.services--tint-phone .services__card {
     background-color: var(--color-white);
 }
 // The page's own service: a primary outline round its photo and a "You're here" tag in place of the arrow.
@@ -2769,7 +2820,13 @@
     color: var(--color-secondary);
 }
 @include respond-to(tablet) {
-    .services--tint .services__card {
+    .services--tint .services__card,
+    .services--tint-phone .services__card {
         background-color: transparent;
+    }
+}
+@include respond-to(laptop) {
+    .services--tint-phone {
+        background-color: var(--color-white);
     }
 }

@@ -1,0 +1,200 @@
+---
+// Town page, one per town in areas.js (design.pen "Town — desktop 1440 · v1 (Chatham)" and "Town — mobile 390 · v1
+// (Chatham)"). Sections: F2 hero with the one-row quote form and green band; Services (white; light green on
+// phones, under the stacked form); Your local plumbers (light green; white on phones); Reviews from the town
+// (dark); Why choose us (light green); Our work in the town (white); Offers (light green); FAQ for the town
+// (white); Nearby towns (Service areas with the town marked, light green); final call to action.
+// Each town's own content is its `page` in areas.js; copy every town page shares is in town-page.js.
+// There is no /areas/ page: the breadcrumbs are Home › Plumber in <town>.
+// First-screen styles: pages/inner/critical.css and sections/critical/quote-form.css; the rest is in town.scss
+// and, for the shared sections, sections.scss.
+import { Image } from "astro:assets";
+import Layout from "../../layout/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import Services from "../../components/Services.astro";
+import Reviews from "../../components/Reviews.astro";
+import WhyUs from "../../components/WhyUs.astro";
+import OurWork from "../../components/OurWork.astro";
+import Offers from "../../components/Offers.astro";
+import Faq from "../../components/Faq.astro";
+import ServiceAreas from "../../components/ServiceAreas.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import Icon from "../../components/Svg.astro";
+import { photo } from "../../assets/media";
+import { publicSite } from "../../data/client.js";
+import { areas } from "../../trade/data/areas.js";
+import { townPage as copy } from "../../trade/data/town-page.js";
+import { financing } from "../../trade/data/offers.js";
+import { questions } from "../../trade/data/questions.js";
+import { jobPhotos } from "../../trade/data/work.js";
+import quoteFormCss from "../../styles/pages/sections/critical/quote-form.css?raw";
+import townStyle from "../../styles/pages/town/town.scss?url";
+
+export function getStaticPaths() {
+    return areas.map((town) => ({ params: { slug: town.slug }, props: { town } }));
+}
+
+const { town } = Astro.props;
+const page = town.page ?? {};
+const crumbs = [{ label: copy.crumb(town) }];
+const local = copy.local;
+const plumber = page.plumber;
+
+// The local section's facts: each shows only when the town has its data.
+const localFacts = [
+    page.driveMinutes && { icon: "timer", title: local.drive.title(town), text: local.drive.text(town) },
+    page.neighbourhoods?.length && {
+        icon: "map-pin",
+        title: local.area.title(town),
+        text: new Intl.ListFormat("en-US", { type: "conjunction" }).format(page.neighbourhoods) + ".",
+    },
+    page.tripFee && { icon: "receipt", title: local.tripFee.title(town), text: page.tripFee },
+    page.fixMost && { icon: "wrench", title: local.fixMost.title, text: page.fixMost },
+].filter(Boolean);
+
+// The town's own questions, or the site's.
+const faqQuestions = (page.questions ?? questions).filter(
+    (item) => (!item.emergency || publicSite.emergency) && (!item.financing || financing),
+);
+// Our work shows when the town has a job of its own.
+const hasJobs = jobPhotos.some((job) => job.towns?.includes(town.slug));
+
+const pageUrl = new URL(`/areas/${town.slug}/`, publicSite.websiteUrl).href;
+const schema = [
+    {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: copy.crumb(town),
+        description: page.text,
+        url: pageUrl,
+        provider: { "@id": `${publicSite.websiteUrl}/#business` },
+        areaServed: {
+            "@type": "City",
+            name: town.name,
+            ...(page.zips?.length ? { postalCode: page.zips.join(", ") } : {}),
+        },
+    },
+    ...(faqQuestions.length
+        ? [
+              {
+                  "@type": "FAQPage",
+                  "@id": `${pageUrl}#faq`,
+                  mainEntity: faqQuestions.map((item) => ({
+                      "@type": "Question",
+                      name: item.question,
+                      acceptedAnswer: { "@type": "Answer", text: item.answer },
+                  })),
+              },
+          ]
+        : []),
+];
+---
+
+<Layout
+    critical={[quoteFormCss]}
+    title={page.seo?.title ?? copy.seo.title(town)}
+    description={page.seo?.description ?? copy.seo.description(town)}
+    breadcrumbs={crumbs}
+    schema={schema}
+>
+    <PageHero
+        crumbs={crumbs}
+        title={copy.hero.title}
+        accent={copy.hero.accent(town)}
+        lead={page.lead ?? copy.hero.lead(town)}
+        image={photo(page.photo ?? "areas/hero", town.name)}
+        imageAlt={page.photoAlt ?? copy.hero.photoAlt(town)}
+        call={copy.hero.call}
+        quote={copy.hero.quote}
+        facts={copy.hero.facts(town)}
+    >
+        <QuoteForm slot="form" layout="row" availability={copy.hero.availability(town)} />
+    </PageHero>
+
+    <Services variant="tint-phone" />
+
+    {
+        page.text && (
+            <section id="local" class="local" aria-labelledby="local-heading">
+                <div class="local__wrapper container">
+                    <div class="local__head">
+                        <p class="eyebrow">{local.label(town)}</p>
+                        <h2 id="local-heading" class="local__title">
+                            {local.title} <span class="marked-text marked-text--line">{local.accent(town)}</span>
+                        </h2>
+                        <p class="local__text">{page.text}</p>
+                    </div>
+                    {
+                        plumber && (
+                            <div class="local__visual">
+                                <Image
+                                    class="local__photo"
+                                    src={photo(plumber.photo, plumber.name)}
+                                    alt={plumber.photoAlt ?? local.plumberAlt(plumber, town)}
+                                    widths={[360, 560, 720, 1120]}
+                                    sizes="(min-width: 1200px) 560px, (min-width: 992px) 45vw, 100vw"
+                                />
+                                {page.reviewCount && (
+                                    <p class="local__rating">
+                                        {publicSite.rating.source === "Google" && (
+                                            <Icon name="google-g" src="abovethefold" size={24} className="local__google" />
+                                        )}
+                                        <span class="local__rating-text" aria-hidden="true">
+                                            <span class="local__score">{local.rating(town)}</span>
+                                            <span class="local__count">{local.ratingCount(town)}</span>
+                                        </span>
+                                        <span class="visually-hidden">{local.ratingLabel(town)}</span>
+                                    </p>
+                                )}
+                                <div class="local__plumber">
+                                    <p class="local__plumber-label">{local.plumberLabel(town)}</p>
+                                    <p class="local__plumber-name">{plumber.name}</p>
+                                    <p class="local__plumber-line">
+                                        {plumber.line} {local.askFor(plumber)}
+                                    </p>
+                                </div>
+                            </div>
+                        )
+                    }
+                    {
+                        localFacts.length > 0 && (
+                            <ul class="local__facts">
+                                {localFacts.map((fact) => (
+                                    <li class="local__fact">
+                                        <span class="local__icon" aria-hidden="true">
+                                            <Icon name={fact.icon} size={18} />
+                                        </span>
+                                        <div class="local__fact-text">
+                                            <h3 class="local__fact-title">{fact.title}</h3>
+                                            <p class="local__fact-body">{fact.text}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        )
+                    }
+                </div>
+            </section>
+        )
+    }
+
+    <Reviews town={town.name} copy={copy.reviews(town)} />
+
+    <WhyUs ctaHref="#quote" />
+
+    {hasJobs && <OurWork town={town.slug} allLink={copy.work.allLink} hideVideos />}
+
+    <Offers />
+
+    <Faq questions={faqQuestions} copy={copy.faq(town)} />
+
+    <ServiceAreas current={town.slug} copy={copy.areas(town)} />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={townStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={townStyle} /></noscript>
+    </Fragment>
+</Layout>

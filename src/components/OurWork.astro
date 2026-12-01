@@ -13,14 +13,17 @@ import { beforeAfter, featuredJob, jobPhotos as allPhotos, jobVideos as allVideo
 interface Props {
     /** A service page's slug: its jobs first, then the others. */
     service?: string;
+    /** A town page's slug: the town's jobs first, then the others. */
+    town?: string;
     /** The "see all" button's words for this page ("See all water heater jobs"). */
     allLink?: string;
     /** Leaves out the Watch us work row (a service with one video). */
     hideVideos?: boolean;
 }
-const { service, allLink = workSection.allLink, hideVideos = false } = Astro.props;
-const isOwn = (job: { services?: string[] }) => Boolean(service && job.services?.includes(service));
-const jobPhotos = service ? [...allPhotos.filter(isOwn), ...allPhotos.filter((job) => !isOwn(job))] : allPhotos;
+const { service, town, allLink = workSection.allLink, hideVideos = false } = Astro.props;
+const isOwn = (job: { services?: string[]; towns?: string[] }) =>
+    Boolean((service && job.services?.includes(service)) || (town && job.towns?.includes(town)));
+const jobPhotos = service || town ? [...allPhotos.filter(isOwn), ...allPhotos.filter((job) => !isOwn(job))] : allPhotos;
 const jobVideos = hideVideos ? [] : allVideos;
 
 const showFacts = Boolean(beforeAfter && featuredJob);

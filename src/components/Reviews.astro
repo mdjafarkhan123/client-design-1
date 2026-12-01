@@ -11,12 +11,18 @@ interface Props {
     variant?: "dark" | "light";
     /** A service page's slug: its reviews, or all of them when fewer than three are tagged. */
     service?: string;
+    /** A town page's town name: the reviews from that town, or all of them when there are fewer than three. */
+    town?: string;
     /** The page's own heading and count. */
     copy?: Partial<typeof defaults>;
 }
-const { variant = "dark", service, copy = {} } = Astro.props;
+const { variant = "dark", service, town, copy = {} } = Astro.props;
 const reviewsSection = { ...defaults, ...copy };
-const tagged = service ? allReviews.filter((review) => review.services?.includes(service)) : [];
+const tagged = service
+    ? allReviews.filter((review) => review.services?.includes(service))
+    : town
+      ? allReviews.filter((review) => review.town === town)
+      : [];
 const reviews = tagged.length >= 3 ? tagged : allReviews;
 const light = variant === "light";
 

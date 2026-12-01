@@ -8,7 +8,8 @@ import Icon from "./Svg.astro";
 import { contactLinks, publicSite } from "../data/client.js";
 import { announcement, header, navigation } from "../trade/data/site.js";
 
-// Marks the current page, and the parent item of pages under it (/services/x/ marks Services).
+// Marks the current page, and the parent item of pages under it (/services/x/ marks Services). An item whose
+// link is not the start of its pages' path names that path in `section` (Areas: /#service-areas, /areas/x/).
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 const currentOf = (href: string) =>
     href === path ? "page" : href !== "/" && path.startsWith(href) ? "true" : undefined;
@@ -40,7 +41,7 @@ const subId = (label: string) => `menu-${label.toLowerCase().replace(/[^a-z0-9]+
             <ul class="header__list">
                 {
                     navigation.items.map((item) => {
-                        const current = currentOf(item.href);
+                        const current = currentOf(item.section ?? item.href);
                         const children = item.children ?? [];
                         return (
                             <li class:list={["header__item", { "header__item--menu": children.length }]}>
@@ -129,7 +130,7 @@ const subId = (label: string) => `menu-${label.toLowerCase().replace(/[^a-z0-9]+
             <ul class="mobile-menu__list">
                 {
                     navigation.items.map((item) => {
-                        const current = currentOf(item.href);
+                        const current = currentOf(item.section ?? item.href);
                         return (
                             <li class="mobile-menu__item">
                                 <a
