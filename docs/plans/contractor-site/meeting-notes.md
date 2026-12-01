@@ -136,3 +136,6 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · (unasked) · Jafar deleted the phone sticky bar from the town phone frame: it "was blocking" the design
   behind it, and "we already know it will exist, so in the design we do not need to show that" · Decided: phone
   designs leave the sticky bar out; every built page still has it.
+- 2026-12-01 · Is an `/areas/` list page needed, or is it redundant next to the Areas dropdown? · Jafar: "skip
+  this" · Decided: no `/areas/` page; town breadcrumbs read Home › Plumber in <town>; Areas and "All areas" links go
+  to the homepage's Service areas section.
