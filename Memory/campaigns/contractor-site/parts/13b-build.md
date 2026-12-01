@@ -9,24 +9,27 @@ in data has its page; Jafar approves each page (desktop first)
 
 ## Steps
 
-- [x] About built and approved 2026-12-01 (`e05d3b7`)
-- [x] Services, HowItWorks, OurWork, Offers, ServiceAreas, Faq made components (Jafar: "Yes, all six"),
-  homepage unchanged (`4ab8d6a`); copy in `sections.js`, styles in `sections.scss`
-- [x] Service page `/services/<slug>/` built and checked against its design at 1440 and 390, 2026-12-01
-  (`ed88a64`, `0e4206f`, `6a51254`); waiting for Jafar's approval
+- [x] About (`e05d3b7`), shared section components (`4ab8d6a`; copy `sections.js`, styles `sections.scss`), service
+  page (`6a51254`), review cards with the source mark (`4c44961`; `design.pen` unchanged, Jafar), all 2026-12-01
+- [x] `/services/` built and checked at 1440 and 390, 2026-12-01 (`106f64d`); not yet shown to Jafar
 - [ ] Reviews page `/reviews/` nearly done ([note](13b-reviews.md))
-- [ ] `/services/` ([note](8-service-page.md)), then town, our work, contact, offers, thank-you, blog list
+- [ ] Town pages built (`bc9faa1`), unchecked ([note](9-town-page.md))
+- [ ] Then our work, contact, offers, thank-you, blog list
   and post, legal, 404, form states
 
 ## Next
 
 **Reviews page:** finish it first, per [its note](13b-reviews.md).
 
-**Service page:**
-1. Ask Jafar to approve the service page, desktop then phone, with the three questions in
-   [the service note](8-service-page.md).
-2. Then build `/services/` (`Y5Cgt3` 1440, `k1YCL` 390). Ask before making the All services cards or the prices
-   section a component.
+**Town page:** [its note](9-town-page.md).
+
+**`/services/`:** raw values in `pages/services-list/services-list.scss` to tokens, recheck both widths, show
+Jafar at desktop.
+
+**Bug:** pages with the Reviews slider (not `/reviews/`) scroll ~400 px sideways at 1440: `.reviews__list` sticks
+out. Fix in `sections.scss` once the session editing it has committed.
+
+**Then:** the next free page, from its part note.
 
 ## Rules for this part
 
@@ -53,4 +56,3 @@ in data has its page; Jafar approves each page (desktop first)
   [the legal note](13-legal.md).
 - About placeholder facts for the client: team names, timeline, $2M insurance, licence number and expiry, BBB
   since 2017; `about.js` `verifyUrl` is a placeholder.
-- `docs/plans/contractor-site/cms-needs.md` is over its 1,000-word limit (not changed here).

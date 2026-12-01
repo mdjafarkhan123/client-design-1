@@ -14,12 +14,13 @@ v1 (Water heaters)" (`LVP5I`), "Services list — desktop 1440 · v1" (`Y5Cgt3`)
 - [x] Service page approved at 1440 and 390, 2026-12-01
 - [x] `/services/` approved at 1440 and 390, 2026-12-01
 - [x] Service page built and checked 2026-12-01; waits for Jafar's approval
-- [ ] `/services/` build in 13b
+- [x] `/services/` built 2026-12-01 (`106f64d`); what remains is in [13b](13b-build.md)
 
 ## Next
 
-Service page built (see [13b](13b-build.md) Next). Build `/services/` from `Y5Cgt3` and `k1YCL`; sections, colours and Jafar's answers are in
-`site-pages.md` and `meeting-notes.md` (2026-12-01).
+Both built; see [13b](13b-build.md) Next. `/services/`: copy in `services-list.js`, common jobs in each
+service's `jobs` (`services.js`), page-only sections, styles in `pages/services-list/services-list.scss`.
+PageHero facts take `google: true` (Google's G from 768px).
 
 ## Notes for the build
 
@@ -35,12 +36,6 @@ Service page built (see [13b](13b-build.md) Next). Build `/services/` from `Y5Cg
   and the four emergencies; the sample text thread ("Mike", "Maria", "4 pm today").
 
 ## Built service page (2026-12-01)
-
-Open questions for Jafar, word for word:
-- "Should every review card show the source icon, as decided for the reviews page? Dates stay as the month."
-- "The hero form shows "Water heaters"; the design shows "Water heater repair". Add repair/replacement entries
-  to the service list, or keep service names?"
-- "Our work shows the faucet photo fourth; the design shows the leak-detection photo. Fine as is?"
 
 - Service page: copy per service is `page` in `services.js` (signs.items/button/photo, options.items[].priceNote,
   reviews, work.allLink/hideVideos, faq, questions); shared copy in `service-page.js`. Shared components gained
