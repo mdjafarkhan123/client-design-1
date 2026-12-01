@@ -146,3 +146,6 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   neither can be kept current; service and town review sections fall back to all reviews when untagged.
 - 2026-12-01 · Jafar: "show review platform icon on each review card" · Decided: the source's icon beside the date.
 - 2026-12-01 · Reviews desktop 1440 and phone 390 · Jafar: "approved" · Decided: both approved.
+- 2026-12-01 · `/our-work/` sections: S2 hero → band → Featured job → All jobs (service filter) → Watch us work → final call to action? · Jafar: "approve"; filter kept · Decided: as listed, then changed below.
+- 2026-12-01 · (unasked) · Jafar: videos are the most important; videos and photos are both projects, so one section, with a better way to watch both · Decided: one Projects section right after the hero, videos first; photo cards are full before/after sliders; clicking any card opens one viewer for videos and photos.
+- 2026-12-01 · Our work desktop 1440 · Jafar: "all good" · Decided: approved.
