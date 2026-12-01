@@ -67,11 +67,19 @@ export const facts = {
         // The business's reviews on that site ("Read them all"). "" links to the site's /reviews/ page.
         url: "",
     },
-    // Scores on other review sites and listings, shown as badges in the footer after the rating above. `icon` is a
-    // symbol id in public/sprite.svg ("" shows a star); `url` links the badge ("" leaves it plain text).
+    // Scores on other review sites and listings: badges in the footer after the rating above, and rows on the
+    // reviews page. `icon` is a symbol id in public/sprite.svg ("" shows a star); `url` links the badge and the
+    // row ("" leaves it plain text). `stars: true` draws stars after the value; `note` follows it on the reviews
+    // page ("214 reviews"); `link` is that row's link text; `footer: false` keeps it out of the footer.
     otherRatings: [
-        { source: "Yelp", value: "4.8", icon: "", url: "" },
-        { source: "BBB", value: "A+", icon: "badge-check", url: "" },
+        { source: "Yelp", value: "4.8", icon: "", url: "", stars: true, note: "214 reviews", link: "Read on Yelp" },
+        { source: "BBB", value: "A+", icon: "badge-check", url: "", note: "Accredited since 2017", link: "See our profile" },
+        { source: "Facebook", value: "97%", icon: "logo-facebook", url: "", note: "recommend · 186 reviews", link: "Read on Facebook", footer: false },
+    ],
+    // Where customers leave a review (the reviews page's "Had us out?" row). "" hides that button.
+    reviewLinks: [
+        { source: "Google", url: "https://search.google.com/local/writereview?placeid=EXAMPLE" },
+        { source: "Yelp", url: "https://www.yelp.com/writeareview/biz/EXAMPLE" },
     ],
     // Where form leads are sent (Jafar's CRM webhook). Connected later.
     leadWebhookUrl: "",

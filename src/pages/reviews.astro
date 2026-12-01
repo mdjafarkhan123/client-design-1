@@ -1,0 +1,238 @@
+---
+// Reviews: the proof in one place, so a visitor who doubts us can check every score at its source and then call.
+// Sections (agreed 2026-12-01): page hero, Rating summary, All reviews, Why choose us (white here), final call to
+// action. Design: design.pen "Reviews — desktop 1440 · v1" and "Reviews — mobile 390 · v1". No filters, no star
+// split and no "new this month" fact: none can be kept current (Jafar, 2026-12-01).
+// First-screen styles: pages/inner/critical.css (hero) and pages/reviews/critical.css (the start of the summary);
+// the rest is in reviews.scss.
+import Layout from "../layout/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import WhyUs from "../components/WhyUs.astro";
+import CallToAction from "../components/CallToAction.astro";
+import Icon from "../components/Svg.astro";
+import { photo } from "../assets/media";
+import { publicSite } from "../data/client.js";
+import { reviewsPage as copy } from "../trade/data/reviews-page.js";
+import { reviews } from "../trade/data/reviews.js";
+import reviewsCriticalCss from "../styles/pages/reviews/critical.css?raw";
+import reviewsStyle from "../styles/pages/reviews/reviews.scss?url";
+
+const crumbs = [{ label: copy.crumb }];
+const { hero, summary, list } = copy;
+const { rating, otherRatings = [], reviewLinks = [] } = publicSite;
+const googleUrl = rating.url;
+const askLinks = reviewLinks.filter((item) => item.url);
+const newest = [...reviews].sort((a, b) => b.date.localeCompare(a.date));
+const reviewDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+// A platform's mark: its logo from the sprite when it has one, else its first letter.
+const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, "-");
+---
+
+<Layout
+    critical={[reviewsCriticalCss]}
+    title={copy.seo.title}
+    description={copy.seo.description}
+    breadcrumbs={crumbs}
+>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title}
+        accent={hero.accent}
+        lead={hero.lead}
+        image={photo("reviews/hero", "Reviews hero")}
+        imageAlt={hero.imageAlt}
+        call={hero.call}
+        quote={hero.quote}
+        facts={hero.facts}
+    />
+
+    <section id="ratings" class="ratings" aria-labelledby="ratings-heading">
+        <div class="ratings__wrapper container">
+            <div class="ratings__head">
+                <div class="ratings__heading">
+                    <p class="eyebrow">{summary.label}</p>
+                    <h2 id="ratings-heading" class="ratings__title">
+                        {summary.title} <span class="marked-text marked-text--line">{summary.accent}</span>
+                    </h2>
+                </div>
+                <p class="ratings__intro">{summary.intro}</p>
+            </div>
+
+            <div class="ratings__grid">
+                <div class="ratings__main">
+                    <p class="ratings__main-title">
+                        <span class="ratings__logo ratings__logo--google">
+                            <Icon name="google-g" src="abovethefold" size={20} />
+                        </span>
+                        {summary.mainTitle}
+                    </p>
+                    <p class="ratings__score">{rating.value}</p>
+                    <span class="ratings__stars" role="img" aria-label={summary.ratingLabel(rating.value)}>
+                        {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={24} />)}
+                    </span>
+                    <p class="ratings__from">{summary.from}</p>
+                    {
+                        googleUrl && (
+                            <a class="ratings__link" href={googleUrl} target="_blank" rel="noopener">
+                                {summary.readAll}
+                                <span class="visually-hidden">, {summary.newTab}</span>
+                                <Icon name="arrow-up-right" src="abovethefold" size={16} />
+                            </a>
+                        )
+                    }
+                </div>
+
+                {
+                    otherRatings.length > 0 && (
+                        <ul class="ratings__sites">
+                            {otherRatings.map((site) => (
+                                <li class="ratings__site">
+                                    <span class:list={["ratings__logo", `ratings__logo--${sourceSlug(site.source)}`]} aria-hidden="true">
+                                        {site.icon && site.icon !== "badge-check" ? (
+                                            <Icon name={site.icon} size={20} />
+                                        ) : (
+                                            site.source.slice(0, site.source.length <= 3 ? 3 : 1)
+                                        )}
+                                    </span>
+                                    <h3 class="ratings__name">{site.source}</h3>
+                                    <p class="ratings__value">
+                                        <span class="ratings__number">{site.value}</span>
+                                        {site.stars && (
+                                            <span class="ratings__site-stars" role="img" aria-label={summary.ratingLabel(site.value)}>
+                                                {Array.from({ length: 5 }, () => (
+                                                    <Icon name="star-filled" src="abovethefold" size={16} />
+                                                ))}
+                                            </span>
+                                        )}
+                                        {site.note && <span class="ratings__note">{site.note}</span>}
+                                    </p>
+                                    {site.url && site.link && (
+                                        <a class="ratings__link" href={site.url} target="_blank" rel="noopener">
+                                            {site.link}
+                                            <span class="visually-hidden">, {summary.newTab}</span>
+                                            <Icon name="arrow-up-right" src="abovethefold" size={16} />
+                                        </a>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    )
+                }
+            </div>
+
+            {
+                askLinks.length > 0 && (
+                    <div class="ratings__ask">
+                        <span class="ratings__ask-icon" aria-hidden="true">
+                            <Icon name="message-circle" src="abovethefold" size={22} />
+                        </span>
+                        <div class="ratings__ask-text">
+                            <h3 class="ratings__ask-title">{summary.ask.title}</h3>
+                            <p class="ratings__ask-note">{summary.ask.text}</p>
+                        </div>
+                        <div class="ratings__ask-actions">
+                            {askLinks.map((item, index) => (
+                                <a
+                                    class:list={["btn", index === 0 ? "btn--primary" : "btn--outline", "ratings__ask-button"]}
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    {summary.ask.button(item.source)}
+                                    <span class="visually-hidden">, {summary.newTab}</span>
+                                    <Icon name="arrow-up-right" src="abovethefold" size={16} />
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                )
+            }
+        </div>
+    </section>
+
+    {
+        newest.length > 0 && (
+            <section id="all-reviews" class="wall" aria-labelledby="wall-heading">
+                <div class="wall__wrapper container">
+                    <div class="wall__head">
+                        <div class="wall__heading">
+                            <p class="eyebrow eyebrow--light">{list.label}</p>
+                            <h2 id="wall-heading" class="wall__title">
+                                {list.title} <span class="marked-text marked-text--line">{list.accent}</span>
+                            </h2>
+                        </div>
+                        <p class="wall__intro">{list.intro}</p>
+                    </div>
+                    <ul class="wall__list">
+                        {newest.map((review) => (
+                            <li class="wall__card">
+                                <figure class="wall__figure">
+                                    <div class="wall__top">
+                                        <span class="wall__stars" role="img" aria-label={summary.ratingLabel(review.rating)}>
+                                            {Array.from({ length: 5 }, (_, index) => (
+                                                <Icon
+                                                    name="star-filled"
+                                                    src="abovethefold"
+                                                    size={16}
+                                                    className={index < review.rating ? undefined : "wall__star-off"}
+                                                />
+                                            ))}
+                                        </span>
+                                        <p class="wall__meta">
+                                            <time datetime={review.date}>{reviewDate.format(new Date(review.date))}</time>
+                                            {review.source === "Google" ? (
+                                                <Icon name="google-g" src="abovethefold" size={18} className="wall__source" />
+                                            ) : (
+                                                <span class="wall__source-name">{review.source}</span>
+                                            )}
+                                            {review.source === "Google" && <span class="visually-hidden">{review.source}</span>}
+                                        </p>
+                                    </div>
+                                    <blockquote class="wall__quote">
+                                        <p>“{review.text}”</p>
+                                    </blockquote>
+                                    {review.reply && (
+                                        <div class="wall__reply">
+                                            <p class="wall__reply-by">{list.reply}</p>
+                                            <p class="wall__reply-text">{review.reply}</p>
+                                        </div>
+                                    )}
+                                    <figcaption class="wall__who">
+                                        <span class="wall__avatar" aria-hidden="true">
+                                            {review.name.charAt(0)}
+                                        </span>
+                                        <span class="wall__person">
+                                            <span class="wall__name">
+                                                {review.name} · {review.town}
+                                            </span>
+                                            <span class="wall__service">{review.service}</span>
+                                        </span>
+                                    </figcaption>
+                                </figure>
+                            </li>
+                        ))}
+                    </ul>
+                    {googleUrl && (
+                        <p class="wall__more">
+                            {list.moreLead}{" "}
+                            <a class="wall__more-link" href={googleUrl} target="_blank" rel="noopener">
+                                {list.readAll}
+                                <span class="visually-hidden">, {summary.newTab}</span>
+                                <Icon name="arrow-up-right" src="abovethefold" size={14} />
+                            </a>
+                        </p>
+                    )}
+                </div>
+            </section>
+        )
+    }
+
+    <WhyUs />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={reviewsStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={reviewsStyle} /></noscript>
+    </Fragment>
+</Layout>

@@ -10,7 +10,7 @@ import { contactLinks, publicSite } from "../data/client.js";
 import { footer, navigation, stickyBar } from "../trade/data/site.js";
 
 const { rating, otherRatings = [], address } = publicSite;
-const ratings = [{ source: rating.source, value: String(rating.value), icon: "", url: rating.url }, ...otherRatings];
+const ratings = [{ source: rating.source, value: String(rating.value), icon: "", url: rating.url }, ...otherRatings.filter((item) => item.footer !== false)];
 const social = Object.entries(publicSite.social).filter(([, href]) => href);
 // Social icons are in sprite.svg by network name; Google's "G" is in the above-the-fold sprite.
 const socialIcon = (name: string) => (name === "google" ? { name: "google-g", src: "abovethefold" } : { name, src: "sprite" });

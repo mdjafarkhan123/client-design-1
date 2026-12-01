@@ -250,6 +250,10 @@ hr {
         font-size: var(--fs-2xsm);
     }
 }
+// On a light green section (the reviews page's All reviews): a white pill.
+.eyebrow--light {
+    background-color: var(--color-white);
+}
 // On a dark section (Reviews): a faint white pill with light teal text.
 .eyebrow--dark {
     background-color: rgb(255 255 255 / 8%);

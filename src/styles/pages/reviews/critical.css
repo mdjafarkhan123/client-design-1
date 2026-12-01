@@ -1,0 +1,39 @@
+/* Reviews: the start of the rating summary, which shows on the first screen under the page hero at 1440.
+   Plain CSS inlined in the page head: write media queries with the breakpoint values in utils/_mixins.scss.
+   The rest of the page is in reviews.scss. */
+
+/*======== Rating summary: heading ========*/
+.ratings {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.ratings__wrapper {
+    gap: var(--space-fluid-lg);
+}
+.ratings__head,
+.ratings__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.ratings__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.ratings__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+@media (min-width: 992px) {
+    .ratings__head {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: var(--space-3xl);
+    }
+    .ratings__intro {
+        max-width: 420px;
+        font-size: var(--fs-base);
+    }
+}

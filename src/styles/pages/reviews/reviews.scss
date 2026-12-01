@@ -1,0 +1,479 @@
+@use "/src/styles/utils" as *;
+
+// Reviews page sections below the first screen. The rating summary's heading is in pages/reviews/critical.css; the
+// shared sections (Why choose us, final call to action) are in pages/sections/sections.scss.
+
+/*======== Rating summary ========*/
+// Phones: the Google card, then one row per other site, then the "Had us out?" box. From 992px: the Google card
+// on the left beside the other sites, and the ask row in one line under both.
+.ratings__grid {
+    display: grid;
+    gap: var(--space-xsm);
+
+    @include respond-to(laptop) {
+        grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+        gap: var(--space-lg);
+    }
+}
+
+// A platform's mark: a rounded square in the platform's colour with its logo or first letter.
+.ratings__logo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--round-md);
+    background-color: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+
+    @include respond-to(laptop) {
+        width: 44px;
+        height: 44px;
+    }
+}
+.ratings__logo--google {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+}
+.ratings__logo--yelp {
+    background-color: var(--color-yelp);
+}
+.ratings__logo--bbb {
+    background-color: var(--color-bbb);
+    font-size: var(--fs-2xsm);
+    letter-spacing: 0.02em;
+}
+.ratings__logo--facebook {
+    background-color: var(--color-facebook);
+}
+
+.ratings__main {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-xsm) var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+
+    @include respond-to(laptop) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-xsm);
+        padding: var(--space-xl);
+    }
+}
+.ratings__main-title {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+
+    @include respond-to(laptop) {
+        margin-bottom: var(--space-lg);
+        font-size: var(--fs-md);
+    }
+}
+.ratings__score {
+    grid-row: 2 / span 2;
+    font-family: var(--font-heading);
+    font-size: 4.4rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--color-heading-dark);
+
+    @include respond-to(laptop) {
+        font-size: 9.6rem;
+    }
+}
+.ratings__stars,
+.ratings__site-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--color-star);
+}
+.ratings__stars {
+    align-self: end;
+
+    @include respond-to(laptop) {
+        align-self: flex-start;
+        margin-top: var(--space-md);
+    }
+}
+.ratings__from {
+    align-self: start;
+    font-size: var(--fs-xsm);
+}
+.ratings__link {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--color-secondary);
+        text-decoration: underline;
+    }
+
+    @include respond-to(laptop) {
+        margin-top: var(--space-xsm);
+    }
+}
+
+.ratings__sites {
+    display: grid;
+    gap: var(--space-xsm);
+
+    @include respond-to(laptop) {
+        gap: var(--space-md);
+    }
+}
+.ratings__site {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px var(--space-sm);
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+
+    .ratings__logo {
+        grid-row: 1 / span 2;
+    }
+
+    @include respond-to(laptop) {
+        grid-template-columns: 44px 160px minmax(0, 1fr) auto;
+        gap: var(--space-md);
+        min-height: 96px;
+        padding: var(--space-md) var(--space-xl);
+
+        .ratings__logo {
+            grid-row: auto;
+        }
+    }
+}
+.ratings__name {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-md);
+    }
+}
+.ratings__value {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px var(--space-2xsm);
+    font-size: var(--fs-2xsm);
+
+    @include respond-to(laptop) {
+        grid-column: auto;
+        gap: var(--space-xsm);
+        font-size: var(--fs-sm);
+    }
+}
+.ratings__number {
+    font-family: var(--font-heading);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-xl);
+    }
+}
+// Phones: the "Read on Yelp" text hides behind a round arrow that covers the whole row.
+.ratings__site .ratings__link {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: var(--round-pill);
+    background-color: var(--color-tint);
+    font-size: 0;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: var(--round-lg);
+    }
+
+    @include respond-to(laptop) {
+        grid-column: auto;
+        grid-row: auto;
+        width: auto;
+        height: auto;
+        background: none;
+        font-size: var(--fs-sm);
+    }
+}
+.ratings__site:has(.ratings__link:hover) {
+    border-color: var(--color-primary);
+}
+
+.ratings__ask {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-radius: var(--round-lg);
+    background-color: var(--color-tint);
+
+    @include respond-to(laptop) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-md);
+        padding: var(--space-md) var(--space-xl);
+    }
+}
+.ratings__ask-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+
+    @include respond-to(laptop) {
+        width: 48px;
+        height: 48px;
+    }
+}
+.ratings__ask-title {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-md);
+    }
+}
+.ratings__ask-note {
+    margin-top: 4px;
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-sm);
+    }
+}
+.ratings__ask-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+
+    @include respond-to(laptop) {
+        grid-column: auto;
+        flex-direction: row;
+    }
+}
+.ratings__ask-button {
+    min-height: 50px;
+    font-size: var(--fs-sm);
+}
+.ratings__ask-button.btn--outline {
+    border-color: var(--color-white);
+    background-color: var(--color-white);
+
+    &:hover {
+        border-color: var(--color-primary);
+    }
+}
+
+/*======== All reviews ========*/
+// Every review, newest first, read across the rows. Phones: one column. From 768px two, from 1200px three; each
+// card keeps its own height.
+.wall {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.wall__wrapper {
+    gap: var(--space-fluid-lg);
+}
+.wall__head,
+.wall__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    @include respond-to(laptop) {
+        &.wall__head {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: var(--space-3xl);
+        }
+    }
+}
+.wall__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.wall__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+
+    @include respond-to(laptop) {
+        max-width: 420px;
+        font-size: var(--fs-base);
+    }
+}
+.wall__list {
+    display: grid;
+    align-items: start;
+    gap: var(--space-xsm);
+
+    @include respond-to(tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg);
+    }
+    @include respond-to(desktop) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.wall__card {
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+
+    @include respond-to(tablet) {
+        padding: var(--space-xl);
+    }
+}
+.wall__figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.wall__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xsm);
+}
+.wall__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--color-star);
+}
+.wall__star-off {
+    color: var(--color-border);
+}
+.wall__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-2xsm);
+}
+.wall__source-name {
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.wall__quote {
+    margin: 0;
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-heading-dark);
+
+    @include respond-to(tablet) {
+        font-size: var(--fs-md);
+    }
+}
+.wall__reply {
+    padding: var(--space-sm);
+    border-radius: var(--round-md);
+    background-color: var(--color-background);
+    font-size: var(--fs-2xsm);
+    line-height: 1.55;
+}
+.wall__reply-by {
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.wall__who {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+}
+.wall__avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--round-pill);
+    background-color: var(--color-primary);
+    font-weight: 700;
+    color: var(--color-white);
+}
+.wall__person {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.wall__name {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.wall__service {
+    font-size: var(--fs-2xsm);
+}
+.wall__more {
+    font-size: var(--fs-sm);
+    text-align: center;
+}
+.wall__more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+/*======== Why choose us, on white here ========*/
+// The reviews list above is light green, so this page shows the shared section on white.
+.why {
+    background-color: var(--color-white);
+}
