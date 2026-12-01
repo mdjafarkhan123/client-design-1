@@ -1,38 +1,39 @@
-# 8 — Service page
+# 8 — Service page and services list
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
-`site-pages.md` (§ Service page), `DesignPreference.md` and `DesignPreference/subpages.md`
-**Stage:** Design
+`site-pages.md` (§ Service page, § Services list)
+**Stage:** Design done 2026-12-01; build waits for part 13b
 **Code:** `main`
-**Done when:** single service page and `/services/` designed at 1440 and 390, each approved by Jafar
-**Read next:** `design.pen` frames "Service — desktop 1440 · v1 (Water heaters)" (`ABzVa`, x 9540) and
-"Service — mobile 390 · v1 (Water heaters)" (`LVP5I`, x 11180)
+**Done when:** both pages designed at 1440 and 390 (done), then built in 13b with both builds passing
+**Read next:** `design.pen` frames "Service — desktop 1440 · v1 (Water heaters)" (`ABzVa`), "Service — mobile 390 ·
+v1 (Water heaters)" (`LVP5I`), "Services list — desktop 1440 · v1" (`Y5Cgt3`), "Services list — mobile 390 · v1"
+(`k1YCL`)
 
 ## Steps
 
-- [x] Single service page approved at 1440 and 390, 2026-12-01 (sections, colours and Jafar's answers in
-  `site-pages.md` and `meeting-notes.md`)
-- [ ] `/services/` (all services) page, desktop then phone
+- [x] Service page approved at 1440 and 390, 2026-12-01
+- [x] `/services/` approved at 1440 and 390, 2026-12-01
+- [ ] Build both in 13b
 
 ## Next
 
-**First:** check `design.pen` on disk contains "You're here" (the current-page tag added 2026-12-01). If not, ask
-Jafar to save in Pencil; then commit `design.pen` alone.
+Nothing here until 13b. Then build from the four frames above; sections, colours and Jafar's answers are in
+`site-pages.md` and `meeting-notes.md` (2026-12-01).
 
-`/services/` sections proposed to Jafar (not yet approved): F2 hero with an empty service choice; every service
-grouped (Emergency dark card, Repairs, Installs & replacements); "Not sure what you need? Text us a photo";
-Reviews; FAQ; final call to action. Check each against homepage sections first (reuse, colour only). Agree the
-sections with Jafar, then draw desktop 1440.
+## Notes for the build
 
-## Notes
-
-- Build (13b) needs new data: per-service signs, options (name, price, note, best for, included, button), FAQ ids;
-  reviews and jobs tagged by service; the Services section needs a current-page state (tag, outline, not a link).
-  Ask Jafar before turning the prices section into a component.
-- Our work's "Watch us work" row is hidden on this page (only one water heater video) per `section-content.md`.
-- Photo `design-images/service-0.png` (rusty tank) is new; used in Signs and Our work.
-- Phone headings "Honest options, / and prices" and "No hot water / to hot showers," are hand-balanced: build with
+- New data per service in `services.js`: group ("Repairs", "Installs & replacements"), 3 common jobs, signs,
+  options (name, price, note, best for, included, button), FAQ ids; reviews and jobs tagged by service. Groups
+  come from data; one group shows no group heading.
+- Services section on a service page: the page's own card gets a current-page state ("You're here" tag, primary
+  outline, not a link).
+- Ask Jafar before turning the prices section or the All services cards into components.
+- Phone quote-form section ends with the section padding (72 px), on every page that has it.
+- Phone band on `/services/` reads "Flat price upfront" (desktop: "agreed before we start").
+- Hand-balanced phone headings ("Honest options, / and prices", "No hot water / to hot showers,"): build with
   `text-wrap: balance`, same data text.
+- Our work's "Watch us work" row is hidden on the water heater page (one video) per `section-content.md`.
+- Photos: `design-images/service-0.png` (rusty tank, new) and `about-6.png` (services list hero).
 - Placeholder facts for the client: New tank from $1,290; Repair from $149; 6-year tank / 1-year labor warranty;
-  no extra charge nights or weekends; 312 water heater reviews; the four water heater reviews and names; Our work
-  labels; "3 plumbers available today".
+  312 water heater reviews and the four reviews; Our work labels; "3 plumbers available today"; every common job
+  and the four emergencies; the sample text thread ("Mike", "Maria", "4 pm today").
