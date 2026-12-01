@@ -1,0 +1,25 @@
+# Contractor site — meeting notes, part 2
+
+Continues [meeting-notes.md](meeting-notes.md). History of what Jafar said, so the plan can be checked against it.
+The plan is the agreement; agents that design or build read the plan, not these notes. At most 3,000 words.
+
+## Answers
+
+- 2026-12-01 · Which page next, with Contact and Blog taken by another agent? · Jafar: "Offers & financing" ·
+  Decided: Offers designed this session, from the paused desktop draft.
+- 2026-12-01 · `/offers/` sections: S2 hero → band → Current offers → Claim your offer (form) → Financing explained
+  → FAQ → final call to action? · Jafar: "Approve as listed" · Decided: as listed.
+- 2026-12-01 · Coupons on the offers page: the homepage cards, or a new ticket layout with full terms? · Jafar:
+  "New ticket layout" · Decided: wide tickets with terms, end date, Claim offer and Call to claim; the homepage
+  cards are unchanged.
+- 2026-12-01 · (unasked, after a footer link was reported cut off) · Jafar: "fix bug" · Decided: the desktop
+  footer's Contact column is 250 px and footer links wrap instead of being cut off.
+- 2026-12-01 · (unasked) · Jafar: contractors show reviews through a Google widget or add Google reviews by hand,
+  "so platform logo is very important, so we need to align that" · Decided: every rating and review shows its
+  platform's logo in place of the word, as on the Reviews page.
+- 2026-12-01 · (unasked) · Jafar: on the dark variant the Google logo "is hard to see ... create a circle, white
+  circle" · Decided: on dark backgrounds the logo sits in a small white circle.
+- 2026-12-01 · Offers desktop 1440 · Jafar: "offer page looks fantastic" · Decided: approved.
+- 2026-12-01 · On phones the offer box cuts the offer off with "…": keep it, or show the whole offer? · Jafar:
+  "fix" · Decided: on phones the chosen offer shows on two lines (amount, then title).
+- 2026-12-01 · Offers phone 390 · Jafar: "approved" · Decided: approved.

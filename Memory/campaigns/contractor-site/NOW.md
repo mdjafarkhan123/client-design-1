@@ -5,7 +5,7 @@
 **Plan:** proposed 2026-11-29; homepage design approved 2026-11-30; core and page list not yet approved.
 **Stage:** Design — inner pages, from 2026-11-30
 
-**Done:** homepage, About, Reviews, Our work, Contact, the blog list, the water heater service page, `/services/`
+**Done:** homepage, About, Reviews, Our work, Contact, Offers, the blog list, the water heater service page, `/services/`
 and the Chatham town page designed at 1440 and 390 in `design.pen` (approved 2026-12-01); homepage built
 2026-11-30. No `/areas/` page (Jafar, 2026-12-01).
 
@@ -14,8 +14,8 @@ and the Chatham town page designed at 1440 and 390 in `design.pen` (approved 202
 ([note](parts/10-about.md)).
 
 **Current part:** two pages are ready, one per session: Thank-you (part 11) and the blog post page (part 12,
-section list proposed in its [note](parts/12-blog.md)); then Legal and 404 (13). Offers is low priority (Jafar,
-2026-12-01): its unreviewed desktop draft waits until the rest is designed.
+section list proposed in its [note](parts/12-blog.md)); then Legal and 404 (13). Small task: give the Contact and
+Blog frames the footer fix and platform logos ([Offers note](parts/11-offers.md)).
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
 

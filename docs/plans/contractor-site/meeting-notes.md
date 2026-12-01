@@ -158,3 +158,5 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · Blog list desktop 1440 · Jafar: "approved" · Decided: approved.
 - 2026-12-01 · (unasked) · Jafar: the phone's latest guide is hard to tell apart from the list below; make it a box · Decided: on phones the latest guide sits in a light green box; desktop unchanged.
 - 2026-12-01 · Blog list phone 390 · Jafar: "approved" · Decided: approved; the post page goes to a new session.
+
+Continued in [meeting-notes-2.md](meeting-notes-2.md).
