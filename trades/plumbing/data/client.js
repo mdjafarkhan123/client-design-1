@@ -68,13 +68,13 @@ export const facts = {
         url: "https://www.google.com/maps/place/?q=place_id:EXAMPLE",
     },
     // Scores on other review sites and listings: badges in the footer after the rating above, and rows on the
-    // reviews page. `icon` is a symbol id in public/sprite.svg ("" shows a star); `url` links the badge and the
+    // reviews page. `icon` is a symbol id in public/sprite.svg ("" shows a star); `mark` is the letter on its tile on the reviews page; `url` links the badge and the
     // row ("" leaves it plain text). `stars: true` draws stars after the value; `note` follows it on the reviews
     // page ("214 reviews"); `link` is that row's link text; `footer: false` keeps it out of the footer.
     otherRatings: [
         { source: "Yelp", value: "4.8", icon: "", url: "https://www.yelp.com/biz/EXAMPLE", stars: true, note: "214 reviews", link: "Read on Yelp" },
         { source: "BBB", value: "A+", icon: "badge-check", url: "https://www.bbb.org/EXAMPLE", note: "Accredited since 2017", link: "See our profile" },
-        { source: "Facebook", value: "97%", icon: "logo-facebook", url: "https://www.facebook.com/example/reviews", note: "recommend · 186 reviews", link: "Read on Facebook", footer: false },
+        { source: "Facebook", value: "97%", icon: "logo-facebook", mark: "f", url: "https://www.facebook.com/example/reviews", note: "recommend · 186 reviews", link: "Read on Facebook", footer: false },
     ],
     // Where customers leave a review (the reviews page's "Had us out?" row). "" hides that button.
     reviewLinks: [

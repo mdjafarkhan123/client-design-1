@@ -73,11 +73,15 @@ const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, 
                         </span>
                         {summary.mainTitle}
                     </p>
-                    <p class="ratings__score">{rating.value}</p>
-                    <span class="ratings__stars" role="img" aria-label={summary.ratingLabel(rating.value)}>
-                        {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={24} />)}
-                    </span>
-                    <p class="ratings__from">{summary.from}</p>
+                    <div class="ratings__score-row">
+                        <p class="ratings__score">{rating.value}</p>
+                        <div class="ratings__score-text">
+                            <span class="ratings__stars" role="img" aria-label={summary.ratingLabel(rating.value)}>
+                                {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={24} />)}
+                            </span>
+                            <p class="ratings__from">{summary.from}</p>
+                        </div>
+                    </div>
                     {
                         googleUrl && (
                             <a class="ratings__link" href={googleUrl} target="_blank" rel="noopener">
@@ -95,11 +99,7 @@ const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, 
                             {otherRatings.map((site) => (
                                 <li class="ratings__site">
                                     <span class:list={["ratings__logo", `ratings__logo--${sourceSlug(site.source)}`]} aria-hidden="true">
-                                        {site.icon && site.icon !== "badge-check" ? (
-                                            <Icon name={site.icon} size={20} />
-                                        ) : (
-                                            site.source.slice(0, site.source.length <= 3 ? 3 : 1)
-                                        )}
+                                        {site.mark || site.source.slice(0, site.source.length <= 3 ? 3 : 1)}
                                     </span>
                                     <h3 class="ratings__name">{site.source}</h3>
                                     <p class="ratings__value">
@@ -131,7 +131,7 @@ const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, 
                 askLinks.length > 0 && (
                     <div class="ratings__ask">
                         <span class="ratings__ask-icon" aria-hidden="true">
-                            <Icon name="message-circle" src="abovethefold" size={22} />
+                            <Icon name="message-square-heart" size={22} />
                         </span>
                         <div class="ratings__ask-text">
                             <h3 class="ratings__ask-title">{summary.ask.title}</h3>
