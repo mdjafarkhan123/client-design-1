@@ -11,8 +11,8 @@ built 2026-11-30.
 **Workflow (Jafar, 2026-12-01):** one page designed per session; nothing is built until every page is designed
 (part 13b). The started About build is in `git stash` ([note](parts/10-about.md)).
 
-**Current part:** 8 Service page — desktop approved 2026-12-01; phone 390 drawn 2026-12-01, waits for Jafar's
-review and three questions; then `/services/` in its own session ([note](parts/8-service-page.md)).
+**Current part:** 8 Service page — single page approved at 1440 and 390 (2026-12-01); next `/services/`, desktop
+then phone ([note](parts/8-service-page.md)).
 
 **Also waiting:** 7b real map (roadmap). Ask Jafar, word for word:
 1. "Which map service: Google Maps (each client needs a Google API key with billing on) or a free open map

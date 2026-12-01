@@ -109,3 +109,9 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   own "Repair or replace + prices" section (what's included and "from" prices are what only they need); the
   homepage's "no separate pricing section" applies to the homepage only.
 - 2026-12-01 · Service page desktop · Jafar: "everything looks good" · Decided: desktop 1440 approved.
+- 2026-12-01 · Service page phone 390 · Jafar: "approved" · Decided: phone 390 approved.
+- 2026-12-01 · On a service page, should the page's own card in Services stay as is or be marked as the current
+  page? · Jafar: "Mark current page" · Decided: "You're here" tag with a primary outline, and the card is not a link.
+- 2026-12-01 · Prices on phone: stacked or a swipe row? · Jafar: "Stacked" · Decided: stacked, "Most chosen" first.
+- 2026-12-01 · "labour" on the desktop New tank card, or "labor" like the rest of the site? · Jafar: "Use 'labor'" ·
+  Decided: US spelling "labor" everywhere.
