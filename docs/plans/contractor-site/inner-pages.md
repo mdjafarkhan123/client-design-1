@@ -49,3 +49,6 @@ the first phone screen shows.
 
 Draw the whole page at 1440, show Jafar the page, apply his comments, then draw 390. List every invented fact
 (names, years, licence, insurance) in the part note for the client to confirm.
+
+One page per session: once Jafar approves its phone version, the session ends. No page is built until every page
+is designed (Jafar, 2026-12-01); then the pages are built together.

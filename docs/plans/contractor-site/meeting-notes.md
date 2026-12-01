@@ -95,3 +95,7 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   one row)? · Jafar: "ok aproved" to F2 · Decided: F2 for service and town pages; rules in `inner-pages.md`.
 - 2026-11-30 · (unasked) · Jafar: "the photos and the content are dummy, so don't worry about this content" ·
   Decided: placeholder photo and copy mismatches are not raised in reviews; invented facts are still listed.
+- 2026-12-01 · (unasked, after the About phone page was approved and its build had started) · Jafar: "we are
+  supposed to design all the pages and once all pages desgin doen then develop.. each session single page design..
+  that should be the workflow" · Decided: one page designed per session; building starts only once every page is
+  designed. The started About build was set aside in `git stash` ("About page build, paused 2026-12-01").

@@ -22,3 +22,5 @@ Draw every subpage in Pencil first, as a whole page, before any code.
 5. **Think about the phone from the start.** On a phone the first screen should show the title, a short line, the call button and the start of the next section. Avoid things that break on a small screen: rows of three or more badges, wide grids, buttons side by side.
 
 6. **Show me, then finish.** Draw the full desktop page and show it to me. Fix what I say, then draw the phone version. If you make up any facts (names, years, licence numbers), list them so the client can confirm them.
+
+7. **One page per session, all pages before code.** Design one page in a session. Build nothing until every page is designed.
