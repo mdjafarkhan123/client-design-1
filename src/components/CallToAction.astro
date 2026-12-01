@@ -1,0 +1,49 @@
+---
+// Final call to action: a photo band with call, quote and text buttons, last on every page before the footer.
+// Copy: finalCta in trades/<trade>/data/sections.js. Styles: pages/sections/sections.scss.
+import { Image } from "astro:assets";
+import Icon from "./Svg.astro";
+import { photo } from "../assets/media";
+import { contactLinks } from "../data/client.js";
+import { finalCta } from "../trade/data/sections.js";
+---
+
+<section id="call-us" class="cta" aria-labelledby="cta-heading">
+    <div class="cta__media">
+        <Image class="cta__photo" src={photo("home/cta", "Final call to action")} alt="" widths={[480, 800, 1376]} sizes="100vw" />
+    </div>
+    <div class="cta__wrapper container">
+        <h2 id="cta-heading" class="cta__title">
+            {finalCta.title} <span class="marked-text marked-text--line">{finalCta.accent}</span>
+        </h2>
+        <p class="cta__lead">{finalCta.lead}</p>
+        <div class="cta__actions">
+            <a class="btn btn--light cta__button cta__button--call" href={contactLinks.tel}>
+                <Icon name="phone" src="abovethefold" size={18} />
+                {finalCta.call}
+            </a>
+            <a class="btn btn--primary cta__button" href={contactLinks.quote}>
+                {finalCta.quote}
+                <Icon name="arrow-right" src="abovethefold" size={18} className="cta__arrow" />
+            </a>
+            <a class="btn btn--glass cta__button" href={contactLinks.sms}>
+                <Icon name="message-circle" src="abovethefold" size={18} />
+                {finalCta.text}
+            </a>
+        </div>
+        <ul class="cta__proof">
+            <li class="cta__fact">
+                <Icon name="star-filled" src="abovethefold" size={16} className="cta__star" />
+                {finalCta.rating}
+            </li>
+            {
+                finalCta.arrival && (
+                    <li class="cta__fact">
+                        <Icon name="timer" size={16} className="cta__timer" />
+                        {finalCta.arrival}
+                    </li>
+                )
+            }
+        </ul>
+    </div>
+</section>

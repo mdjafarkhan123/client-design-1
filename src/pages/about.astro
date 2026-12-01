@@ -1,0 +1,208 @@
+---
+// About: who the business is, so a visitor trusts them enough to call. Sections (agreed 2026-11-30): page hero,
+// Our story, Why choose us, Meet the team, Licensed & insured, Reviews (light), final call to action.
+// First-screen styles: pages/inner/critical.css (hero) and pages/about/critical.css (the start of Our story);
+// the rest is in about.scss and, for the shared sections, sections.scss.
+import { Image } from "astro:assets";
+import Layout from "../layout/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import WhyUs from "../components/WhyUs.astro";
+import Reviews from "../components/Reviews.astro";
+import CallToAction from "../components/CallToAction.astro";
+import Icon from "../components/Svg.astro";
+import { photo } from "../assets/media";
+import { contactLinks, publicSite } from "../data/client.js";
+import { aboutPage as copy } from "../trade/data/about.js";
+import aboutCriticalCss from "../styles/pages/about/critical.css?raw";
+import aboutStyle from "../styles/pages/about/about.scss?url";
+
+const crumbs = [{ label: copy.crumb }];
+const { hero, story, team, credentials } = copy;
+const credentialItems = credentials.items.filter((item) => item.value);
+const certificateHref = `mailto:${publicSite.contact.email}?subject=${encodeURIComponent(credentials.certificateSubject)}`;
+---
+
+<Layout
+    critical={[aboutCriticalCss]}
+    title={copy.seo.title}
+    description={copy.seo.description}
+    breadcrumbs={crumbs}
+    pageType="AboutPage"
+>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title}
+        accent={hero.accent}
+        lead={hero.lead}
+        image={photo("about/hero", "About hero")}
+        imageAlt={hero.imageAlt}
+        call={hero.call}
+        quote={hero.quote}
+        facts={hero.facts}
+    />
+
+    <section id="story" class="story" aria-labelledby="story-heading">
+        <div class="story__wrapper container">
+            <div class="story__body">
+                <div class="story__head">
+                    <p class="eyebrow">{story.label}</p>
+                    <h2 id="story-heading" class="story__title">
+                        {story.title} <span class="marked-text marked-text--line">{story.accent}</span>
+                    </h2>
+                </div>
+                <figure class="story__visual">
+                    <Image
+                        class="story__photo"
+                        src={photo("about/owner", "Our story")}
+                        alt={story.imageAlt}
+                        widths={[400, 720, 1000]}
+                        sizes="(min-width: 1200px) 500px, (min-width: 768px) 60vw, 100vw"
+                    />
+                    <figcaption class="story__badge">
+                        <span class="story__badge-icon">
+                            <Icon name="badge-check" size={22} />
+                        </span>
+                        <span class="story__badge-text">
+                            <span class="story__badge-title">{story.badge.title}</span>
+                            {story.badge.text}
+                        </span>
+                    </figcaption>
+                </figure>
+                <div class="story__letter">
+                    {story.paragraphs.map((paragraph) => <p class="story__text">{paragraph}</p>)}
+                    <p class="story__sign">
+                        <span class="story__signature">{story.signature}</span>
+                        {story.role}
+                    </p>
+                </div>
+            </div>
+            {
+                story.timeline.length > 0 && (
+                    <div class="story__timeline">
+                        <h3 class="story__timeline-title">{story.timelineTitle}</h3>
+                        <ol class="story__milestones">
+                            {story.timeline.map((step) => (
+                                <li class="story__milestone">
+                                    <span class="story__year">{step.year}</span>
+                                    <span class="story__step">
+                                        <span class="story__step-title">{step.title}</span>
+                                        {step.text}
+                                    </span>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                )
+            }
+        </div>
+    </section>
+
+    <WhyUs />
+
+    {
+        team.members.length > 0 && (
+            <section id="team" class="team" aria-labelledby="team-heading">
+                <div class="team__wrapper container">
+                    <div class="team__head">
+                        <div class="team__heading">
+                            <p class="eyebrow">{team.label}</p>
+                            <h2 id="team-heading" class="team__title">
+                                {team.title} <span class="marked-text marked-text--line">{team.accent}</span>
+                            </h2>
+                        </div>
+                        <p class="team__intro">{team.intro}</p>
+                    </div>
+                    <ul class="team__list">
+                        {team.members.map((member) => (
+                            <li class="team__member">
+                                <Image
+                                    class="team__photo"
+                                    src={photo(member.photo, "Meet the team")}
+                                    alt={team.photoAlt(member)}
+                                    widths={[240, 400, 600]}
+                                    sizes="(min-width: 992px) 290px, 50vw"
+                                />
+                                <h3 class="team__name">{member.name}</h3>
+                                <p class="team__role">{member.role}</p>
+                                <p class="team__text">{member.text}</p>
+                                {member.check && (
+                                    <p class="team__check">
+                                        <Icon name="shield-check" size={16} />
+                                        {member.check}
+                                    </p>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                    <div class="team__book">
+                        <p class="team__ask">
+                            <Icon name="user-round-check" size={24} className="team__ask-icon" />
+                            {team.askByName}
+                        </p>
+                        <div class="team__actions">
+                            <a class="btn btn--outline team__button team__button--call" href={contactLinks.tel}>
+                                <Icon name="phone" src="abovethefold" size={17} />
+                                {team.call}
+                            </a>
+                            <a class="btn btn--primary team__button" href={contactLinks.quote}>
+                                {team.book}
+                                <Icon name="arrow-right" src="abovethefold" size={17} />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        )
+    }
+
+    {
+        credentialItems.length > 0 && (
+            <section id="licensed" class="licensed" aria-labelledby="licensed-heading">
+                <div class="licensed__wrapper container">
+                    <div class="licensed__text">
+                        <p class="eyebrow eyebrow--dark">{credentials.label}</p>
+                        <h2 id="licensed-heading" class="licensed__title">
+                            {credentials.title} <span class="marked-text marked-text--line">{credentials.accent}</span>
+                        </h2>
+                        <p class="licensed__lead">{credentials.lead}</p>
+                        <div class="licensed__actions">
+                            {credentials.verifyUrl && (
+                                <a class="btn btn--light licensed__verify" href={credentials.verifyUrl} target="_blank" rel="noopener">
+                                    {credentials.verify}
+                                    <span class="visually-hidden">{credentials.verifyNote}</span>
+                                    <Icon name="external-link" size={16} />
+                                </a>
+                            )}
+                            <a class="licensed__certificate" href={certificateHref}>
+                                {credentials.certificate}
+                            </a>
+                        </div>
+                    </div>
+                    <ul class="licensed__list">
+                        {credentialItems.map((item) => (
+                            <li class="licensed__item">
+                                <span class="licensed__icon">
+                                    <Icon name={item.icon} size={24} />
+                                </span>
+                                <div class="licensed__item-text">
+                                    <h3 class="licensed__item-title">{item.title}</h3>
+                                    <p class="licensed__value">{item.value}</p>
+                                    <p class="licensed__detail">{item.text}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+        )
+    }
+
+    <Reviews variant="light" />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={aboutStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={aboutStyle} /></noscript>
+    </Fragment>
+</Layout>

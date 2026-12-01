@@ -1,0 +1,90 @@
+---
+// The page hero of every inner page (design S2, docs/plans/contractor-site/inner-pages.md): a short, centred banner
+// over an evenly darkened photo — breadcrumbs, the h1, a lead and the call and quote buttons — then a green band of
+// up to four facts. Without a photo the banner is solid dark. Its first-screen styles are in
+// pages/inner/critical.css, which Layout inlines on every page with breadcrumbs. Pass the same `crumbs` to
+// Layout's `breadcrumbs` prop.
+import { Image } from "astro:assets";
+import Breadcrumbs, { type Crumb } from "./Breadcrumbs.astro";
+import Icon from "./Svg.astro";
+import { contactLinks } from "../data/client.js";
+
+export interface HeroFact {
+    value: string;
+    label: string;
+    /** Replaces `label` from 768px, when there is room ("1,248 Google reviews" for "Google reviews"). */
+    long?: string;
+    /** A star after the value (ratings). */
+    star?: boolean;
+}
+interface Props {
+    crumbs: Crumb[];
+    title: string;
+    /** The words after the title in the italic accent font. */
+    accent?: string;
+    lead?: string;
+    image?: ImageMetadata;
+    imageAlt?: string;
+    call: string;
+    quote: string;
+    facts?: HeroFact[];
+}
+const { crumbs, title, accent, lead, image, imageAlt = "", call, quote, facts = [] } = Astro.props;
+---
+
+<section id="page-hero" class:list={["page-hero", { "page-hero--plain": !image }]} aria-labelledby="page-hero-heading">
+    <div class="page-hero__top">
+        {
+            image && (
+                <Image
+                    class="page-hero__image"
+                    src={image}
+                    alt={imageAlt}
+                    widths={[480, 800, 1376]}
+                    sizes="100vw"
+                    loading="eager"
+                    fetchpriority="high"
+                />
+            )
+        }
+        <div class="page-hero__wrapper container">
+            <Breadcrumbs items={crumbs} tone="light" />
+            <h1 id="page-hero-heading" class="page-hero__title">
+                {title}{" "}{accent && <span class="marked-text">{accent}</span>}
+            </h1>
+            {lead && <p class="page-hero__lead">{lead}</p>}
+            <div class="page-hero__actions">
+                <a class="btn btn--light page-hero__button" href={contactLinks.tel}>
+                    <Icon name="phone" src="abovethefold" size={18} />
+                    {call}
+                </a>
+                <a class="btn btn--primary page-hero__button page-hero__button--quote" href={contactLinks.quote}>
+                    {quote}
+                    <Icon name="arrow-right" src="abovethefold" size={18} />
+                </a>
+            </div>
+        </div>
+    </div>
+    {
+        facts.length > 0 && (
+            <ul class="page-hero__facts">
+                {facts.slice(0, 4).map((fact) => (
+                    <li class="page-hero__fact">
+                        <span class="page-hero__value">
+                            {fact.value}
+                            {fact.star && <Icon name="star-filled" src="abovethefold" size={16} className="page-hero__star" />}
+                        </span>
+                        {fact.long ? (
+                            <span class="page-hero__label">
+                                <span class="text-short">{fact.label}</span>
+                                <span class="text-long">{fact.long}</span>
+                            </span>
+                        ) : (
+                            <span class="page-hero__label">{fact.label}</span>
+                        )}
+                    </li>
+                ))}
+            </ul>
+        )
+    }
+</section>

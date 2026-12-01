@@ -46,4 +46,171 @@
     opacity: 0.6;
 }
 /*======== Page hero (inner pages) ========*/
-/* The inner-page hero is designed with the first inner page. */
+/* Design S2: a short centred banner over an evenly darkened photo, then the green facts band. Phones: the title
+   on two lines, a full-width Call button (the sticky bar carries Free quote) and the facts as 2 x 2. From 768px:
+   Call and quote side by side, the facts in one row with dividers. */
+.page-hero__top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--color-dark);
+}
+.page-hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.page-hero__top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--color-dark) 72%, transparent);
+}
+.page-hero--plain .page-hero__top::after {
+    content: none;
+}
+.page-hero__wrapper {
+    position: relative;
+    z-index: 1;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: 36px;
+    padding-inline: max(var(--gutter), var(--space-md));
+    text-align: center;
+}
+.page-hero .crumbs {
+    padding: 6px var(--space-xsm);
+    border: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
+    border-radius: var(--round-pill);
+    background-color: color-mix(in srgb, var(--color-white) 8%, transparent);
+}
+.page-hero .crumbs__list {
+    justify-content: center;
+    font-size: var(--fs-3xsm);
+}
+.page-hero__title {
+    max-width: 22ch;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    color: var(--color-white);
+}
+.page-hero__title .marked-text {
+    display: block;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    color: var(--color-tertiary-light);
+}
+.page-hero__lead {
+    max-width: 64rem;
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    color: #e3ecec;
+}
+.page-hero__actions {
+    display: flex;
+    gap: var(--space-xsm);
+    width: 100%;
+    justify-content: center;
+}
+.page-hero__button {
+    flex: 1;
+    min-height: 52px;
+}
+.page-hero__button--quote {
+    display: none;
+}
+.page-hero__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xsm) var(--space-sm);
+    padding: var(--space-sm) max(var(--gutter), var(--space-md));
+    background-color: var(--color-primary);
+    color: color-mix(in srgb, var(--color-white) 80%, transparent);
+}
+.page-hero__fact {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+.page-hero__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-heading);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-white);
+    white-space: nowrap;
+}
+.page-hero__star {
+    width: 14px;
+    height: 14px;
+}
+.page-hero__label {
+    font-size: var(--fs-2xsm);
+    line-height: 1.2;
+}
+@media (min-width: 768px) {
+    .page-hero__top {
+        min-height: 44rem;
+    }
+    .page-hero__wrapper {
+        gap: var(--space-lg);
+        padding-block: var(--space-3xl);
+    }
+    .page-hero .crumbs {
+        padding-inline: 14px;
+    }
+    .page-hero .crumbs__list {
+        font-size: var(--fs-2xsm);
+    }
+    .page-hero__title {
+        max-width: none;
+    }
+    .page-hero__title .marked-text {
+        display: inline;
+    }
+    .page-hero__lead {
+        font-size: var(--fs-md);
+    }
+    .page-hero__actions {
+        width: auto;
+    }
+    .page-hero__button {
+        flex: none;
+        min-height: 54px;
+    }
+    .page-hero__button--quote {
+        display: inline-flex;
+    }
+    .page-hero__facts {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 72px;
+        padding-block: var(--space-sm);
+    }
+    .page-hero__fact {
+        gap: var(--space-2xsm);
+        padding-inline: var(--space-xl);
+    }
+    .page-hero__fact + .page-hero__fact {
+        border-left: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
+    }
+    .page-hero__value {
+        font-size: var(--fs-xl);
+    }
+    .page-hero__star {
+        width: 18px;
+        height: 18px;
+    }
+    .page-hero__label {
+        font-size: var(--fs-sm);
+    }
+}

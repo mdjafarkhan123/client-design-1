@@ -1,0 +1,71 @@
+/* About: the start of Our story, which shows on the first screen under the page hero at 1440 and 390.
+   Plain CSS inlined in the page head: write media queries with the breakpoint values in utils/_mixins.scss.
+   The rest of the page is in about.scss. */
+
+/*======== Our story ========*/
+/* Phones: label and heading, the owner's photo, then the letter. From 992px: the photo is a column on the left
+   and the heading and letter sit beside it. */
+.story {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.story__wrapper {
+    gap: var(--space-fluid-xl);
+}
+.story__body {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-areas:
+        "head"
+        "visual"
+        "letter";
+}
+.story__head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.story__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.story__visual {
+    grid-area: visual;
+    position: relative;
+}
+.story__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 358 / 440;
+    object-fit: cover;
+    border-radius: var(--round-xl);
+}
+.story__letter {
+    grid-area: letter;
+}
+
+@media (min-width: 992px) {
+    .story__body {
+        grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "visual head"
+            "visual letter";
+        column-gap: clamp(4.8rem, 6.7vw, 9.6rem);
+        row-gap: var(--space-xl);
+        align-content: center;
+    }
+    .story__head {
+        align-self: end;
+        gap: var(--space-xl);
+    }
+    .story__visual {
+        align-self: center;
+    }
+    .story__photo {
+        aspect-ratio: 500 / 620;
+    }
+}

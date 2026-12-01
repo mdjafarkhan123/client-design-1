@@ -1,0 +1,65 @@
+---
+// Why choose us: the guarantees beside a job photo with a review and the owner. Shown on the homepage and on inner
+// pages (About). Copy: whyUs in trades/<trade>/data/sections.js. Styles: pages/sections/sections.scss.
+import { Image } from "astro:assets";
+import Icon from "./Svg.astro";
+import { photo } from "../assets/media";
+import { contactLinks } from "../data/client.js";
+import { whyUs } from "../trade/data/sections.js";
+---
+
+<section id="why-us" class="why" aria-labelledby="why-heading">
+    <div class="why__wrapper container">
+        <div class="why__head">
+            <p class="eyebrow">{whyUs.label}</p>
+            <h2 id="why-heading" class="why__title">
+                {whyUs.title} <span class="marked-text marked-text--line">{whyUs.accent}</span>
+            </h2>
+            <p class="why__intro">{whyUs.intro}</p>
+        </div>
+        <div class="why__visual">
+            <Image
+                class="why__photo"
+                src={photo("home/why", "Why choose us")}
+                alt={whyUs.imageAlt}
+                widths={[400, 720, 1280]}
+                sizes="(min-width: 1200px) 640px, 100vw"
+            />
+            <figure class="why__review">
+                <span class="why__stars" role="img" aria-label={whyUs.review.ratingLabel}>
+                    {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={15} />)}
+                </span>
+                <blockquote class="why__quote">
+                    <p>“{whyUs.review.text}”</p>
+                </blockquote>
+                <figcaption class="why__by">{whyUs.review.by}</figcaption>
+            </figure>
+            <div class="why__owner">
+                <Image class="why__avatar" src={photo("home/owner", "Why choose us")} alt="" widths={[88]} sizes="44px" />
+                <p class="why__owner-text">
+                    <span class="why__owner-name">{whyUs.owner.name}</span>
+                    {whyUs.owner.role}
+                </p>
+            </div>
+        </div>
+        <ul class="why__list">
+            {
+                whyUs.guarantees.map((item) => (
+                    <li class="why__item">
+                        <span class="why__icon">
+                            <Icon name={item.icon} size={21} />
+                        </span>
+                        <div>
+                            <h3 class="why__item-title">{item.title}</h3>
+                            <p class="why__item-text">{item.text}</p>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+        <a class="btn btn--primary why__cta" href={contactLinks.quote}>
+            {whyUs.cta}
+            <Icon name="arrow-right" src="abovethefold" size={17} />
+        </a>
+    </div>
+</section>
