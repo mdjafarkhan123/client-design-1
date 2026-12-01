@@ -115,3 +115,8 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · Prices on phone: stacked or a swipe row? · Jafar: "Stacked" · Decided: stacked, "Most chosen" first.
 - 2026-12-01 · "labour" on the desktop New tank card, or "labor" like the rest of the site? · Jafar: "Use 'labor'" ·
   Decided: US spelling "labor" everywhere.
+- 2026-12-01 · `/services/` sections: hero F2 → band → All services (grouped) → Text us a photo → Why choose us →
+  Reviews → FAQ → final call to action? · Jafar: "Approve as listed" · Decided: as listed.
+- 2026-12-01 · All services cards: rich cards in groups, or one wide row per service? · Jafar: "Rich cards,
+  grouped" · Decided: groups of 3 cards with common jobs, starting price and two buttons.
+- 2026-12-01 · `/services/` desktop · Jafar: "approved" · Decided: desktop 1440 approved.
