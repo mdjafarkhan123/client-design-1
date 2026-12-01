@@ -11,6 +11,10 @@ Three ways to reach the business, always in this order of weight: **call**, **fr
   services plus "Something else"), when (Emergency · Today · This week), name, phone, ZIP code. No details box:
   the hero's "Text us a photo" button covers that. One step, so it works without JavaScript. Button: "Get my free estimate →". Under it: "Prefer
   to talk? Call (555) 010-0000 — we answer 24/7" and "We only use your number about this job."
+- **Message form (contact page only, Jafar, 2026-12-01):** "Send us a message": what it is about (A new job · A
+  past job · Billing · Other), name, phone, email (optional), message, photos or a video (optional, up to 5 files,
+  20 MB, JPG/PNG/HEIC/PDF/MP4), how to reply (Call · Text · Email), "Send message". It sends without JavaScript as
+  a multipart form; the client's lead endpoint must accept files, or a form service stores them.
 - **After sending:** the thank-you page says what happens next ("We'll text you within 15 minutes, 7am–9pm") and
   shows the phone number for emergencies. Leads go to `leadWebhookUrl` once a client is connected; the demo shows the
   thank-you page only.
