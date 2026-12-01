@@ -1,11 +1,22 @@
 ---
 // Why choose us: the guarantees beside a job photo with a review and the owner. Shown on the homepage and on inner
-// pages (About). Copy: whyUs in trades/<trade>/data/sections.js. Styles: pages/sections/sections.scss.
+// pages (About; a service page shows it as "Signs you need us" with its own copy and photo). Copy: whyUs in
+// trades/<trade>/data/sections.js. Styles: pages/sections/sections.scss.
 import { Image } from "astro:assets";
 import Icon from "./Svg.astro";
 import { photo } from "../assets/media";
 import { contactLinks } from "../data/client.js";
-import { whyUs } from "../trade/data/sections.js";
+import { whyUs as defaults } from "../trade/data/sections.js";
+
+interface Props {
+    /** The page's own copy in place of the default; `photo` names its photo ("services/water-heaters-signs"). */
+    copy?: Partial<typeof defaults> & { photo?: string };
+    /** Where the button goes; "#quote" on pages with their own quote form. */
+    ctaHref?: string;
+}
+const { copy = {}, ctaHref = contactLinks.quote } = Astro.props;
+const whyUs = { ...defaults, ...copy };
+const photoName = copy.photo ?? "home/why";
 ---
 
 <section id="why-us" class="why" aria-labelledby="why-heading">
@@ -20,7 +31,7 @@ import { whyUs } from "../trade/data/sections.js";
         <div class="why__visual">
             <Image
                 class="why__photo"
-                src={photo("home/why", "Why choose us")}
+                src={photo(photoName, "Why choose us")}
                 alt={whyUs.imageAlt}
                 widths={[400, 720, 1280]}
                 sizes="(min-width: 1200px) 640px, 100vw"
@@ -57,7 +68,7 @@ import { whyUs } from "../trade/data/sections.js";
                 ))
             }
         </ul>
-        <a class="btn btn--primary why__cta" href={contactLinks.quote}>
+        <a class="btn btn--primary why__cta" href={ctaHref}>
             {whyUs.cta}
             <Icon name="arrow-right" src="abovethefold" size={17} />
         </a>

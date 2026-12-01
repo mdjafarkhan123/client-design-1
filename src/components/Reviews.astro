@@ -4,13 +4,20 @@
 // Copy: reviewsSection in trades/<trade>/data/sections.js; the reviews in reviews.js. Styles: pages/sections/sections.scss.
 import Icon from "./Svg.astro";
 import { publicSite } from "../data/client.js";
-import { reviewsSection } from "../trade/data/sections.js";
-import { reviews } from "../trade/data/reviews.js";
+import { reviewsSection as defaults } from "../trade/data/sections.js";
+import { reviews as allReviews } from "../trade/data/reviews.js";
 
 interface Props {
     variant?: "dark" | "light";
+    /** A service page's slug: its reviews, or all of them when fewer than three are tagged. */
+    service?: string;
+    /** The page's own heading and count. */
+    copy?: Partial<typeof defaults>;
 }
-const { variant = "dark" } = Astro.props;
+const { variant = "dark", service, copy = {} } = Astro.props;
+const reviewsSection = { ...defaults, ...copy };
+const tagged = service ? allReviews.filter((review) => review.services?.includes(service)) : [];
+const reviews = tagged.length >= 3 ? tagged : allReviews;
 const light = variant === "light";
 
 // "Read them all" goes to the business's page on the review site, or to the site's reviews page.

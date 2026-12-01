@@ -7,13 +7,16 @@ import { Image } from "astro:assets";
 import Icon from "./Svg.astro";
 import { photo } from "../assets/media";
 import { contactLinks } from "../data/client.js";
-import { faqSection } from "../trade/data/sections.js";
+import { faqSection as defaults } from "../trade/data/sections.js";
 
 interface Props {
     /** The questions to show, already filtered for the business (emergency, financing). */
     questions: { question: string; answer: string }[];
+    /** The page's own label and intro ("Water heater FAQ"). */
+    copy?: Partial<typeof defaults>;
 }
-const { questions: faqQuestions } = Astro.props;
+const { questions: faqQuestions, copy = {} } = Astro.props;
+const faqSection = { ...defaults, ...copy };
 const faqPhoneLimit = 5;
 ---
 

@@ -2,7 +2,8 @@
 // Services: the emergency service gets the tall call card when the business takes emergency calls; the others
 // get photo cards. A business without emergency calls shows its other services only. Shown on the homepage and
 // inner pages (service, town). Copy: servicesSection in trades/<trade>/data/sections.js. Styles:
-// pages/sections/sections.scss.
+// pages/sections/sections.scss. `variant="tint"` gives the light green background; `current` marks the page's own
+// service "You're here" in place of its link.
 import { Image } from "astro:assets";
 import Icon from "./Svg.astro";
 import { photo } from "../assets/media";
@@ -10,11 +11,18 @@ import { contactLinks, publicSite } from "../data/client.js";
 import { servicesSection } from "../trade/data/sections.js";
 import { services } from "../trade/data/services.js";
 
+interface Props {
+    variant?: "white" | "tint";
+    /** The slug of the service whose page this is. */
+    current?: string;
+}
+const { variant = "white", current } = Astro.props;
+
 const emergencyService = publicSite.emergency ? services.find((service) => service.emergency) : undefined;
 const cardServices = services.filter((service) => !service.emergency);
 ---
 
-<section id="services" class="services" aria-labelledby="services-heading">
+<section id="services" class:list={["services", { "services--tint": variant === "tint" }]} aria-labelledby="services-heading">
     <div class="services__wrapper container">
         <div class="services__head">
             <p class="eyebrow">{servicesSection.label}</p>
@@ -55,7 +63,7 @@ const cardServices = services.filter((service) => !service.emergency);
             }
             {
                 cardServices.map((service) => (
-                    <li class="services__card">
+                    <li class:list={["services__card", { "services__card--current": service.slug === current }]}>
                         <Image
                             class="services__photo"
                             src={photo(`services/${service.slug}`, service.name)}
@@ -66,18 +74,29 @@ const cardServices = services.filter((service) => !service.emergency);
                         <div class="services__body">
                             <div class="services__text">
                                 <h3 class="services__name">
-                                    <a class="services__link" href={`/services/${service.slug}/`}>
-                                        {service.name}
-                                        <span class="visually-hidden">, {servicesSection.cardLinkHint}</span>
-                                    </a>
+                                    {service.slug === current ? (
+                                        <span aria-current="page">{service.name}</span>
+                                    ) : (
+                                        <a class="services__link" href={`/services/${service.slug}/`}>
+                                            {service.name}
+                                            <span class="visually-hidden">, {servicesSection.cardLinkHint}</span>
+                                        </a>
+                                    )}
                                 </h3>
                                 <p class="services__desc">{service.text}</p>
                             </div>
                             <div class="services__foot">
                                 {service.price && <p class="services__price">{service.price}</p>}
-                                <span class="services__go" aria-hidden="true">
-                                    <Icon name="arrow-up-right" src="abovethefold" size={17} />
-                                </span>
+                                {service.slug === current ? (
+                                    <span class="services__here">
+                                        <Icon name="map-pin" src="abovethefold" size={13} />
+                                        {servicesSection.current}
+                                    </span>
+                                ) : (
+                                    <span class="services__go" aria-hidden="true">
+                                        <Icon name="arrow-up-right" src="abovethefold" size={17} />
+                                    </span>
+                                )}
                             </div>
                         </div>
                     </li>

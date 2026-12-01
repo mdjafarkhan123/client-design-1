@@ -22,6 +22,10 @@ initStickyBar();
 if (new URLSearchParams(location.search).has("offer")) {
     import("./modules/offers.js").then((module) => module.applyFromUrl());
 }
+// The one-row quote form in service and town page heroes: on the first screen, so it loads straight away.
+if (document.querySelector(".quote-form--row")) {
+    import("./modules/quoteform.js").then((module) => module.init());
+}
 
 // ─────────────────────────────────────────────
 // 2. CORE (Lenis + GSAP + lazy load)

@@ -1,0 +1,172 @@
+---
+// Service page, one per service in services.js (design.pen "Service — desktop 1440 · v1 (Water heaters)" and
+// "Service — mobile 390 · v1"). Sections: F2 hero with the one-row quote form and green band; Signs (Why choose
+// us, light green); Repair or replace + prices (white); How it works (light green); Reviews (dark); Our work
+// (white); Offers (light green); FAQ (white); Services (light green); final call to action.
+// Each service's copy is its `page` in services.js; copy every service page shares is in service-page.js.
+// First-screen styles: pages/inner/critical.css, sections/critical/quote-form.css and pages/service/critical.css;
+// the rest is in service.scss and, for the shared sections, sections.scss.
+import Layout from "../../layout/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import WhyUs from "../../components/WhyUs.astro";
+import HowItWorks from "../../components/HowItWorks.astro";
+import Reviews from "../../components/Reviews.astro";
+import OurWork from "../../components/OurWork.astro";
+import Offers from "../../components/Offers.astro";
+import Faq from "../../components/Faq.astro";
+import Services from "../../components/Services.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import Icon from "../../components/Svg.astro";
+import { photo } from "../../assets/media";
+import { publicSite } from "../../data/client.js";
+import { services } from "../../trade/data/services.js";
+import { servicePage as shared } from "../../trade/data/service-page.js";
+import { whyUs } from "../../trade/data/sections.js";
+import { financing } from "../../trade/data/offers.js";
+import { questions } from "../../trade/data/questions.js";
+import quoteFormCss from "../../styles/pages/sections/critical/quote-form.css?raw";
+import serviceStyle from "../../styles/pages/service/service.scss?url";
+
+export function getStaticPaths() {
+    return services
+        .filter((service) => publicSite.emergency || !service.emergency)
+        .map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const page = service.page ?? {};
+const hero = page.hero ?? {};
+const crumbs = [{ label: shared.crumb, href: "/services/" }, { label: service.name }];
+// Buttons on this page go to its own quote form in the hero.
+const quoteHref = "#quote";
+
+// Signs: the Why choose us section with this service's copy.
+const signs = page.signs && {
+    ...page.signs,
+    guarantees: page.signs.items ?? whyUs.guarantees,
+    cta: page.signs.button ?? whyUs.cta,
+    review: { ...whyUs.review, ...page.signs.review },
+};
+const options = page.options?.items ?? [];
+
+const faqQuestions = (page.questions ?? questions).filter(
+    (item) => (!item.emergency || publicSite.emergency) && (!item.financing || financing),
+);
+
+const pageUrl = new URL(`/services/${service.slug}/`, publicSite.websiteUrl).href;
+const schema = [
+    {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: service.name,
+        description: service.text,
+        url: pageUrl,
+        provider: { "@id": `${publicSite.websiteUrl}/#business` },
+        areaServed: publicSite.areaName,
+    },
+    ...(faqQuestions.length
+        ? [
+              {
+                  "@type": "FAQPage",
+                  "@id": `${pageUrl}#faq`,
+                  mainEntity: faqQuestions.map((item) => ({
+                      "@type": "Question",
+                      name: item.question,
+                      acceptedAnswer: { "@type": "Answer", text: item.answer },
+                  })),
+              },
+          ]
+        : []),
+];
+---
+
+<Layout
+    critical={[quoteFormCss]}
+    title={page.seo?.title ?? shared.seoTitle(service)}
+    description={page.seo?.description ?? shared.seoDescription(service)}
+    breadcrumbs={crumbs}
+    schema={schema}
+>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title ?? service.name}
+        accent={hero.accent}
+        lead={hero.lead ?? service.text}
+        image={photo(`services/${service.slug}`, service.name)}
+        imageAlt={hero.imageAlt ?? service.photoAlt}
+        call={shared.call}
+        quote={shared.quote}
+        facts={hero.facts}
+    >
+        <QuoteForm slot="form" layout="row" service={service.name} />
+    </PageHero>
+
+    <WhyUs copy={signs} ctaHref={quoteHref} />
+
+    {
+        options.length > 0 && (
+            <section id="prices" class="prices" aria-labelledby="prices-heading">
+                <div class="prices__wrapper container">
+                    <div class="prices__head">
+                        <p class="eyebrow">{page.options.label}</p>
+                        <h2 id="prices-heading" class="prices__title">
+                            {page.options.title} <span class="marked-text marked-text--line">{page.options.accent}</span>
+                        </h2>
+                    </div>
+                    <p class="prices__intro">{page.options.lead}</p>
+                    <ul class="prices__list">
+                        {options.map((option) => (
+                            <li class:list={["prices__card", { "prices__card--featured": option.featured }]}>
+                                <div class="prices__top">
+                                    <span class="prices__icon">
+                                        <Icon name={option.icon} size={20} />
+                                    </span>
+                                    {option.featured && <p class="prices__tag">{shared.featuredTag}</p>}
+                                </div>
+                                <p class="prices__kind">{option.kind}</p>
+                                <h3 class="prices__name">{option.title}</h3>
+                                <p class="prices__price">
+                                    {option.price}
+                                    <span class="prices__note">{option.priceNote}</span>
+                                </p>
+                                <p class="prices__best">{option.bestFor}</p>
+                                <ul class="prices__included">
+                                    {option.included.map((item) => (
+                                        <li class="prices__item">
+                                            <Icon name="circle-check" size={16} className="prices__check" />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                                <a class:list={["btn prices__button", option.featured ? "btn--light" : "btn--primary"]} href={quoteHref}>
+                                    {option.button}
+                                    <Icon name="arrow-right" src="abovethefold" size={16} />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+        )
+    }
+
+    <HowItWorks variant="tint" bookHref={quoteHref} />
+
+    <Reviews service={service.slug} copy={page.reviews} />
+
+    <OurWork service={service.slug} allLink={page.work?.allLink} hideVideos={page.work?.hideVideos} />
+
+    <Offers />
+
+    <Faq questions={faqQuestions} copy={page.faq} />
+
+    <Services variant="tint" current={service.slug} />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={serviceStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={serviceStyle} /></noscript>
+    </Fragment>
+</Layout>

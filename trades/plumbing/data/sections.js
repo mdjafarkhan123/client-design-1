@@ -74,6 +74,8 @@ export const servicesSection = {
     emergencyCall: `Call now ${publicSite.contact.phone}`,
     // Read after each card's name by screen readers: "Drain cleaning, see the service".
     cardLinkHint: "see the service",
+    // On a service page, the tag on that service's own card.
+    current: "You're here",
 };
 
 // How it works: four steps, the first filled in the brand colour. `icon` is a symbol id in public/sprite.svg;

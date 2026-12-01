@@ -24,10 +24,12 @@ export const beforeAfter = {
 export const featuredJob = null;
 
 // Job photos beside the large tile (the first four show on the homepage). `label` is optional: "service · town".
+// `services` lists the slugs (services.js) of the job: a service page shows its jobs first, then the others.
 export const jobPhotos = [
     {
         photo: "work/water-heater-chatham",
         label: "Water heater · Chatham",
+        services: ["water-heaters"],
         alt: "A plumber kneeling beside a new white water heater as he tightens a copper pipe fitting",
     },
     {
@@ -44,6 +46,18 @@ export const jobPhotos = [
         photo: "work/leak-detection",
         label: "",
         alt: "A plumber scanning a hallway wall for a hidden leak with a thermal camera",
+    },
+    {
+        photo: "work/tankless-riverton",
+        label: "Tankless install · Riverton",
+        services: ["water-heaters"],
+        alt: "A plumber fitting a new wall-mounted tankless water heater in a utility room",
+    },
+    {
+        photo: "work/tank-repair-new-berlin",
+        label: "Tank repair · New Berlin",
+        services: ["water-heaters"],
+        alt: "A plumber with a torch checking the rusted valve of an old water heater",
     },
 ];
 

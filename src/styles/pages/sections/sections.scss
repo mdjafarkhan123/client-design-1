@@ -2718,3 +2718,37 @@
         background-color: transparent;
     }
 }
+
+/*======== Light green variants and the current service (service and town pages) ========*/
+.how--tint,
+.services--tint {
+    background-color: var(--color-background);
+}
+// On light green, the phone service rows turn white so they still read as cards.
+.services--tint .services__card {
+    background-color: var(--color-white);
+}
+// The page's own service: a primary outline round its photo and a "You're here" tag in place of the arrow.
+.services__card--current .services__photo {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+.services__here {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    padding: 4px var(--space-2xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-tint);
+    font-size: var(--fs-3xsm);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-secondary);
+}
+@include respond-to(tablet) {
+    .services--tint .services__card {
+        background-color: transparent;
+    }
+}

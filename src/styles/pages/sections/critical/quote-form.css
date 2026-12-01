@@ -251,3 +251,68 @@
     color: inherit;
     cursor: pointer;
 }
+/* The one-row form (layout="row"): stacked like the card on phones; from 992px the head runs in one line with the
+   call link at its end, then every field and the button in one row. "When?" is a dropdown there (quote-form.js
+   sends it in place of the segments). */
+.quote-form__when-pick,
+.quote-form__head-call {
+    display: none;
+}
+@media (min-width: 992px) {
+    .quote-form--row {
+        display: grid;
+        grid-template-columns: 1.45fr 0.85fr 1fr 1fr 0.85fr auto;
+        align-items: end;
+        gap: var(--space-md) var(--space-xsm);
+        padding: var(--space-md) var(--space-lg);
+        border-radius: var(--round-xl);
+    }
+    .quote-form--row .quote-form__head,
+    .quote-form--row .quote-form__offer {
+        grid-column: 1 / -1;
+    }
+    .quote-form--row .quote-form__head {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+    .quote-form--row .quote-form__title {
+        font-size: var(--fs-lg);
+        white-space: nowrap;
+    }
+    .quote-form--row .quote-form__head-call {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2xsm);
+        margin-left: auto;
+        font-size: var(--fs-2xsm);
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--color-heading-dark);
+    }
+    .quote-form--row .quote-form__head-call .icon {
+        color: var(--color-primary);
+    }
+    .quote-form--row .quote-form__row {
+        display: contents;
+    }
+    .quote-form--row .quote-form__when,
+    .quote-form--row .quote-form__foot {
+        display: none;
+    }
+    .quote-form--row .quote-form__when-pick {
+        display: flex;
+    }
+    .quote-form--row .quote-form__input {
+        padding-inline: var(--space-xsm);
+        font-size: var(--fs-xsm);
+    }
+    .quote-form--row .quote-form__control .quote-form__input {
+        padding-left: 40px;
+    }
+    .quote-form--row .quote-form__submit {
+        min-height: 48px;
+        padding-inline: var(--space-md);
+        white-space: nowrap;
+    }
+}

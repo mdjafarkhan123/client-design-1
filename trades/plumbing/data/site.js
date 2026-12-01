@@ -100,6 +100,8 @@ export const quoteForm = {
     },
     when: {
         label: "When do you need us?",
+        // The label in the one-row form (service and town pages).
+        short: "When?",
         // `emergency: true` options show only for emergency businesses; `checked` is the starting choice.
         options: [
             { value: "emergency", label: "Emergency", emergency: true },

@@ -1,5 +1,7 @@
 ---
-// Quote form card: homepage hero, contact, service and town pages. One step, so it sends without JavaScript.
+// Quote form card: homepage hero, contact, service and town pages. `layout="row"` (service and town pages, F2
+// hero) lays it out in one row from 992px, with "When?" as a dropdown and the call link in its head. One step, so
+// it sends without JavaScript.
 // It posts to the client's lead webhook (client.js `leadWebhookUrl`); until one is connected, the demo opens the
 // thank-you page. Styles: styles/pages/sections/critical/quote-form.css.
 import Icon from "./Svg.astro";
@@ -10,8 +12,13 @@ interface Props {
     /** The form's id: quote buttons link to it ("/#quote"). Unique on the page; its fields' ids start with it. */
     id?: string;
     class?: string;
+    /** "row": the page hero's one-row form from 992px (service and town pages); stacked below that. */
+    layout?: "card" | "row";
+    /** The service chosen at the start (its name in the list). */
+    service?: string;
 }
-const { id = "quote", class: className } = Astro.props;
+const { id = "quote", class: className, layout = "card", service } = Astro.props;
+const row = layout === "row";
 const field = (name: string) => `${id}-${name}`;
 
 const webhook = publicSite.leadWebhookUrl;
@@ -19,7 +26,7 @@ const webhook = publicSite.leadWebhookUrl;
 
 <form
     id={id}
-    class:list={["quote-form", className]}
+    class:list={["quote-form", { "quote-form--row": row }, className]}
     action={webhook || "/thank-you/"}
     method={webhook ? "post" : "get"}
     aria-labelledby={field("title")}
@@ -31,6 +38,14 @@ const webhook = publicSite.leadWebhookUrl;
         </p>
         <h2 id={field("title")} class="quote-form__title">{copy.title}</h2>
         <p class="quote-form__lead">{copy.lead}</p>
+        {
+            row && (
+                <a class="quote-form__head-call" href={contactLinks.tel}>
+                    <Icon name="phone" src="abovethefold" size={15} />
+                    {copy.call}
+                </a>
+            )
+        }
     </div>
 
     <!-- Filled by offers.js when a visitor claims an offer, so the office sees which deal it was. -->
@@ -47,8 +62,8 @@ const webhook = publicSite.leadWebhookUrl;
         <div class="quote-form__control">
             <Icon name="wrench" src="abovethefold" size={17} className="quote-form__icon" />
             <select class="quote-form__input quote-form__input--select" id={field("service")} name="service" required>
-                <option value="" disabled selected hidden>{copy.service.placeholder}</option>
-                {copy.service.options.map((option) => <option>{option}</option>)}
+                <option value="" disabled selected={!service} hidden>{copy.service.placeholder}</option>
+                {copy.service.options.map((option) => <option selected={option === service}>{option}</option>)}
             </select>
             <Icon name="chevron-down" src="abovethefold" size={17} className="quote-form__trail" />
         </div>
@@ -68,6 +83,25 @@ const webhook = publicSite.leadWebhookUrl;
             }
         </div>
     </fieldset>
+    {
+        /* The one-row form asks "When?" as a dropdown from 992px; quote-form.js switches which of the two is sent. */
+        row && (
+            <div class="quote-form__field quote-form__when-pick">
+                <label class="quote-form__label" for={field("when")}>{copy.when.short}</label>
+                <div class="quote-form__control">
+                    <Icon name="calendar" src="abovethefold" size={17} className="quote-form__icon" />
+                    <select class="quote-form__input quote-form__input--select" id={field("when")} name="when" disabled>
+                        {copy.when.options.map((option) => (
+                            <option value={option.value} selected={option.checked}>
+                                {option.label}
+                            </option>
+                        ))}
+                    </select>
+                    <Icon name="chevron-down" src="abovethefold" size={17} className="quote-form__trail" />
+                </div>
+            </div>
+        )
+    }
 
     <div class="quote-form__row">
         <div class="quote-form__field">

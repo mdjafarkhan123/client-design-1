@@ -3,7 +3,9 @@
 // over an evenly darkened photo — breadcrumbs, the h1, a lead and the call and quote buttons — then a green band of
 // up to four facts. Without a photo the banner is solid dark. Its first-screen styles are in
 // pages/inner/critical.css, which Layout inlines on every page with breadcrumbs. Pass the same `crumbs` to
-// Layout's `breadcrumbs` prop.
+// Layout's `breadcrumbs` prop. Service and town pages (design F2) put their quote form in the `form` slot: from
+// 992px it sits in the taller banner as one row in place of the buttons; phones show the Call button and the full
+// form after the band.
 import { Image } from "astro:assets";
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs.astro";
 import Icon from "./Svg.astro";
@@ -30,9 +32,10 @@ interface Props {
     facts?: HeroFact[];
 }
 const { crumbs, title, accent, lead, image, imageAlt = "", call, quote, facts = [] } = Astro.props;
+const hasForm = Astro.slots.has("form");
 ---
 
-<section id="page-hero" class:list={["page-hero", { "page-hero--plain": !image }]} aria-labelledby="page-hero-heading">
+<section id="page-hero" class:list={["page-hero", { "page-hero--plain": !image, "page-hero--form": hasForm }]} aria-labelledby="page-hero-heading">
     <div class="page-hero__top">
         {
             image && (
@@ -85,6 +88,13 @@ const { crumbs, title, accent, lead, image, imageAlt = "", call, quote, facts = 
                     </li>
                 ))}
             </ul>
+        )
+    }
+    {
+        hasForm && (
+            <div class="page-hero__form container">
+                <slot name="form" />
+            </div>
         )
     }
 </section>

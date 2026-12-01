@@ -1,12 +1,20 @@
 ---
 // How it works: the steps from the first call to the finished job. Shown on the homepage and service pages.
+// `tint` gives it the light green background, to stay apart from white neighbours.
 // Copy: howItWorks in trades/<trade>/data/sections.js. Styles: pages/sections/sections.scss.
 import Icon from "./Svg.astro";
 import { contactLinks } from "../data/client.js";
 import { howItWorks } from "../trade/data/sections.js";
+
+interface Props {
+    variant?: "white" | "tint";
+    /** Where the book button goes; "#quote" on pages with their own quote form. */
+    bookHref?: string;
+}
+const { variant = "white", bookHref = contactLinks.quote } = Astro.props;
 ---
 
-<section id="how-it-works" class="how" aria-labelledby="how-heading">
+<section id="how-it-works" class:list={["how", { "how--tint": variant === "tint" }]} aria-labelledby="how-heading">
     <div class="how__wrapper container">
         <div class="how__head">
             <p class="eyebrow how__label">{howItWorks.label}</p>
@@ -16,7 +24,7 @@ import { howItWorks } from "../trade/data/sections.js";
             <p class="how__intro">{howItWorks.intro}</p>
         </div>
         <div class="how__actions">
-            <a class="btn btn--primary how__button" href={contactLinks.quote}>
+            <a class="btn btn--primary how__button" href={bookHref}>
                 {howItWorks.book}
                 <Icon name="arrow-right" src="abovethefold" size={18} />
             </a>

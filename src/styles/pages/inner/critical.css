@@ -214,3 +214,32 @@
         font-size: var(--fs-sm);
     }
 }
+/*======== Page hero with the quote form (service and town pages, design F2) ========*/
+/* Phones: the hero's Call button, the band, then the full form on white, ending with the section padding.
+   From 992px: a taller banner holding the one-row form in place of the buttons, the band under it. */
+.page-hero__form {
+    padding-block: var(--space-lg) 72px;
+}
+@media (min-width: 992px) {
+    .page-hero--form {
+        display: grid;
+    }
+    .page-hero--form .page-hero__top {
+        grid-area: 1 / 1;
+        min-height: 540px;
+        align-items: flex-start;
+    }
+    .page-hero--form .page-hero__wrapper {
+        padding-block: 58px 0;
+    }
+    .page-hero--form .page-hero__actions {
+        display: none;
+    }
+    .page-hero__form {
+        position: relative;
+        z-index: 2;
+        grid-area: 1 / 1;
+        align-self: end;
+        padding-block: 0 75px;
+    }
+}

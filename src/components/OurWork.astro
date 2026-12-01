@@ -8,7 +8,20 @@ import Icon from "./Svg.astro";
 import { photo, video } from "../assets/media";
 import { contactLinks } from "../data/client.js";
 import { workSection } from "../trade/data/sections.js";
-import { beforeAfter, featuredJob, jobPhotos, jobVideos } from "../trade/data/work.js";
+import { beforeAfter, featuredJob, jobPhotos as allPhotos, jobVideos as allVideos } from "../trade/data/work.js";
+
+interface Props {
+    /** A service page's slug: its jobs first, then the others. */
+    service?: string;
+    /** The "see all" button's words for this page ("See all water heater jobs"). */
+    allLink?: string;
+    /** Leaves out the Watch us work row (a service with one video). */
+    hideVideos?: boolean;
+}
+const { service, allLink = workSection.allLink, hideVideos = false } = Astro.props;
+const isOwn = (job: { services?: string[] }) => Boolean(service && job.services?.includes(service));
+const jobPhotos = service ? [...allPhotos.filter(isOwn), ...allPhotos.filter((job) => !isOwn(job))] : allPhotos;
+const jobVideos = hideVideos ? [] : allVideos;
 
 const showFacts = Boolean(beforeAfter && featuredJob);
 const leadPhoto = beforeAfter ? undefined : jobPhotos[0];
@@ -29,7 +42,7 @@ const showWork = showWorkBody || jobVideos.length > 0;
                 </div>
                 <p class="work__intro">{workSection.intro}</p>
                 <a class="btn btn--outline work__all" href="/our-work/">
-                    {workSection.allLink}
+                    {allLink}
                     <Icon name="arrow-right" src="abovethefold" size={17} />
                 </a>
 
