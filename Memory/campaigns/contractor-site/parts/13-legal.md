@@ -2,22 +2,21 @@
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `site-pages.md`
 (§ Legal, Not found), `inner-pages.md` § 2, `DesignPreference.md` § General rules
-**Stage:** Design — Legal approved 2026-12-01 (desktop only); 404 next
+**Stage:** Design done 2026-12-01 (Legal and 404 at 1440); kept as the build note for 13b
 **Code:** `main`
 **Done when:** Legal (one template for privacy, terms, accessibility) and 404 approved at 1440. No phone designs
 for these two (Jafar, 2026-12-01); the build makes their phone layout.
-**Read next:** `design.pen` frame "Legal — desktop 1440 · v2 (document style · Privacy policy)" (`ycGFS`, x 39640)
+**Read next:** `design.pen` frames "Legal — desktop 1440 · v2" (`ycGFS`) and "404 — desktop 1440 · v1" (`LtKvP`)
 
 ## Steps
 
 - [x] Legal v2 drawn as a real legal document and approved; v1 deleted
-- [ ] 404 at 1440, right of the legal frame (about x 41280): must look like a real "page not found"; links home,
-  to services, and to call
+- [x] 404 at 1440 approved ("really love the design"): `LtKvP`, x 41280; Popular pages list from `services.js`
+- [x] Form failure and field-error states at 1440: `q0ys7`, `W17IOO`
 
 ## Next
 
-Design the 404 desktop: show Jafar its section list, draw it, ask for approval. Then part 13 is done and 13b
-(build every page) starts.
+Nothing; build in 13b ([note](13b-build.md)).
 
 ## Notes
 

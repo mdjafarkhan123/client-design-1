@@ -2,7 +2,7 @@
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
 `site-pages.md` (§ Service page, § Services list)
-**Stage:** Design done 2026-12-01; build waits for part 13b
+**Stage:** Design done 2026-12-01; build is next in 13b ([note](13b-build.md))
 **Code:** `main`
 **Done when:** both pages designed at 1440 and 390 (done), then built in 13b with both builds passing
 **Read next:** `design.pen` frames "Service — desktop 1440 · v1 (Water heaters)" (`ABzVa`), "Service — mobile 390 ·
@@ -17,7 +17,7 @@ v1 (Water heaters)" (`LVP5I`), "Services list — desktop 1440 · v1" (`Y5Cgt3`)
 
 ## Next
 
-Nothing here until 13b. Then build from the four frames above; sections, colours and Jafar's answers are in
+Build both pages now (13b) from the four frames above; sections, colours and Jafar's answers are in
 `site-pages.md` and `meeting-notes.md` (2026-12-01).
 
 ## Notes for the build
