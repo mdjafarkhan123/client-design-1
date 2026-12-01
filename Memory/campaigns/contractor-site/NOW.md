@@ -13,9 +13,9 @@ and the Chatham town page designed at 1440 and 390 in `design.pen` (approved 202
 (part 13b); phone frames leave out the sticky bar. The started About build is in `git stash`
 ([note](parts/10-about.md)).
 
-**Current part:** 12 — the blog post page, proposed section list first ([note](parts/12-blog.md)). Then
-Thank-you (part 11), then Legal and 404 (13). Offers is low priority (Jafar, 2026-12-01): its desktop draft waits
-for his review.
+**Current part:** two pages are ready, one per session: Thank-you (part 11) and the blog post page (part 12,
+section list proposed in its [note](parts/12-blog.md)); then Legal and 404 (13). Offers is low priority (Jafar,
+2026-12-01): its unreviewed desktop draft waits until the rest is designed.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
 
