@@ -124,3 +124,11 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   ... in the end" · Decided: the phone quote-form section ends with the section padding (72 px), on service pages
   too.
 - 2026-12-01 · `/services/` phone 390 · Jafar: "thanks all approved" · Decided: phone 390 approved.
+- 2026-12-01 · Town page sections (hero F2 → band → Services → Your local plumbers → Reviews from the town → Our
+  work → Offers → FAQ → Nearby towns → final call to action)? · Jafar: "Add why choose us as well since each
+  location page is also like a mini version of home page" · Decided: as listed, with Why choose us after Reviews.
+- 2026-12-01 · Map service: Google Maps or a free open map? · Jafar: "Free open map" · Decided: Leaflet with
+  OpenStreetMap tiles (MapTiler or Stadia, free key).
+- 2026-12-01 · "Multi-location": towns, office branches, or both? · Jafar: "Towns as pins" · Decided: one office,
+  each served town a pin.
+- 2026-12-01 · Town page desktop (Chatham) · Jafar: "approved" · Decided: desktop 1440 approved.

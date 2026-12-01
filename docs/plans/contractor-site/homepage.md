@@ -47,9 +47,9 @@ light and white alternate, with dark bands for reviews, the final call to action
 ## Still open
 
 - Prices on service cards: optional "from $" data field, shown in the demo; each client decides.
-- Map in service areas: a real map with several locations (Jafar, 2026-11-30), loaded by the section's script as
-  the visitor nears it; the built map photo stays as placeholder and no-script view. Open: the provider, and whether
-  "multi-location" means the towns, several offices, or both.
+- Map in service areas: a real map (Jafar, 2026-11-30), loaded by the section's script as the visitor nears it;
+  the built map photo stays as placeholder and no-script view. Decided 2026-12-01: Leaflet with OpenStreetMap
+  tiles (MapTiler or Stadia, free key, no billing); one office, each served town a pin. Markers wait for 7b.
 
 ## Not doing
 
