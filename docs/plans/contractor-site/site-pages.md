@@ -18,7 +18,7 @@ Each page is one design for every trade. Pages listed in a data file (services, 
 | Blog | `/blog/` and `/blog/<post>/` | Both approved 2026-12-01 at 1440 and 390. List: S2 hero, band; Guides (white: category chips as links, latest guide large, 6 cards, page numbers); final call to action; no banner. Post: S2 hero, band; Article (contents, short answer, call box, author box); Related guides; final call to action. |
 | Contact | `/contact/` | Approved 2026-12-01: S2 hero and band; Contact (new, white): message form beside the ways to reach us (emergency line, text, email, office and hours); Service areas; FAQ; final call to action. Phone: ways first, then the form. |
 | Thank you | `/thank-you/` | Approved 2026-12-01 at 1440 and 390; kept out of Google. Its own layout, not the inner-page frame: see [inner-pages.md](inner-pages.md) § 2. |
-| Legal | `/privacy/`, `/terms/`, `/accessibility/` | Plain text pages from data. |
+| Legal | `/privacy/`, `/terms/`, `/accessibility/` | A legal document from data: no hero or band. |
 | Not found | any wrong address | Reads as a 404 at a glance; links home, to services, and to call. |
 
 Menus: the header lists Services ▾ (each service), Areas ▾ (each town), About, Reviews, Blog, Contact; Our work
@@ -52,4 +52,4 @@ How to design an inner page and its hero: [inner-pages.md](inner-pages.md).
 
 ## Sources
 
-- [research.md](research.md) — separate service and town pages rank and convert better (consensus).
+- [research.md](research.md) — separate service and town pages rank and convert better.

@@ -36,3 +36,5 @@ The plan is the agreement; agents that design or build read the plan, not these 
 - 2026-12-01 · (unasked) · Jafar: can a CMS update this content? His UCRM CMS is being built for contractors · Decided: gaps listed in cms-needs.md for his CMS agent; the CMS keeps no fixed fields: field types only, each site brings its field list, a check that no text is missed, click-to-edit on the preview. Jafar sends the message himself.
 - 2026-12-01 · Blog post desktop 1440 · Jafar: "all the design you made approved" · Decided: approved.
 - 2026-12-01 · Blog post phone 390 · Jafar: "approved" · Decided: approved; part 12 done.
+- 2026-12-01 · Legal sections: no-photo hero and band, legal text with "In short" box, final call to action? · Jafar: "Draw it as listed" · Decided: drawn as v1 at 1440.
+- 2026-12-01 · (unasked) · Jafar: the legal page "looks like a regular page"; "every page has its convention of looking" · Decided: each kind of page gets its own design, only the brand stays the same (`DesignPreference.md` § General rules, `inner-pages.md` § 2); Legal redrawn as a document (v2), waiting for approval.

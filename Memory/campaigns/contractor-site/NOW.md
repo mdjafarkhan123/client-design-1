@@ -13,7 +13,8 @@ and the Chatham town page designed at 1440 and 390 in `design.pen` (approved 202
 (part 13b); phone frames leave out the sticky bar. The started About build is in `git stash`
 ([note](parts/10-about.md)).
 
-**Current part:** Legal and 404 (13), claimed by another session (`legal-design`); then 13b builds every page.
+**Current part:** Legal and 404 (13): Legal desktop v2 waits for Jafar's approval ([note](parts/13-legal.md)); then
+13b builds every page. Each kind of page gets its own look (`DesignPreference.md` § General rules).
 Parts 8–12 are done. What the site needs from Jafar's UCRM CMS: `docs/plans/contractor-site/cms-needs.md`.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
