@@ -29,7 +29,7 @@ export const reviewsPage = {
         quote: "Get a free quote",
         // The green band under the photo, at most four. `long` replaces `label` from 768px.
         facts: [
-            { value: String(rating.value), star: true, label: `${rating.source}`, long: `${count} reviews` },
+            { value: String(rating.value), star: true, label: `${rating.source} reviews`, long: `${count} reviews` },
             ...(yelp ? [{ value: yelp.value, star: true, label: `on ${yelp.source}` }] : []),
             ...(bbb ? [{ value: bbb.value, label: "BBB rating" }] : []),
             { value: `${yearsInBusiness} yrs`, label: `in ${publicSite.city}` },
@@ -63,6 +63,8 @@ export const reviewsPage = {
         intro: `Straight from ${rating.source}, with the stars, dates and our replies as they appear there.`,
         // "Reply from Alex Morgan, owner".
         reply: `Reply from ${publicSite.owner}, owner`,
+        // The button under the first reviews (9 on wide screens, 5 on phones).
+        showMore: "Show more reviews",
         moreLead: "Want them all in one place?",
         readAll: `Read all ${count} on ${rating.source}`,
     },

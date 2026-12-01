@@ -38,10 +38,15 @@
     }
 }
 .ratings__logo--google {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border: 1px solid var(--color-border);
     background-color: var(--color-white);
+
+    @include respond-to(laptop) {
+        width: 40px;
+        height: 40px;
+    }
 }
 .ratings__logo--yelp {
     background-color: var(--color-yelp);
@@ -78,26 +83,26 @@
     display: flex;
     align-items: center;
     gap: var(--space-xsm);
-    font-size: var(--fs-base);
+    font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--color-heading-dark);
 
     @include respond-to(laptop) {
-        margin-bottom: var(--space-lg);
-        font-size: var(--fs-md);
+        margin-bottom: var(--space-3xsm);
+        font-size: var(--fs-base);
     }
 }
 .ratings__score {
     grid-row: 2 / span 2;
     font-family: var(--font-heading);
-    font-size: 4.4rem;
+    font-size: 3.8rem;
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1;
     color: var(--color-heading-dark);
 
     @include respond-to(laptop) {
-        font-size: 9.6rem;
+        font-size: 9rem;
     }
 }
 .ratings__stars,
@@ -116,7 +121,7 @@
 }
 .ratings__from {
     align-self: start;
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-sm);
 }
 .ratings__link {
     grid-column: 1 / -1;
@@ -134,7 +139,7 @@
     }
 
     @include respond-to(laptop) {
-        margin-top: var(--space-xsm);
+        margin-top: var(--space-3xsm);
     }
 }
 
@@ -149,69 +154,97 @@
 .ratings__site {
     position: relative;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        "logo name number stars link"
+        "logo note note note link";
     align-items: center;
-    gap: 2px var(--space-sm);
-    padding: var(--space-sm);
+    gap: 2px var(--space-xsm);
+    padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
 
     .ratings__logo {
-        grid-row: 1 / span 2;
+        grid-area: logo;
+        margin-right: var(--space-3xsm);
     }
 
     @include respond-to(laptop) {
-        grid-template-columns: 44px 160px minmax(0, 1fr) auto;
-        gap: var(--space-md);
+        grid-template-columns: 44px 148px minmax(0, 1fr) auto;
+        grid-template-areas: none;
+        gap: var(--space-sm);
         min-height: 96px;
         padding: var(--space-md) var(--space-xl);
 
         .ratings__logo {
-            grid-row: auto;
+            grid-area: auto;
+            margin-right: 0;
         }
     }
 }
 .ratings__name {
-    font-size: var(--fs-base);
+    grid-area: name;
+    font-size: var(--fs-sm);
     font-weight: 600;
     letter-spacing: -0.01em;
 
     @include respond-to(laptop) {
+        grid-area: auto;
         font-size: var(--fs-md);
     }
 }
 .ratings__value {
-    grid-column: 2;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px var(--space-2xsm);
+    display: contents;
     font-size: var(--fs-2xsm);
 
     @include respond-to(laptop) {
-        grid-column: auto;
-        gap: var(--space-xsm);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm);
         font-size: var(--fs-sm);
     }
 }
 .ratings__number {
+    grid-area: number;
     font-family: var(--font-heading);
-    font-size: var(--fs-base);
-    font-weight: 600;
+    font-size: var(--fs-sm);
+    font-weight: 700;
     color: var(--color-heading-dark);
 
     @include respond-to(laptop) {
         font-size: var(--fs-xl);
+        font-weight: 600;
+    }
+}
+.ratings__site-stars {
+    grid-area: stars;
+
+    .icon {
+        width: 12px;
+        height: 12px;
+
+        @include respond-to(laptop) {
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+.ratings__note {
+    grid-area: note;
+    font-size: var(--fs-2xsm);
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-sm);
     }
 }
 // Phones: the "Read on Yelp" text hides behind a round arrow that covers the whole row.
 .ratings__site .ratings__link {
-    grid-column: 3;
-    grid-row: 1 / span 2;
+    grid-area: link;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     margin: 0;
     border-radius: var(--round-pill);
     background-color: var(--color-tint);
@@ -225,8 +258,7 @@
     }
 
     @include respond-to(laptop) {
-        grid-column: auto;
-        grid-row: auto;
+        grid-area: auto;
         width: auto;
         height: auto;
         background: none;
@@ -249,15 +281,15 @@
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
         gap: var(--space-md);
-        padding: var(--space-md) var(--space-xl);
+        padding: var(--space-lg) var(--space-xl);
     }
 }
 .ratings__ask-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: var(--round-pill);
     background-color: var(--color-white);
     color: var(--color-primary);
@@ -279,12 +311,8 @@
 }
 .ratings__ask-note {
     margin-top: 4px;
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-sm);
     line-height: 1.5;
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-sm);
-    }
 }
 .ratings__ask-actions {
     grid-column: 1 / -1;
@@ -298,8 +326,8 @@
     }
 }
 .ratings__ask-button {
-    min-height: 50px;
-    font-size: var(--fs-sm);
+    min-height: 48px;
+    font-size: var(--fs-base);
 }
 .ratings__ask-button.btn--outline {
     border-color: var(--color-white);
@@ -311,8 +339,10 @@
 }
 
 /*======== All reviews ========*/
-// Every review, newest first, read across the rows. Phones: one column. From 768px two, from 1200px three; each
-// card keeps its own height.
+// Every review, newest first. The cards come in three column lists (newest three on top, read across); on phones
+// and tablets the lists dissolve into one grid and each card's --order puts them back in date order. From 1200px
+// the three lists stand side by side, each card keeping its own height. "Show more reviews" (wall.js) hides the
+// later cards: past 5 on phones, past 9 from 768px.
 .wall {
     padding-block: var(--space-fluid-2xl);
     background-color: var(--color-background);
@@ -362,7 +392,17 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+.wall__column {
+    display: contents;
+
+    @include respond-to(desktop) {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+}
 .wall__card {
+    order: var(--order);
     padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--round-lg);
@@ -375,7 +415,11 @@
 .wall__figure {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: var(--space-xsm);
+
+    @include respond-to(tablet) {
+        gap: var(--space-md);
+    }
 }
 .wall__top {
     display: flex;
@@ -394,8 +438,24 @@
 .wall__meta {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-xsm);
-    font-size: var(--fs-2xsm);
+    gap: var(--space-2xsm);
+    font-size: var(--fs-3xsm);
+    font-weight: 500;
+
+    .wall__source {
+        width: 16px;
+        height: 16px;
+    }
+
+    @include respond-to(tablet) {
+        gap: var(--space-xsm);
+        font-size: var(--fs-2xsm);
+
+        .wall__source {
+            width: 18px;
+            height: 18px;
+        }
+    }
 }
 .wall__source-name {
     font-weight: 600;
@@ -403,19 +463,23 @@
 }
 .wall__quote {
     margin: 0;
-    font-size: var(--fs-base);
+    font-size: var(--fs-sm);
     line-height: 1.6;
     color: var(--color-heading-dark);
 
     @include respond-to(tablet) {
-        font-size: var(--fs-md);
+        font-size: var(--fs-base);
     }
 }
 .wall__reply {
     padding: var(--space-sm);
     border-radius: var(--round-md);
     background-color: var(--color-background);
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-3xsm);
+
+    @include respond-to(tablet) {
+        font-size: var(--fs-2xsm);
+    }
     line-height: 1.55;
 }
 .wall__reply-by {
@@ -426,21 +490,35 @@
 .wall__who {
     display: flex;
     align-items: center;
-    gap: var(--space-xsm);
-    padding-top: var(--space-md);
+    gap: 10px;
+    margin-top: var(--space-2xsm);
+    padding-top: var(--space-sm);
     border-top: 1px solid var(--color-border);
+
+    @include respond-to(tablet) {
+        margin-top: 0;
+        padding-top: var(--space-md);
+    }
 }
 .wall__avatar {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     border-radius: var(--round-pill);
     background-color: var(--color-primary);
-    font-weight: 700;
+    font-size: var(--fs-xsm);
+    font-weight: 600;
     color: var(--color-white);
+
+    @include respond-to(tablet) {
+        width: 40px;
+        height: 40px;
+        font-size: var(--fs-base);
+        font-weight: 700;
+    }
 }
 .wall__person {
     display: flex;
@@ -448,14 +526,69 @@
     gap: 2px;
 }
 .wall__name {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-2xsm);
+
+    @include respond-to(tablet) {
+        font-size: var(--fs-sm);
+    }
     font-weight: 600;
     color: var(--color-heading-dark);
 }
 .wall__service {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-3xsm);
+
+    @include respond-to(tablet) {
+        font-size: var(--fs-2xsm);
+    }
+}
+.wall__card:focus {
+    outline: none;
+}
+.wall__card:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.wall--collapsed .wall__card--later-phone {
+    display: none;
+
+    @include respond-to(tablet) {
+        display: block;
+    }
+}
+.wall--collapsed .wall__card--later {
+    @include respond-to(tablet) {
+        display: none;
+    }
+}
+.wall__show {
+    align-self: stretch;
+    min-height: 52px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-base);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    @include respond-to(tablet) {
+        align-self: center;
+        width: auto;
+        min-height: 54px;
+        padding-inline: var(--space-lg);
+
+        &.wall__show--phone {
+            display: none;
+        }
+    }
 }
 .wall__more {
+    margin-top: calc(var(--space-sm) - var(--space-fluid-lg));
     font-size: var(--fs-sm);
     text-align: center;
 }

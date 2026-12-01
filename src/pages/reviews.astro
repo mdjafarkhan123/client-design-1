@@ -23,6 +23,13 @@ const { rating, otherRatings = [], reviewLinks = [] } = publicSite;
 const googleUrl = rating.url;
 const askLinks = reviewLinks.filter((item) => item.url);
 const newest = [...reviews].sort((a, b) => b.date.localeCompare(a.date));
+// All reviews: staggered columns that read newest first across the top row (the newest three head the three
+// columns), so each card goes to column index % 3; on phones and tablets each card's `order` puts the list back in
+// date order. With scripts, only the first few show until "Show more reviews".
+const wallColumns = [0, 1, 2].map((column) =>
+    newest.map((review, index) => ({ review, index })).filter(({ index }) => index % 3 === column),
+);
+const wallLimit = { phone: 5, wide: 9 };
 const reviewDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 // A platform's mark: its logo from the sprite when it has one, else its first letter.
 const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, "-");
@@ -163,55 +170,83 @@ const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, 
                         </div>
                         <p class="wall__intro">{list.intro}</p>
                     </div>
-                    <ul class="wall__list">
-                        {newest.map((review) => (
-                            <li class="wall__card">
-                                <figure class="wall__figure">
-                                    <div class="wall__top">
-                                        <span class="wall__stars" role="img" aria-label={summary.ratingLabel(review.rating)}>
-                                            {Array.from({ length: 5 }, (_, index) => (
-                                                <Icon
-                                                    name="star-filled"
-                                                    src="abovethefold"
-                                                    size={16}
-                                                    className={index < review.rating ? undefined : "wall__star-off"}
-                                                />
-                                            ))}
-                                        </span>
-                                        <p class="wall__meta">
-                                            <time datetime={review.date}>{reviewDate.format(new Date(review.date))}</time>
-                                            {review.source === "Google" ? (
-                                                <Icon name="google-g" src="abovethefold" size={18} className="wall__source" />
-                                            ) : (
-                                                <span class="wall__source-name">{review.source}</span>
+                    <div id="wall-list" class="wall__list">
+                        {wallColumns.map((column) => (
+                            <ul class="wall__column" role="list">
+                                {column.map(({ review, index }) => (
+                                    <li
+                                        class:list={[
+                                            "wall__card",
+                                            { "wall__card--later-phone": index >= wallLimit.phone, "wall__card--later": index >= wallLimit.wide },
+                                        ]}
+                                        style={`--order: ${index}`}
+                                        tabindex="-1"
+                                        data-index={index}
+                                    >
+                                        <figure class="wall__figure">
+                                            <div class="wall__top">
+                                                <span class="wall__stars" role="img" aria-label={summary.ratingLabel(review.rating)}>
+                                                    {Array.from({ length: 5 }, (_, star) => (
+                                                        <Icon
+                                                            name="star-filled"
+                                                            src="abovethefold"
+                                                            size={16}
+                                                            className={star < review.rating ? undefined : "wall__star-off"}
+                                                        />
+                                                    ))}
+                                                </span>
+                                                <p class="wall__meta">
+                                                    <time datetime={review.date}>{reviewDate.format(new Date(review.date))}</time>
+                                                    {review.source === "Google" ? (
+                                                        <>
+                                                            <Icon name="google-g" src="abovethefold" size={18} className="wall__source" />
+                                                            <span class="visually-hidden">{review.source}</span>
+                                                        </>
+                                                    ) : (
+                                                        <span class="wall__source-name">{review.source}</span>
+                                                    )}
+                                                </p>
+                                            </div>
+                                            <blockquote class="wall__quote">
+                                                <p>“{review.text}”</p>
+                                            </blockquote>
+                                            {review.reply && (
+                                                <div class="wall__reply">
+                                                    <p class="wall__reply-by">{list.reply}</p>
+                                                    <p class="wall__reply-text">{review.reply}</p>
+                                                </div>
                                             )}
-                                            {review.source === "Google" && <span class="visually-hidden">{review.source}</span>}
-                                        </p>
-                                    </div>
-                                    <blockquote class="wall__quote">
-                                        <p>“{review.text}”</p>
-                                    </blockquote>
-                                    {review.reply && (
-                                        <div class="wall__reply">
-                                            <p class="wall__reply-by">{list.reply}</p>
-                                            <p class="wall__reply-text">{review.reply}</p>
-                                        </div>
-                                    )}
-                                    <figcaption class="wall__who">
-                                        <span class="wall__avatar" aria-hidden="true">
-                                            {review.name.charAt(0)}
-                                        </span>
-                                        <span class="wall__person">
-                                            <span class="wall__name">
-                                                {review.name} · {review.town}
-                                            </span>
-                                            <span class="wall__service">{review.service}</span>
-                                        </span>
-                                    </figcaption>
-                                </figure>
-                            </li>
+                                            <figcaption class="wall__who">
+                                                <span class="wall__avatar" aria-hidden="true">
+                                                    {review.name.charAt(0)}
+                                                </span>
+                                                <span class="wall__person">
+                                                    <span class="wall__name">
+                                                        {review.name} · {review.town}
+                                                    </span>
+                                                    <span class="wall__service">{review.service}</span>
+                                                </span>
+                                            </figcaption>
+                                        </figure>
+                                    </li>
+                                ))}
+                            </ul>
                         ))}
-                    </ul>
+                    </div>
+                    {newest.length > wallLimit.phone && (
+                        <button
+                            class:list={["btn btn--outline wall__show", { "wall__show--phone": newest.length <= wallLimit.wide }]}
+                            type="button"
+                            aria-controls="wall-list"
+                            aria-expanded="false"
+                            data-limit-phone={wallLimit.phone}
+                            data-limit-wide={wallLimit.wide}
+                            hidden
+                        >
+                            {list.showMore}
+                            <Icon name="chevron-down" src="abovethefold" size={18} />
+                        </button>
+                    )}
                     {googleUrl && (
                         <p class="wall__more">
                             {list.moreLead}{" "}

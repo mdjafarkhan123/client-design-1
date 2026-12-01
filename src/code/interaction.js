@@ -86,6 +86,7 @@ const SECTION_MODULES = {
     ".work": () => import("./modules/work.js"),
     ".offers": () => import("./modules/offers.js"),
     ".faq": () => import("./modules/faq.js"),
+    ".wall": () => import("./modules/wall.js"),
     ".footer": () => import("./modules/footer.js"),
 };
 

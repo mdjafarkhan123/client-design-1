@@ -2,7 +2,8 @@
  * reviews.js
  * Customer reviews: the homepage Reviews section shows them in this order, and the reviews page lists them all.
  * Every review is a real customer's words, copied from the source it names. These are placeholders until the
- * client's reviews arrive. `date` is the day it was posted (YYYY-MM-DD); `rating` is out of 5.
+ * client's reviews arrive. `date` is the day it was posted (YYYY-MM-DD); `rating` is out of 5. `reply` (optional)
+ * is the owner's public answer, shown under the review on the reviews page.
  * `services` lists the slugs (services.js) the review is about: a service page shows those reviews, or all of them
  * when fewer than three are tagged.
  * Keep all editable text in the trade's data files so .astro files stay presentation-only.
@@ -98,5 +99,36 @@ export const reviews = [
         date: "2026-10-27",
         rating: 5,
         text: "They talked us through tankless honestly — costs, savings, the lot. Install was clean and they handled the rebate forms. Endless hot water with three teenagers!",
+    },
+    {
+        name: "Robert H.",
+        town: "Springfield",
+        service: "Sewer line repair",
+        services: ["sewer-lines"],
+        source: "Google",
+        date: "2026-10-30",
+        rating: 4,
+        text: "The part for our sewer line took a day longer than planned. They called to tell us and didn't charge extra for the second visit. Work is clean and solid.",
+        reply: "Thanks, Robert. Sorry about the wait. We now keep that part on every truck, so the next fix is same-day.",
+    },
+    {
+        name: "Karen T.",
+        town: "Chatham",
+        service: "Drain cleaning",
+        services: ["drain-cleaning"],
+        source: "Google",
+        date: "2026-10-26",
+        rating: 5,
+        text: "Kitchen sink backed up the night before Thanksgiving. They came first thing, cleared it in 40 minutes and showed us how to keep it from happening again.",
+    },
+    {
+        name: "Mark & Jen D.",
+        town: "Chatham",
+        service: "Water heater replacement",
+        services: ["water-heaters"],
+        source: "Google",
+        date: "2026-09-25",
+        rating: 5,
+        text: "Got a flat price on the phone and that's exactly what we paid. The new unit was in by lunch, and they explained the warranty in plain words.",
     },
 ];
