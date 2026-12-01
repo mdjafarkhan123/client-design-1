@@ -149,3 +149,4 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · `/our-work/` sections: S2 hero → band → Featured job → All jobs (service filter) → Watch us work → final call to action? · Jafar: "approve"; filter kept · Decided: as listed, then changed below.
 - 2026-12-01 · (unasked) · Jafar: videos are the most important; videos and photos are both projects, so one section, with a better way to watch both · Decided: one Projects section right after the hero, videos first; photo cards are full before/after sliders; clicking any card opens one viewer for videos and photos.
 - 2026-12-01 · Our work desktop 1440 · Jafar: "all good" · Decided: approved.
+- 2026-12-01 · Our work phone 390 and phone viewer · Jafar: "approved" · Decided: approved.
