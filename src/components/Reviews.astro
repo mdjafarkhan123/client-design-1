@@ -72,8 +72,17 @@ const reviewMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "nu
                                         />
                                     ))}
                                 </span>
+                                <!-- The month, then the site's mark (Google's G; other sites by name), as on the reviews page. -->
                                 <p class="reviews__source">
-                                    {review.source} · <time datetime={review.date}>{reviewMonth.format(new Date(review.date))}</time>
+                                    <time datetime={review.date}>{reviewMonth.format(new Date(review.date))}</time>
+                                    {review.source === "Google" ? (
+                                        <>
+                                            <Icon name="google-g" src="abovethefold" size={18} className="reviews__source-icon" />
+                                            <span class="visually-hidden">{review.source}</span>
+                                        </>
+                                    ) : (
+                                        <span class="reviews__source-name">{review.source}</span>
+                                    )}
                                 </p>
                             </div>
                             <blockquote class="reviews__quote">
