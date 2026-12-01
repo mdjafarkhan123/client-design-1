@@ -5,16 +5,16 @@
 **Plan:** proposed 2026-11-29; homepage design approved 2026-11-30; core and page list not yet approved.
 **Stage:** Design — inner pages, from 2026-11-30
 
-**Done:** homepage, About, Reviews, the water heater service page, `/services/` and the Chatham town page designed
-at 1440 and 390 in `design.pen` (approved 2026-12-01); Our work desktop approved 2026-12-01; homepage built
-2026-11-30. No `/areas/` page (Jafar, 2026-12-01).
+**Done:** homepage, About, Reviews, Our work, the water heater service page, `/services/` and the Chatham town
+page designed at 1440 and 390 in `design.pen` (approved 2026-12-01); homepage built 2026-11-30. No `/areas/` page (Jafar, 2026-12-01).
 
 **Workflow (Jafar, 2026-12-01):** one page designed per session; nothing is built until every page is designed
 (part 13b); phone frames leave out the sticky bar. The started About build is in `git stash`
 ([note](parts/10-about.md)).
 
-**Current part:** 10 — Our work at 390 and its phone viewer ([note](parts/10-our-work.md)); then part 11, Offers &
-financing (Jafar, 2026-12-01: phone first, then the next page). Show Jafar the Offers section list before drawing it.
+**Current part:** 11 — Offers & financing, contact, thank-you. Other agents started Contact and Offers
+drafts and hold Contact and Blog (part 12) claims (2026-12-01): check the claim board and ask Jafar before taking
+Offers. Show Jafar the Offers section list before drawing it. Thank-you is unclaimed.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
 
