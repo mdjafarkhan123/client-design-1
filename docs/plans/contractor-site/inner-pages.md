@@ -10,18 +10,22 @@ they should do next (call, text, quote). Then pick the sections that answer that
 list before drawing. References guide the look only, never the sections (`DesignPreference.md`). Drop sections that
 are only nice to have.
 
-## 2. Every inner page has the same frame
+## 2. Most inner pages share one frame
 
-Header → page hero → the page's own sections → final call to action → footer. No two neighbouring sections share a
-background colour.
+Pages that sell (services, towns, about, reviews, offers…): header → page hero → the page's own sections → final
+call to action → footer. No two neighbouring sections share a background colour.
 
-**Exception, the thank-you page** (Jafar, 2026-12-01: "should looks like a real thank you page", "people does not
+A page whose kind has its own look follows that look instead, without the hero, band or final call to action; only
+the brand stays the same (Jafar, 2026-12-01, `DesignPreference.md` § General rule). Ask what that kind of page
+looks like on good websites before drawing.
+
+**Example, the thank-you page** (Jafar, 2026-12-01: "should looks like a real thank you page", "people does not
 get confused"): no page hero, band or final call to action. Header; one light green section: a big check, "Thank
 you, <first name>!", the text-back promise with their number; What happens next (3-step timeline) beside What you
 sent us (the form's fields read back, "Something wrong? Call"); a dark emergency strip with the page's only button
 (Call); a back-home link; footer. Phone: the emergency strip comes before the summary.
 
-## 3. The page hero: one design for every inner page
+## 3. The page hero: one design for every page that uses it
 
 Chosen 2026-11-30: **S2, centred**, frame "Page hero — variants (inner pages)" in `design.pen`. It is a subpage
 banner, not the homepage hero. Do not copy the homepage's tall open photo with the text low.
