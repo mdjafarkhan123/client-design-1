@@ -12,16 +12,17 @@ in data has its page; Jafar approves each page (desktop first)
 - [x] About built and approved 2026-12-01 (`e05d3b7`); shared PageHero, WhyUs, Reviews, CallToAction
 - [x] Services, HowItWorks, OurWork, Offers, ServiceAreas, Faq made components (Jafar: "Yes, all six"),
   homepage unchanged (`4ab8d6a`); copy in `sections.js`, styles in `sections.scss`
-- [ ] Service page and `/services/` ([note](8-service-page.md)), then town, reviews, our work, contact, offers,
-  thank-you, blog list and post, legal, 404, form states
+- [x] Service page `/services/<slug>/` built and checked against its design at 1440 and 390, 2026-12-01
+  (`ed88a64`, `0e4206f`, `6a51254`); waiting for Jafar's approval
+- [ ] `/services/` ([note](8-service-page.md)), then town, reviews, our work, contact, offers, thank-you, blog list
+  and post, legal, 404, form states
 
 ## Next
 
-Build the service page (`/services/<slug>/`, one per service in `services.js`) and `/services/`. First give the new
-components the per-page options they lack: a colour variant (light green or white), Services marking the page's
-own service "You're here" (not a link), Reviews, OurWork and Faq filtered by service. Add the F2 one-row variant of
-`QuoteForm`. Each page gets its own `src/styles/pages/<page>/critical.css` (first screen only, 14 KB gzipped
-budget) and `<page>.scss`.
+1. Ask Jafar to approve the service page, desktop then phone, with the three questions in
+   [the service note](8-service-page.md).
+2. Then build `/services/` (`Y5Cgt3` 1440, `k1YCL` 390). Ask before making the All services cards or the prices
+   section a component.
 
 ## Rules for this part
 
@@ -30,6 +31,12 @@ budget) and `<page>.scss`.
   `magick`). Export `design.pen` frames as `html-css` to read exact sizes.
 - Ask Jafar before a new component: the blog post's Related guides needs the homepage Tips section as one.
 - Show Jafar each built page at desktop; he approves before the next.
+- **Check every build against its design before showing it (Jafar, 2026-12-01).** Export each top-level section
+  of the desktop and phone frames on its own (`Export([id], "png", dir, {scale: 1})`; a whole frame is shrunk to
+  fit 8192 px), screenshot the page at 1440 and 390, measure section tops and heights in the browser, and put
+  design and build side by side section by section. Read exact sizes, gaps, fills and borders from the design
+  (`Get` with `resolveVariables`) wherever they differ; fix, rerun, and only then report. Colour variants of
+  shared components count (the white How it works cards were missed once).
 
 ## Notes
 
