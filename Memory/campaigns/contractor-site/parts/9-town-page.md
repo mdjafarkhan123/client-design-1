@@ -1,39 +1,42 @@
 # 9 — Town page
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
-`site-pages.md` (§ Town page, the no-`/areas/` line under Menus)
-**Stage:** Design done 2026-12-01 (`/areas/` dropped by Jafar); build waits for 13b
-**Code:** `main`
-**Done when:** built in 13b with both builds passing; every town in `areas.js` has its page
-**Read next:** `design.pen` frames "Town — desktop 1440 · v1 (Chatham)" (`aRclp`), "Town — mobile 390 · v1
-(Chatham)" (`GrOyF`); homepage Service areas (`ObHcB`, phone `TX4Cg`)
+`site-pages.md` (§ Town page, the no-`/areas/` line under Menus), [13b note](13b-build.md) § Rules
+**Stage:** Building in 13b, from 2026-12-01: built, not yet checked against the design
+**Code:** `main`, `bc9faa1`
+**Done when:** checked against `aRclp` (1440) and `GrOyF` (390) section by section; both builds pass; Jafar
+approves at desktop; every town in `areas.js` has its page
+**Read next:** `src/pages/areas/[slug].astro`, `src/styles/pages/town/town.scss`, `trades/plumbing/data/town-page.js`
 
 ## Steps
 
-- [x] Town page (Chatham) approved at 1440 and 390, 2026-12-01
-- [x] No `/areas/` page (Jafar, 2026-12-01); breadcrumbs Home › Plumber in Chatham in both frames
-- [ ] Build in 13b
+- [x] Designed and approved at 1440 and 390, 2026-12-01; no `/areas/` page (Jafar)
+- [x] Built `/areas/<town>/` for all 12 towns (`bc9faa1`); `npm run build` passes
+- [ ] Run `npm run build:demos`; check the page's inline CSS stays under 14 KB gzipped
+- [ ] Check against the design at 1440 and 390, section by section, and fix differences
+- [ ] Show Jafar at desktop; on approval mark 9 done and release claim `3fdb6fc4a7bb` (owner `town-page`)
 
 ## Next
 
-Nothing until 13b; then build from the two frames above.
+Screenshot Jafar's port 4321 `/areas/chatham/` at 1440 and 390 (13b Rules) beside the exported design sections
+(`Export` each child of `aRclp` and `GrOyF`). Look hardest at: the new local section (`Ao5qX`, phone
+`kQLho`: photo 560×640, plumber card from the photo's middle to 40px past its edge, 38px above its foot; phone card
+overlaps the photo by 64px), Services white on desktop and light green on phones (`tint-phone`), the "You're here"
+tag and map label in Nearby towns (`HJHdy`, `oHC8d`), and the hero band and form live line.
 
-## Notes for the build
+## Notes
 
-- New data per town in `areas.js`: the town's own text, neighbourhoods, ZIP codes, drive time, trip fee line, what
-  we fix most, its plumber (name, photo, line), band facts (review count, jobs done), FAQ ids. Reviews and jobs get
-  a town tag. Reviews section falls back to all reviews when the town has fewer than 3; Our work hides when none.
-- The town's own text is required: pages differing only in the name read to Google as doorway pages.
-- Nearby towns: the current town gets the "You're here" tag (primary text, not a link) and a primary map label;
-  the phone map shows the office pin plus the current town's pin.
-- Services on the town page is the homepage section (white on desktop, light green on phone), not the service
-  page's "You're here" variant.
-- No `/areas/` page: in `site.js` the Areas item's `href` and the footer's "All areas" go to `/#service-areas`;
-  the Header's `currentOf` must still mark Areas on `/areas/<town>/` (match by path prefix `/areas/`, not href).
-  Breadcrumbs: Home › Plumber in <town>, so the BreadcrumbList has two items.
-- Ask Jafar before making the local section a component.
-- Photos: `design-images/town-0.png` (street hero), `town-1.png` (local plumber).
-- Placeholder facts for the client: 41 Chatham reviews; 25 min; 140+ jobs; "2 plumbers near Chatham today"; Dave
-  Miller (lives in Chatham, 9 years); no extra trip fee; neighbourhoods Chatham Village, Lake Victoria,
-  Breckenridge, Walnut Hills, Elm Haven; ZIP 62629; "new builds south of Route 4"; hard water and 1970s galvanized
-  pipes; reviews by Karen T., Mark & Jen D., Tom B.; the Chatham FAQ questions.
+- How it is built: each town's facts and own text are its `page` in `areas.js` (`driveMinutes`, `jobs`,
+  `reviewCount`, `nearby`, `text`, `neighbourhoods`, `zips`, `tripFee`/`tripFeeTitle`, `fixMost`, `plumber`,
+  optional `questions`, `photo`); words built from them are in `town-page.js`. Reviews match by `town` name
+  (all reviews when fewer than 3); jobs by `towns` slugs in `work.js`; Our work is hidden when the town has none.
+- Shared changes: `Reviews town`, `OurWork town`, `ServiceAreas current` + `copy`, `QuoteForm availability`,
+  `Services variant="tint-phone"` (light green below 992px). Menu Areas goes to `/#service-areas` with
+  `section: "/areas/"` so Header still marks it current.
+- New tokens `--shadow-lg`, `--shadow-md` in `critical.css` (code only: `design.pen` variables cannot hold
+  shadows). New sprite icon `receipt`.
+- Decisions to confirm with Jafar: Dave Miller's line reads "9 years with us" (design: "with Acme"), so the
+  text survives a rename; other towns' plumbers are the About team with their photos; the map label reads
+  "Chatham · You're here".
+- Placeholder facts for the client: every town's text, drive time, jobs, review count, ZIPs, neighbourhoods,
+  plumber; Petersburg's $35 trip fee; Chatham's 7 questions.
