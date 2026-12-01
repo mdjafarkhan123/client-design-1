@@ -15,12 +15,10 @@ Draw every subpage in Pencil first, as a whole page, before any code.
     - finished with a thin band in the brand colour showing a few key facts or the rating;
     - clean: no more than two small badges, and none is fine.
 
-   Design this hero once. Every subpage uses it, so check it still works with a long title, with no photo, and with a quote form for service pages.
+    Design this hero once. Every subpage uses it, so check it still works with a long title, with no photo, and with a quote form for service pages.
 
 4. **Keep the look the same as the homepage.** Same fonts, colours, buttons and spacing, so it feels like one website. Two sections next to each other never share a background colour.
 
-5. **Think about the phone from the start.** On a phone the first screen should show the title, a short line, the call button and the start of the next section. Avoid things that break on a small screen: rows of three or more badges, wide grids, buttons side by side.
+5. **Show me, then finish.** Draw the full desktop page and show it to me. Fix what I say, then draw the phone version. If you make up any facts (names, years, licence numbers), list them so the client can confirm them.
 
-6. **Show me, then finish.** Draw the full desktop page and show it to me. Fix what I say, then draw the phone version. If you make up any facts (names, years, licence numbers), list them so the client can confirm them.
-
-7. **One page per session, all pages before code.** Design one page in a session. Build nothing until every page is designed.
+6. **One page per session, all pages before code.** Design one page in a session. Build nothing until every page is designed.

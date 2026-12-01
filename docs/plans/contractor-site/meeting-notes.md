@@ -99,3 +99,13 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
   supposed to design all the pages and once all pages desgin doen then develop.. each session single page design..
   that should be the workflow" · Decided: one page designed per session; building starts only once every page is
   designed. The started About build was set aside in `git stash` ("About page build, paused 2026-12-01").
+- 2026-12-01 · (unasked) · Jafar: "a design may works good in desktop, but that doesn't work good in phone. So
+  phone has to have its own design" · Decided: written as the rule for every page in `DesignPreference.md`, short
+  and general ("agent is intelligent").
+- 2026-12-01 · (unasked) · Jafar, on reuse: use an existing section and only its colour variant when neighbours
+  need it · Decided: service page rebuilt from homepage sections (Why choose us as Signs, Our work, Offers,
+  Services) with colour changes only; Jafar: "go ahead with the reuse fix".
+- 2026-12-01 · Why remove the price section? · Jafar: "put it back that way" · Decided: service pages keep their
+  own "Repair or replace + prices" section (what's included and "from" prices are what only they need); the
+  homepage's "no separate pricing section" applies to the homepage only.
+- 2026-12-01 · Service page desktop · Jafar: "everything looks good" · Decided: desktop 1440 approved.
