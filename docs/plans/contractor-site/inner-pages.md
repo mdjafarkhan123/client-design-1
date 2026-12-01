@@ -45,6 +45,9 @@ new section only for what that page alone needs. Ask Jafar before creating any n
 Two pills or chips in a row at most; 4-column grids become 2 × 2 or a swipe row; buttons go full width; check what
 the first phone screen shows.
 
+Phone frames leave out the phone sticky bar (Call · Free quote): it hides the design under it, and every built
+page has it anyway (Jafar, 2026-12-01).
+
 ## 6. Hand it over
 
 Draw the whole page at 1440, show Jafar the page, apply his comments, then draw 390. List every invented fact

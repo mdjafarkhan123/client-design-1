@@ -132,3 +132,7 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · "Multi-location": towns, office branches, or both? · Jafar: "Towns as pins" · Decided: one office,
   each served town a pin.
 - 2026-12-01 · Town page desktop (Chatham) · Jafar: "approved" · Decided: desktop 1440 approved.
+- 2026-12-01 · Town page phone 390 · Jafar: "I approved" · Decided: phone 390 approved.
+- 2026-12-01 · (unasked) · Jafar deleted the phone sticky bar from the town phone frame: it "was blocking" the design
+  behind it, and "we already know it will exist, so in the design we do not need to show that" · Decided: phone
+  designs leave the sticky bar out; every built page still has it.
