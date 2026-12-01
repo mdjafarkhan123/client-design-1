@@ -15,6 +15,12 @@ are only nice to have.
 Header → page hero → the page's own sections → final call to action → footer. No two neighbouring sections share a
 background colour.
 
+**Exception, the thank-you page** (Jafar, 2026-12-01: "should looks like a real thank you page", "people does not
+get confused"): no page hero, band or final call to action. Header; one light green section: a big check, "Thank
+you, <first name>!", the text-back promise with their number; What happens next (3-step timeline) beside What you
+sent us (the form's fields read back, "Something wrong? Call"); a dark emergency strip with the page's only button
+(Call); a back-home link; footer. Phone: the emergency strip comes before the summary.
+
 ## 3. The page hero: one design for every inner page
 
 Chosen 2026-11-30: **S2, centred**, frame "Page hero — variants (inner pages)" in `design.pen`. It is a subpage
@@ -27,7 +33,7 @@ banner, not the homepage hero. Do not copy the homepage's tall open photo with t
   hero; never more than two anywhere.
 - Phone: breadcrumbs, H1 on two lines, lead, a full-width Call button, the band as 2 × 2, and the start of the next
   section, all on the first screen.
-- Per page, not a new design: no photo (legal, thank-you) gives a solid dark banner; service and town pages add the
+- Per page, not a new design: no photo (legal) gives a solid dark banner; service and town pages add the
   quote form; a long title (blog post) wraps to two lines. All three drawn 2026-11-30 under "S2 — does it hold on
   every page?". Service and town pages use **F2** (Jafar, 2026-11-30): the centred hero
   grows to 540 and holds the quote form as one row (service pre-filled, when as a dropdown, name, phone, ZIP code,

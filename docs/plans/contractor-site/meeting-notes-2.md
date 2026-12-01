@@ -23,3 +23,11 @@ The plan is the agreement; agents that design or build read the plan, not these 
 - 2026-12-01 · On phones the offer box cuts the offer off with "…": keep it, or show the whole offer? · Jafar:
   "fix" · Decided: on phones the chosen offer shows on two lines (amount, then title).
 - 2026-12-01 · Offers phone 390 · Jafar: "approved" · Decided: approved.
+- 2026-12-01 · Thank-you sections: subpage hero, What happens next (How it works), Reviews, final call to action? ·
+  Jafar: "Yes, draw it" · Decided: drawn at 1440.
+- 2026-12-01 · (unasked) · Jafar: "delete what not needed" · Decided: Reviews and the final call to action removed.
+- 2026-12-01 · (unasked) · Jafar: "thank you page shouldn't look any other typical page. It should looks like a real
+  thank you page"; "people does not get confused" · Decided: its own confirmation layout, one button (Call).
+- 2026-12-01 · Thank-you desktop 1440 · Jafar: "looks good" · Decided: approved.
+- 2026-12-01 · Thank-you phone 390 · Jafar: "approved" · Decided: approved; Contact and Blog frames given the
+  footer fix and platform logos ("if you still see issue fix").

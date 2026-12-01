@@ -17,7 +17,7 @@ Each page is one design for every trade. Pages listed in a data file (services, 
 | Offers & financing | `/offers/` | Approved 2026-12-01: S2 hero and band; Current offers (new, white: a ticket per coupon with amount, end date, terms, Claim offer, Call to claim; stacked on phones); Claim your offer (light green: quote form with the offer chosen, three steps; phone: form first, offer on two lines); Financing explained (new, white: steps, Check my rate, monthly examples); FAQ; final call to action. |
 | Blog | `/blog/` and `/blog/<post>/` | List approved 2026-12-01: S2 hero, band; Guides (new, white: category chips as links, latest guide large, 6 cards, page numbers; phone: chips swipe, latest guide boxed, posts as compact rows); final call to action. No banner inside the list. Post page: author, date, table of contents, a call to action box in the text, related posts. |
 | Contact | `/contact/` | Approved 2026-12-01: S2 hero and band; Contact (new, white): message form beside the ways to reach us (emergency line, text, email, office and hours); Service areas; FAQ; final call to action. Phone: ways first, then the form. |
-| Thank you | `/thank-you/` | Shown after a form: what happens next and when, call now for emergencies. Kept out of Google. |
+| Thank you | `/thank-you/` | Approved 2026-12-01 at 1440 and 390; kept out of Google. Its own layout, not the inner-page frame: see [inner-pages.md](inner-pages.md) § 2. |
 | Legal | `/privacy/`, `/terms/`, `/accessibility/` | Plain text pages from data. |
 | Not found | any wrong address | Reads as a 404 at a glance; links home, to services, and to call. |
 
