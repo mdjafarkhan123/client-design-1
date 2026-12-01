@@ -156859,6 +156859,3340 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "hlNDe",
+      "x": 35640,
+      "y": 0,
+      "name": "Blog post — mobile 390 · v1 (Tank or tankless)",
+      "theme": {
+        "device": "mobile"
+      },
+      "clip": true,
+      "width": 390,
+      "fill": "$color-white",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "PqeII",
+          "name": "Announcement bar",
+          "width": "fill_container",
+          "height": 38,
+          "fill": "#0C1F24",
+          "gap": "$space-2xsm",
+          "padding": [
+            0,
+            "$space-sm"
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "WTF4V",
+              "name": "Live dot",
+              "fill": "$color-accent",
+              "width": 7,
+              "height": 7
+            },
+            {
+              "type": "text",
+              "id": "qPjt1",
+              "name": "Text",
+              "fill": "$color-white",
+              "content": "24/7 emergency · at your door in ~60 min",
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-2xsm",
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "t21Or",
+          "name": "Header",
+          "width": "fill_container",
+          "height": 64,
+          "fill": "$color-white",
+          "gap": "$space-xsm",
+          "padding": [
+            0,
+            "$space-sm"
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "ry27H",
+              "name": "Brand",
+              "gap": "$space-xsm",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zLUcK",
+                  "name": "Logo mark",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "$color-primary",
+                  "cornerRadius": "$round-md",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "YIiFS",
+                      "name": "Mark icon",
+                      "width": 24,
+                      "height": 24,
+                      "icon": "droplets",
+                      "library": "lucide",
+                      "fill": "$color-white"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o6jlT",
+                  "name": "Brand name",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cnT3u",
+                      "name": "Wordmark",
+                      "fill": "$color-heading-dark",
+                      "content": "Acme",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "700",
+                      "letterSpacing": -0.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "qoU97",
+                      "name": "Subtitle",
+                      "fill": "$color-text-dark",
+                      "content": "Plumbing & Drain",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fCde4",
+              "name": "Spacer",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "dB5A0",
+              "name": "Call icon button",
+              "width": 44,
+              "height": 44,
+              "fill": "$color-tint",
+              "cornerRadius": "$round-pill",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "Aoxn9",
+                  "name": "Icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "phone",
+                  "library": "lucide",
+                  "fill": "$color-primary"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "V2Hqt",
+              "name": "Menu button",
+              "width": 44,
+              "height": 44,
+              "cornerRadius": "$round-pill",
+              "stroke": "#0C1F2426",
+              "strokeWidth": 1.5,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "zWQhE",
+                  "name": "Icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "menu",
+                  "library": "lucide",
+                  "fill": "$color-heading-dark"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N3tneF",
+          "name": "Subpage hero",
+          "width": "fill_container",
+          "fill": [
+            {
+              "type": "image",
+              "enabled": true,
+              "url": "design-images/generated-3.png",
+              "mode": "cover",
+              "transform": [
+                1.6,
+                0,
+                0,
+                1,
+                -0.35,
+                0
+              ]
+            },
+            "#0C1F24C2"
+          ],
+          "layout": "vertical",
+          "gap": "$space-md",
+          "padding": [
+            36,
+            "$space-md"
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "RVyfF",
+              "name": "Breadcrumbs",
+              "fill": "#FFFFFF14",
+              "cornerRadius": "$round-pill",
+              "stroke": "#FFFFFF26",
+              "strokeWidth": 1,
+              "gap": "$space-2xsm",
+              "padding": [
+                6,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "ZaqRL",
+                  "name": "Home icon",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "house",
+                  "library": "lucide",
+                  "fill": "#FFFFFFB3"
+                },
+                {
+                  "type": "text",
+                  "id": "Usaj5",
+                  "name": "Home",
+                  "fill": "#FFFFFFB3",
+                  "content": "Home",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-3xsm",
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "icon",
+                  "id": "PqQ72",
+                  "name": "Sep",
+                  "width": 12,
+                  "height": 12,
+                  "icon": "chevron-right",
+                  "library": "lucide",
+                  "fill": "#FFFFFF80"
+                },
+                {
+                  "type": "text",
+                  "id": "XSWSn",
+                  "name": "Blog",
+                  "fill": "#FFFFFFB3",
+                  "content": "Blog",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-3xsm",
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "icon",
+                  "id": "StF4u",
+                  "name": "Sep",
+                  "width": 12,
+                  "height": 12,
+                  "icon": "chevron-right",
+                  "library": "lucide",
+                  "fill": "#FFFFFF80"
+                },
+                {
+                  "type": "text",
+                  "id": "KGrMj",
+                  "name": "Current",
+                  "fill": "$color-white",
+                  "content": "Tank or tankless",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-3xsm",
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lzSh4",
+              "name": "H1",
+              "width": "fill_container",
+              "layout": "vertical",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "xgA4k",
+                  "name": "H1 line 1",
+                  "fill": "$color-white",
+                  "content": "Tank or tankless:",
+                  "lineHeight": 1.06,
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-fluid-lg",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.8
+                },
+                {
+                  "type": "text",
+                  "id": "goTio",
+                  "name": "H1 line 2",
+                  "fill": "$color-white",
+                  "content": "which water heater",
+                  "lineHeight": 1.06,
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-fluid-lg",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.8
+                },
+                {
+                  "type": "frame",
+                  "id": "YCoso",
+                  "name": "H1 line 3",
+                  "gap": 10,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "S8FdEa",
+                      "name": "H1 text",
+                      "fill": "$color-white",
+                      "content": "fits your",
+                      "lineHeight": 1.06,
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-fluid-lg",
+                      "fontWeight": "600",
+                      "letterSpacing": -0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "qag0n",
+                      "name": "H1 accent",
+                      "fill": "$color-tertiary-light",
+                      "content": "home?",
+                      "lineHeight": 1.06,
+                      "fontFamily": "$font-accent",
+                      "fontSize": "$fs-accent-lg",
+                      "fontWeight": "normal",
+                      "letterSpacing": -0.8,
+                      "fontStyle": "italic"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Jhfzx",
+              "name": "Lead",
+              "fill": "#E3ECEC",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "What each costs to buy and run, how long it lasts, and how we choose.",
+              "lineHeight": 1.55,
+              "textAlign": "center",
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-base",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "bAXXd",
+              "name": "Call button",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$color-white",
+              "cornerRadius": "$round-pill",
+              "gap": "$space-xsm",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "s3W0IZ",
+                  "name": "Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "phone",
+                  "library": "lucide",
+                  "fill": "$color-primary"
+                },
+                {
+                  "type": "text",
+                  "id": "GqKzB",
+                  "name": "Label",
+                  "fill": "$color-heading-dark",
+                  "content": "Call (555) 010-0000",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-base",
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "uMa9m",
+          "name": "Green band (2 × 2)",
+          "width": "fill_container",
+          "fill": "$color-primary",
+          "layout": "vertical",
+          "gap": "$space-xsm",
+          "padding": [
+            "$space-sm",
+            "$space-md"
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "n691i",
+              "name": "Row",
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "O3UOU",
+                  "name": "Fact",
+                  "width": "fill_container",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SbwGD",
+                      "name": "Avatar",
+                      "width": 24,
+                      "height": 24,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "design-images/generated-10.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": "$round-pill",
+                      "stroke": "#FFFFFF59",
+                      "strokeWidth": 1.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "f8y9zS",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "Mike Reyes",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ICIYT",
+                      "x": 128,
+                      "y": 4,
+                      "name": "Label",
+                      "enabled": false,
+                      "fill": "#FFFFFFCC",
+                      "content": "master plumber",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TKd7M",
+                  "name": "Fact",
+                  "width": "fill_container",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ql4Ci",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "8 min",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "C6HhW",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "read",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CUNre",
+              "name": "Row",
+              "width": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "M2E7lq",
+                  "name": "Fact",
+                  "width": "fill_container",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "VyC7O",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "Nov 24",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eCu6E",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "updated 2026",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WFH38",
+                  "name": "Fact",
+                  "width": "fill_container",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "o66lJr",
+                      "name": "Check icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "badge-check",
+                      "library": "lucide",
+                      "fill": "$color-tertiary-light"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z9Aw3",
+                      "name": "Value",
+                      "fill": "$color-white",
+                      "content": "Plumber",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tUA1V",
+                      "name": "Label",
+                      "fill": "#FFFFFFCC",
+                      "content": "checked",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cHbkO",
+          "name": "Article (phone · white · contents folded at the top)",
+          "width": "fill_container",
+          "fill": "$color-white",
+          "layout": "vertical",
+          "gap": "$space-md",
+          "padding": [
+            "$space-fluid-2xl",
+            "$gutter"
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "SOZtu",
+              "name": "On this page (closed · tap to open the list)",
+              "width": "fill_container",
+              "height": 52,
+              "cornerRadius": "$round-md",
+              "stroke": "$color-border",
+              "strokeWidth": 1,
+              "gap": "$space-xsm",
+              "padding": [
+                0,
+                "$space-md"
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "t7yyb",
+                  "name": "Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "list",
+                  "library": "lucide",
+                  "fill": "$color-primary"
+                },
+                {
+                  "type": "text",
+                  "id": "XU5vh",
+                  "name": "Label",
+                  "fill": "$color-heading-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "On this page",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "k6fEdT",
+                  "name": "Count",
+                  "fill": "$color-text-dark",
+                  "content": "5 parts",
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-2xsm",
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "icon",
+                  "id": "oyT0A",
+                  "name": "Chevron",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "chevron-down",
+                  "library": "lucide",
+                  "fill": "$color-heading-dark"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "I46etS",
+              "name": "Intro",
+              "fill": "$color-heading-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Most homes we visit could use either type. The right one depends on how much hot water you use at once, how long you plan to stay, and what your home already has for gas, power and venting.",
+              "lineHeight": 1.65,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-md",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "cEVrl",
+              "name": "Short answer box",
+              "width": "fill_container",
+              "fill": "$color-tint",
+              "cornerRadius": "$round-lg",
+              "layout": "vertical",
+              "gap": "$space-xsm",
+              "padding": "$space-md",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CsdzJ",
+                  "name": "Label",
+                  "gap": "$space-2xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "CksPt",
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "zap",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ED0l0",
+                      "name": "Text",
+                      "fill": "$color-primary",
+                      "content": "The short answer",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "v8is9K",
+                  "name": "Text",
+                  "fill": "$color-heading-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Pick a tank if you want the lowest price today and your household uses hot water in short bursts. Pick tankless if you plan to stay ten years or more, want hot water that never runs out, and have the gas line or electric panel to power it.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-base",
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YZ0KE",
+              "name": "H2 wrap",
+              "width": "fill_container",
+              "padding": [
+                "$space-md",
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "o14XF",
+                  "name": "H2",
+                  "fill": "$color-heading-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "How each one heats water",
+                  "lineHeight": 1.15,
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-fluid-md",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "JuQCZ",
+              "name": "Paragraph",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "A tank heater keeps 40 to 80 gallons hot all day, ready for the next shower. When the tank empties, you wait about an hour for it to heat again. A tankless heater warms water only as it flows through, so it never runs out, but it can only heat so much at once.",
+              "lineHeight": 1.7,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-base",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "yNu9O",
+              "name": "Photos (stacked)",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$space-md",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Y4GJY",
+                  "name": "Photo",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$space-2xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "B2gaZ4",
+                      "name": "Image",
+                      "width": "fill_container",
+                      "height": 220,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "design-images/service-0.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": "$round-lg"
+                    },
+                    {
+                      "type": "text",
+                      "id": "l0zCDp",
+                      "name": "Caption",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Tank: stands on the floor, about five feet tall.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZiRdc",
+                  "name": "Photo",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$space-2xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "yLmbN",
+                      "name": "Image",
+                      "width": "fill_container",
+                      "height": 220,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "design-images/generated-11.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": "$round-lg"
+                    },
+                    {
+                      "type": "text",
+                      "id": "mrhTY",
+                      "name": "Caption",
+                      "fill": "$color-text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Tankless: hangs on the wall, about the size of a suitcase.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IBDKF",
+              "name": "H2 wrap",
+              "width": "fill_container",
+              "padding": [
+                "$space-md",
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "brl0l",
+                  "name": "H2",
+                  "fill": "$color-heading-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "What each costs to buy and run",
+                  "lineHeight": 1.15,
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-fluid-md",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "t6c7O",
+              "name": "Paragraph",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Tankless costs more to put in, mostly because it often needs a bigger gas line or a new vent. It then costs less to run and lasts about twice as long.",
+              "lineHeight": 1.7,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-base",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "dW2Q0",
+              "name": "Compare table (phone · row name above its two values)",
+              "clip": true,
+              "width": "fill_container",
+              "cornerRadius": "$round-lg",
+              "stroke": "$color-border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Q3jNM",
+                  "name": "Head row",
+                  "width": "fill_container",
+                  "fill": "$color-dark",
+                  "gap": "$space-md",
+                  "padding": [
+                    12,
+                    "$space-md"
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Bv1lB",
+                      "name": "Cell",
+                      "fill": "$color-white",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Tank",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PUNod",
+                      "name": "Cell",
+                      "fill": "$color-white",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Tankless",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AC6Wc",
+                  "name": "Row Installed price",
+                  "width": "fill_container",
+                  "fill": "$color-white",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    12,
+                    "$space-md"
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "B0zpJ",
+                      "name": "Label",
+                      "fill": "$color-primary",
+                      "content": "Installed price",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YI5Ei",
+                      "name": "Values",
+                      "width": "fill_container",
+                      "gap": "$space-md",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BSJsd",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "$1,400 – $2,600",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mg4xO",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "$3,200 – $5,500",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QAzpz",
+                  "name": "Row Lasts",
+                  "width": "fill_container",
+                  "fill": "$color-background",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    12,
+                    "$space-md"
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SjJD7",
+                      "name": "Label",
+                      "fill": "$color-primary",
+                      "content": "Lasts",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qwrqd",
+                      "name": "Values",
+                      "width": "fill_container",
+                      "gap": "$space-md",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "nhOGD",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "8 – 12 years",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TDHIh",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "18 – 20 years",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e5sT9n",
+                  "name": "Row Hot water",
+                  "width": "fill_container",
+                  "fill": "$color-white",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    12,
+                    "$space-md"
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Mj3E6",
+                      "name": "Label",
+                      "fill": "$color-primary",
+                      "content": "Hot water",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n1eMMf",
+                      "name": "Values",
+                      "width": "fill_container",
+                      "gap": "$space-md",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kEiEL",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Runs out after 40 – 80 gallons",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "SZh68",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Never runs out",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UweYn",
+                  "name": "Row Running cost",
+                  "width": "fill_container",
+                  "fill": "$color-background",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    12,
+                    "$space-md"
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "d2khza",
+                      "name": "Label",
+                      "fill": "$color-primary",
+                      "content": "Running cost",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QIVKW",
+                      "name": "Values",
+                      "width": "fill_container",
+                      "gap": "$space-md",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oxQl9",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Higher: keeps water hot all day",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iGcpU",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "About 20% lower",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dkz0i",
+                  "name": "Row Space",
+                  "width": "fill_container",
+                  "fill": "$color-white",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    12,
+                    "$space-md"
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ysCAI",
+                      "name": "Label",
+                      "fill": "$color-primary",
+                      "content": "Space",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kPpxU",
+                      "name": "Values",
+                      "width": "fill_container",
+                      "gap": "$space-md",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HXxaQ",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Floor, about 5 ft tall",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZHBBP",
+                          "name": "Cell",
+                          "fill": "$color-heading-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Wall, suitcase size",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "p3GOz3",
+              "name": "Table note",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Typical installed prices in our area in 2026. Your home decides the real price, and we give it to you in writing before any work starts.",
+              "lineHeight": 1.55,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-2xsm",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "KQLfg",
+              "name": "Call to action box (in the text · stacked)",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "$color-dark",
+              "cornerRadius": "$round-lg",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pyc4J",
+                  "name": "Photo",
+                  "width": "fill_container",
+                  "height": 170,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "design-images/generated-26.png",
+                    "mode": "cover"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "cJgPH",
+                  "name": "Text",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$space-sm",
+                  "padding": "$space-lg",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BNZWS",
+                      "name": "Label",
+                      "gap": "$space-2xsm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "HGgmI",
+                          "name": "Live dot",
+                          "fill": "$color-tertiary-light",
+                          "width": 8,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "nmXg4",
+                          "name": "Text",
+                          "fill": "$color-tertiary-light",
+                          "content": "Same-day visits, 7 days a week",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-3xsm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "SxAFe",
+                      "name": "Title",
+                      "fill": "$color-white",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Water heater acting up? We can check it today.",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-lg",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "zlqR2",
+                      "name": "Text",
+                      "fill": "$color-text-white",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "A licensed plumber at your door and a written price before we touch anything.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gKZpw",
+                      "name": "Buttons",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": "$space-xsm",
+                      "padding": [
+                        "$space-2xsm",
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "N7BIsQ",
+                          "name": "Call button",
+                          "width": "fill_container",
+                          "height": 50,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "gap": "$space-xsm",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "i1dcUJ",
+                              "name": "Icon",
+                              "width": 17,
+                              "height": 17,
+                              "icon": "phone",
+                              "library": "lucide",
+                              "fill": "$color-primary"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Umn61",
+                              "name": "Label",
+                              "fill": "$color-heading-dark",
+                              "content": "Call (555) 010-0000",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-sm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pLQY7",
+                          "name": "Quote button",
+                          "width": "fill_container",
+                          "height": 50,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "gap": "$space-xsm",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "E2A99j",
+                              "name": "Label",
+                              "fill": "$color-white",
+                              "content": "Get a free quote",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-sm",
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "pH0DV",
+                              "name": "Arrow",
+                              "width": 17,
+                              "height": 17,
+                              "icon": "arrow-right",
+                              "library": "lucide",
+                              "fill": "$color-white"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "I8CpT",
+              "name": "H2 wrap",
+              "width": "fill_container",
+              "padding": [
+                "$space-md",
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "AAgbF",
+                  "name": "H2",
+                  "fill": "$color-heading-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Which one fits your home",
+                  "lineHeight": 1.15,
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-fluid-md",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Udq96",
+              "name": "Paragraph",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Before we recommend one, we ask how many people shower in the morning, where the heater would go, and how long you plan to live there.",
+              "lineHeight": 1.7,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-base",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "c4cyoY",
+              "name": "List",
+              "width": "fill_container",
+              "cornerRadius": "$round-lg",
+              "stroke": "$color-border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": "$space-xsm",
+              "padding": "$space-md",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "IBvXc",
+                  "name": "Title",
+                  "fill": "$color-heading-dark",
+                  "content": "A tank fits if…",
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-md",
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "MNnB7",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "aJPWJ",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BtHFq",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "You want the lowest price today",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SMsiS",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "b61r7P",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "WGar1",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "One or two showers run at a time",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "c7pTA",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "PN4Tc",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yOf3a",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "You may move in the next few years",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qqhk5",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "XTw5I",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ac4Xm",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Your gas line is small or old",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "x0oKw",
+              "name": "List",
+              "width": "fill_container",
+              "cornerRadius": "$round-lg",
+              "stroke": "$color-border",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": "$space-xsm",
+              "padding": "$space-md",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "afboE",
+                  "name": "Title",
+                  "fill": "$color-heading-dark",
+                  "content": "Tankless fits if…",
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-md",
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "V7qVax",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "XW6jE",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SwYCL",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "You plan to stay ten years or more",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vugev",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "y1K6L",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "u8tD78",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Long showers or a big tub matter",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "biAtk",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "A40O7I",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "PN9b1",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Space is tight: closet or small basement",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LBtpo",
+                  "name": "Item",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "yzp4P",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "circle-check",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ebdbg",
+                      "name": "Text",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "You want lower bills over time",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yqeSP",
+              "name": "Tip box",
+              "width": "fill_container",
+              "fill": "$color-background",
+              "cornerRadius": "$round-lg",
+              "stroke": "$color-primary",
+              "strokeWidth": {
+                "left": 4
+              },
+              "layout": "vertical",
+              "gap": "$space-2xsm",
+              "padding": "$space-md",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Z696E",
+                  "name": "Label",
+                  "gap": "$space-2xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "QQvKU",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "lightbulb",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "aMrN9",
+                      "name": "Title",
+                      "fill": "$color-primary",
+                      "content": "Plumber's tip",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "sXz6M",
+                  "name": "Text",
+                  "fill": "$color-heading-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Find the label on your heater. On most brands, the first four digits of the serial number show the month and year it was made. Past ten years? Plan the swap now, before it leaks.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Nb9hL",
+              "name": "H2 wrap",
+              "width": "fill_container",
+              "padding": [
+                "$space-md",
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "R2ziwN",
+                  "name": "H2",
+                  "fill": "$color-heading-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "When to replace the one you have",
+                  "lineHeight": 1.15,
+                  "fontFamily": "$font-heading",
+                  "fontSize": "$fs-fluid-md",
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "goEiN",
+              "name": "Paragraph",
+              "fill": "$color-text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Rusty water, a rumbling tank, water around the base or a heater past its tenth year are signs it is time. A leaking tank cannot be repaired. Most other faults, like a bad thermostat or a worn element, can be fixed for far less than a new heater, and we will tell you which one you have.",
+              "lineHeight": 1.7,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-base",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "j2sWP",
+              "name": "Author box",
+              "width": "fill_container",
+              "stroke": "$color-border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "layout": "vertical",
+              "gap": "$space-sm",
+              "padding": [
+                "$space-lg",
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "nGWQr",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "gap": "$space-sm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GysDQ",
+                      "name": "Avatar",
+                      "width": 64,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "design-images/generated-10.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": "$round-pill"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kiyza",
+                      "name": "Who",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "de0pQ",
+                          "name": "Kicker",
+                          "fill": "$color-primary",
+                          "content": "Written by",
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-3xsm",
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "VfP7z",
+                          "name": "Name",
+                          "fill": "$color-heading-dark",
+                          "content": "Mike Reyes",
+                          "fontFamily": "$font-heading",
+                          "fontSize": "$fs-lg",
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "b4Wyti",
+                          "name": "Role",
+                          "fill": "$color-text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Master plumber · 18 years · Licence #PL-058812",
+                          "lineHeight": 1.4,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-3xsm",
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "RVjfa",
+                  "name": "Bio",
+                  "fill": "$color-text-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Mike has put in more than 2,000 water heaters across the county. He writes our guides so you know what you are looking at before you pick up the phone.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "ihAlv",
+                  "name": "Link",
+                  "gap": "$space-2xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "p9MfAO",
+                      "name": "Label",
+                      "fill": "$color-primary",
+                      "content": "More guides from Mike",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "iZr6G",
+                      "name": "Arrow",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "arrow-right",
+                      "library": "lucide",
+                      "fill": "$color-primary"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "JpzCw",
+          "name": "Related guides (reused from home Tips & guides · light green · swipe)",
+          "width": "fill_container",
+          "fill": "$color-background",
+          "layout": "vertical",
+          "gap": "$space-fluid-lg",
+          "padding": [
+            "$space-fluid-2xl",
+            "$gutter"
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "polMi",
+              "name": "Head",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$space-xsm",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "SvWnl",
+                  "name": "Pill",
+                  "height": 28,
+                  "fill": "$color-tint",
+                  "cornerRadius": "$round-pill",
+                  "gap": "$space-2xsm",
+                  "padding": [
+                    0,
+                    "$space-xsm"
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "CByJY",
+                      "name": "Dot",
+                      "fill": "$color-primary",
+                      "width": 6,
+                      "height": 6
+                    },
+                    {
+                      "type": "text",
+                      "id": "AjTQP",
+                      "name": "Label",
+                      "fill": "$color-secondary",
+                      "content": "Keep reading",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LnCI5",
+                  "name": "H2",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jomN1",
+                      "name": "H2 line 1",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "More water heater",
+                      "lineHeight": 1.08,
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-fluid-ml",
+                      "fontWeight": "600",
+                      "letterSpacing": -0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "jYcut",
+                      "name": "H2 accent",
+                      "fill": "$color-tertiary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "guides.",
+                      "lineHeight": 1.08,
+                      "fontFamily": "$font-accent",
+                      "fontSize": "$fs-accent-ml",
+                      "fontWeight": "normal",
+                      "letterSpacing": -0.4,
+                      "fontStyle": "italic"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "NHE4E",
+              "name": "Posts (swipe)",
+              "width": "fill_container",
+              "gap": "$space-xsm",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ADBep",
+                  "name": "Post 5 signs your water heater is about to fail",
+                  "width": 280,
+                  "layout": "vertical",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q90MJ",
+                      "name": "Image",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "design-images/generated-21.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": "$round-lg"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D48BaU",
+                      "name": "Meta",
+                      "gap": "$space-2xsm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "r5QB9h",
+                          "name": "Category",
+                          "height": 24,
+                          "fill": "$color-tint",
+                          "cornerRadius": "$round-pill",
+                          "padding": [
+                            0,
+                            "$space-2xsm"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xZ0yV",
+                              "name": "Label",
+                              "fill": "$color-secondary",
+                              "content": "Water heaters",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "sdKQx",
+                          "name": "Read time",
+                          "fill": "$color-text-dark",
+                          "content": "6 min read",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-3xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "zvbMG",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "5 signs your water heater is about to fail",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m9Ogpn",
+                  "name": "Post What to do in the first 10 minutes of a burst pipe",
+                  "width": 280,
+                  "layout": "vertical",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "B4kCt0",
+                      "name": "Image",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "design-images/generated-13.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": "$round-lg"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z6BdkW",
+                      "name": "Meta",
+                      "gap": "$space-2xsm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "OjPHu",
+                          "name": "Category",
+                          "height": 24,
+                          "fill": "$color-tint",
+                          "cornerRadius": "$round-pill",
+                          "padding": [
+                            0,
+                            "$space-2xsm"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "eAIAr",
+                              "name": "Label",
+                              "fill": "$color-secondary",
+                              "content": "Water heaters",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "oidfh",
+                          "name": "Read time",
+                          "fill": "$color-text-dark",
+                          "content": "5 min read",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-3xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "b9cUx",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "How to flush your water heater, and how often",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "x0qLC",
+                  "name": "Post Are store-bought drain cleaners safe for your pipes?",
+                  "width": 280,
+                  "layout": "vertical",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TF2ml",
+                      "name": "Image",
+                      "width": "fill_container",
+                      "height": 180,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "design-images/generated-22.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": "$round-lg"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Sh9MZ",
+                      "name": "Meta",
+                      "gap": "$space-2xsm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FXWBz",
+                          "name": "Category",
+                          "height": 24,
+                          "fill": "$color-tint",
+                          "cornerRadius": "$round-pill",
+                          "padding": [
+                            0,
+                            "$space-2xsm"
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YQxjj",
+                              "name": "Label",
+                              "fill": "$color-secondary",
+                              "content": "Emergencies",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-3xsm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "lf7zT",
+                          "name": "Read time",
+                          "fill": "$color-text-dark",
+                          "content": "4 min read",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-3xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "OgMma",
+                      "name": "Title",
+                      "fill": "$color-heading-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "What to do in the first 10 minutes of a burst pipe",
+                      "lineHeight": 1.35,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-md",
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "n07yr",
+              "name": "Button Read the blog",
+              "width": "fill_container",
+              "height": 50,
+              "fill": "#FFFFFF00",
+              "cornerRadius": "$round-pill",
+              "stroke": "$color-heading-dark",
+              "strokeWidth": 1.5,
+              "gap": "$space-2xsm",
+              "padding": [
+                0,
+                "$space-lg"
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "p0Ezy",
+                  "name": "Label",
+                  "fill": "$color-heading-dark",
+                  "content": "All guides",
+                  "lineHeight": 1.2,
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-sm",
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "icon",
+                  "id": "X4NxJo",
+                  "name": "Icon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "arrow-right",
+                  "library": "lucide",
+                  "fill": "$color-heading-dark"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "yr5kI",
+          "name": "Final call to action",
+          "width": "fill_container",
+          "fill": "$color-dark",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HEfAF",
+              "name": "Photo",
+              "width": "fill_container",
+              "height": 240,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "design-images/generated-27.png",
+                "mode": "cover"
+              },
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "lxmDp",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Shade",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#0C1F2400",
+                        "position": 0.3
+                      },
+                      {
+                        "color": "#0C1F24",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 390,
+                  "height": 240
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Pe7J1",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$space-md",
+              "padding": [
+                "$space-2xsm",
+                "$space-sm",
+                "$space-fluid-lg",
+                "$space-sm"
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "K1quBN",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jLzT3",
+                      "name": "H2",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eRg49",
+                          "name": "H2 line 1",
+                          "fill": "$color-white",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Plumbing problem right now?",
+                          "lineHeight": 1.08,
+                          "fontFamily": "$font-heading",
+                          "fontSize": "$fs-fluid-ml",
+                          "fontWeight": "600",
+                          "letterSpacing": -0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "KMmD5",
+                          "name": "H2 accent",
+                          "fill": "$color-tertiary-light",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "We can be there today.",
+                          "lineHeight": 1.08,
+                          "fontFamily": "$font-accent",
+                          "fontSize": "$fs-accent-ml",
+                          "fontWeight": "normal",
+                          "letterSpacing": -0.4,
+                          "fontStyle": "italic"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "PEIe1",
+                      "name": "Intro",
+                      "fill": "#E3ECEC",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Call, text or book online. A licensed plumber, a flat price before we start, and a 1-year warranty on the work.",
+                      "lineHeight": 1.6,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yiWoF",
+                  "name": "Buttons",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$space-xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "c32yL",
+                      "name": "Button Call (555) 010-0000",
+                      "width": "fill_container",
+                      "height": 50,
+                      "fill": "$color-white",
+                      "cornerRadius": "$round-pill",
+                      "gap": "$space-2xsm",
+                      "padding": [
+                        0,
+                        "$space-lg"
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "jxlGZ",
+                          "name": "Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "phone",
+                          "library": "lucide",
+                          "fill": "$color-heading-dark"
+                        },
+                        {
+                          "type": "text",
+                          "id": "hZu6E",
+                          "name": "Label",
+                          "fill": "$color-heading-dark",
+                          "content": "Call (555) 010-0000",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-sm",
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AbB7I",
+                      "name": "Row",
+                      "width": "fill_container",
+                      "gap": "$space-xsm",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "LtFr8",
+                          "name": "Button Free quote",
+                          "width": "fill_container",
+                          "height": 50,
+                          "fill": "$color-primary",
+                          "cornerRadius": "$round-pill",
+                          "gap": "$space-2xsm",
+                          "padding": [
+                            0,
+                            "$space-lg"
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LB0ZV",
+                              "name": "Label",
+                              "fill": "$color-white",
+                              "content": "Free quote",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-sm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "embN9",
+                          "name": "Button Text us",
+                          "width": "fill_container",
+                          "height": 50,
+                          "fill": "#FFFFFF14",
+                          "cornerRadius": "$round-pill",
+                          "stroke": "#FFFFFF59",
+                          "strokeWidth": 1.5,
+                          "gap": "$space-2xsm",
+                          "padding": [
+                            0,
+                            "$space-lg"
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "lQ1mA",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "message-circle",
+                              "library": "lucide",
+                              "fill": "$color-white"
+                            },
+                            {
+                              "type": "text",
+                              "id": "T5VWD",
+                              "name": "Label",
+                              "fill": "$color-white",
+                              "content": "Text us",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$fs-sm",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DkvXh",
+                  "name": "Proof",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": "$space-2xsm",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LUhJr",
+                      "name": "Proof 4.9 from 1,248 Google reviews",
+                      "gap": "$space-2xsm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "U5JbcZ",
+                          "name": "Google logo tile",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "$color-white",
+                          "cornerRadius": "$round-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Tgf8I",
+                              "name": "Google logo",
+                              "width": 13,
+                              "height": 13,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "I2shPR",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "G part",
+                                  "geometry": "M43.611 20.083h-1.611v-0.083h-18v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657c-3.572-3.329-8.35-5.382-13.618-5.382-11.045 0-20 8.955-20 20s8.955 20 20 20 20-8.955 20-20c0-1.341-0.138-2.65-0.389-3.917z",
+                                  "fill": "#FFC107",
+                                  "width": 13,
+                                  "height": 13
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "m0y31",
+                                  "x": 0.7511111111111112,
+                                  "y": 0,
+                                  "name": "G part",
+                                  "geometry": "M6.306 14.691l6.571 4.819c1.778-4.402 6.084-7.51 11.123-7.51 3.059 0 5.842 1.154 7.961 3.039l5.657-5.657c-3.572-3.329-8.35-5.382-13.618-5.382-7.682 0-14.344 4.337-17.694 10.691z",
+                                  "fill": "#FF3D00",
+                                  "width": 10.176111111111112,
+                                  "height": 5.041111111111112
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "IZYq9",
+                                  "x": 0.7150000000000001,
+                                  "y": 7.814444444444446,
+                                  "name": "G part",
+                                  "geometry": "M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238a11.91 11.91 0 0 1-7.219 2.43c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025c3.31 6.477 10.032 10.921 17.805 10.921z",
+                                  "fill": "#4CAF50",
+                                  "width": 10.147222222222224,
+                                  "height": 5.185555555555556
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "mLopu",
+                                  "x": 6.5,
+                                  "y": 5.2,
+                                  "name": "G part",
+                                  "geometry": "M43.611 20.083h-1.611v-0.083h-18v8h11.303a12.04 12.04 0 0 1-4.087 5.571l0.003-0.002 6.19 5.238c-0.438 0.398 6.591-4.807 6.591-14.807 0-1.341-0.138-2.65-0.389-3.917z",
+                                  "fill": "#1976D2",
+                                  "width": 6.5,
+                                  "height": 6.110000000000001
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "IY7t9",
+                          "name": "Icon",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "star-fill",
+                          "library": "phosphor",
+                          "fill": "$color-star"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jXr4D",
+                          "name": "Label",
+                          "fill": "#CFDCDC",
+                          "content": "4.9 from 1,248 reviews",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S2JNcj",
+                      "name": "Proof Average arrival 60 minutes",
+                      "gap": "$space-2xsm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "qUy4e",
+                          "name": "Icon",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "timer",
+                          "library": "lucide",
+                          "fill": "$color-tertiary-light"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ME8HB",
+                          "name": "Label",
+                          "fill": "#CFDCDC",
+                          "content": "Average arrival 60 minutes",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font-body",
+                          "fontSize": "$fs-2xsm",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "P2P0HM",
+          "name": "Footer",
+          "width": "fill_container",
+          "fill": "#08171B",
+          "layout": "vertical",
+          "gap": "$space-xl",
+          "padding": [
+            "$space-3xl",
+            "$gutter",
+            120,
+            "$gutter"
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "rbhvN",
+              "name": "Brand",
+              "gap": "$space-xsm",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sfHPE",
+                  "name": "Logo mark",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "$color-primary",
+                  "cornerRadius": "$round-md",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "T9995p",
+                      "name": "Mark icon",
+                      "width": 24,
+                      "height": 24,
+                      "icon": "droplets",
+                      "library": "lucide",
+                      "fill": "$color-white"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AxDlI",
+                  "name": "Brand name",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "euF1Q",
+                      "name": "Wordmark",
+                      "fill": "$color-white",
+                      "content": "Acme",
+                      "fontFamily": "$font-heading",
+                      "fontSize": "$fs-xl",
+                      "fontWeight": "700",
+                      "letterSpacing": -0.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "ArKqE",
+                      "name": "Subtitle",
+                      "fill": "#A9BDBD",
+                      "content": "Plumbing & Drain",
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-3xsm",
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "GjB00",
+              "name": "About",
+              "fill": "#A9BDBD",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Family-owned plumbers serving Greater Springfield since 2015. Licensed & insured in Illinois, license #PL-058812.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-body",
+              "fontSize": "$fs-xsm",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "BSahQ",
+              "name": "Contact",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$space-xsm",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sniKY",
+                  "name": "Contact (555) 010-0000",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "VHZy8",
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "phone",
+                      "library": "lucide",
+                      "fill": "$color-tertiary-light"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hfDYM",
+                      "name": "Text",
+                      "fill": "$color-white",
+                      "content": "(555) 010-0000",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xp43Z",
+                  "name": "Contact Text (555) 010-0000",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "WTQUv",
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "message-circle",
+                      "library": "lucide",
+                      "fill": "$color-tertiary-light"
+                    },
+                    {
+                      "type": "text",
+                      "id": "R7OZU",
+                      "name": "Text",
+                      "fill": "$color-white",
+                      "content": "Text (555) 010-0000",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "x27bi",
+                  "name": "Contact hello@example.com",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "odEWp",
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "mail",
+                      "library": "lucide",
+                      "fill": "$color-tertiary-light"
+                    },
+                    {
+                      "type": "text",
+                      "id": "x4g7Y",
+                      "name": "Text",
+                      "fill": "$color-white",
+                      "content": "hello@example.com",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZSXIy",
+                  "name": "Contact 123 Main St, Springfield, IL 62701",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "AGOF5",
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "map-pin",
+                      "library": "lucide",
+                      "fill": "$color-tertiary-light"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jbnxc",
+                      "name": "Text",
+                      "fill": "$color-white",
+                      "content": "123 Main St, Springfield, IL 62701",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UsMKK",
+                  "name": "Contact Office Mon–Fri 8am–6pm · Emergencies 24/7",
+                  "width": "fill_container",
+                  "gap": "$space-xsm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "zkqDI",
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "clock-3",
+                      "library": "lucide",
+                      "fill": "$color-tertiary-light"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vmXlK",
+                      "name": "Text",
+                      "fill": "$color-white",
+                      "content": "Office Mon–Fri 8am–6pm · Emergencies 24/7",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tTsRD",
+              "name": "Link groups (accordion)",
+              "width": "fill_container",
+              "stroke": "#FFFFFF1F",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dEnSF",
+                  "name": "Group Services",
+                  "width": "fill_container",
+                  "height": 54,
+                  "stroke": "#FFFFFF1F",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HYk7X",
+                      "name": "Heading",
+                      "fill": "$color-white",
+                      "content": "Services",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "Y3qk3I",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "plus",
+                      "library": "lucide",
+                      "fill": "#A9BDBD"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TrFVb",
+                  "name": "Group Service areas",
+                  "width": "fill_container",
+                  "height": 54,
+                  "stroke": "#FFFFFF1F",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QkY33",
+                      "name": "Heading",
+                      "fill": "$color-white",
+                      "content": "Service areas",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "B51JAM",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "plus",
+                      "library": "lucide",
+                      "fill": "#A9BDBD"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UHnb6",
+                  "name": "Group Company",
+                  "width": "fill_container",
+                  "height": 54,
+                  "stroke": "#FFFFFF1F",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "mVlZT",
+                      "name": "Heading",
+                      "fill": "$color-white",
+                      "content": "Company",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "uEoHc",
+                      "name": "Icon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "plus",
+                      "library": "lucide",
+                      "fill": "#A9BDBD"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Tjd1X",
+              "name": "Social",
+              "width": "fill_container",
+              "gap": "$space-xsm",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mWGSf",
+                  "name": "Social facebook",
+                  "width": 40,
+                  "height": 40,
+                  "cornerRadius": "$round-pill",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": 1,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "jJQjI",
+                      "name": "Icon",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "facebook",
+                      "library": "lucide",
+                      "fill": "$color-white"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lqktb",
+                  "name": "Social instagram",
+                  "width": 40,
+                  "height": 40,
+                  "cornerRadius": "$round-pill",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": 1,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "RK0Ae",
+                      "name": "Icon",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "instagram",
+                      "library": "lucide",
+                      "fill": "$color-white"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "j3voV",
+                  "name": "Social youtube",
+                  "width": 40,
+                  "height": 40,
+                  "cornerRadius": "$round-pill",
+                  "stroke": "#FFFFFF33",
+                  "strokeWidth": 1,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "W6A6J",
+                      "name": "Icon",
+                      "width": 17,
+                      "height": 17,
+                      "icon": "youtube",
+                      "library": "lucide",
+                      "fill": "$color-white"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "xVYor",
+              "name": "Bottom",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": "$space-xsm",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "L30FJ",
+                  "name": "Legal",
+                  "width": "fill_container",
+                  "gap": "$space-md",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "m8mTQ",
+                      "name": "Link",
+                      "fill": "#A9BDBD",
+                      "content": "Privacy",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "RoHc9",
+                      "name": "Link",
+                      "fill": "#A9BDBD",
+                      "content": "Terms",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Q8Xl7",
+                      "name": "Link",
+                      "fill": "#A9BDBD",
+                      "content": "Accessibility",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z5JCy3",
+                      "name": "Link",
+                      "fill": "#A9BDBD",
+                      "content": "Sitemap",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font-body",
+                      "fontSize": "$fs-2xsm",
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "N9N3G",
+                  "name": "Copyright",
+                  "fill": "#7F9696",
+                  "content": "© 2026 Acme Plumbing & Drain. All rights reserved.",
+                  "lineHeight": 1.3,
+                  "fontFamily": "$font-body",
+                  "fontSize": "$fs-3xsm",
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "themes": {
