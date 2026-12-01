@@ -1,25 +1,22 @@
-# 9 — Town page and areas list
+# 9 — Town page
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
-`site-pages.md` (§ Town page, § Areas list)
-**Stage:** Design — town page done 2026-12-01; `/areas/` next
+`site-pages.md` (§ Town page, the no-`/areas/` line under Menus)
+**Stage:** Design done 2026-12-01 (`/areas/` dropped by Jafar); build waits for 13b
 **Code:** `main`
-**Done when:** both pages designed at 1440 and 390, then built in 13b with both builds passing
+**Done when:** built in 13b with both builds passing; every town in `areas.js` has its page
 **Read next:** `design.pen` frames "Town — desktop 1440 · v1 (Chatham)" (`aRclp`), "Town — mobile 390 · v1
 (Chatham)" (`GrOyF`); homepage Service areas (`ObHcB`, phone `TX4Cg`)
 
 ## Steps
 
 - [x] Town page (Chatham) approved at 1440 and 390, 2026-12-01
-- [ ] `/areas/` designed at 1440, then 390 (one page, one session)
-- [ ] Build both in 13b
+- [x] No `/areas/` page (Jafar, 2026-12-01); breadcrumbs Home › Plumber in Chatham in both frames
+- [ ] Build in 13b
 
 ## Next
 
-Design `/areas/`. Follow `inner-pages.md` § 1: write who lands there and why, then show Jafar the section list
-before drawing. `site-pages.md` holds only "map and every town as a card, grouped by region". Reuse the town page's
-pieces (Service areas map, the F2 or S2 hero) and leave out the phone sticky bar. Draw new frames to the right of
-`GrOyF` (x ≈ 16230).
+Nothing until 13b; then build from the two frames above.
 
 ## Notes for the build
 
@@ -31,6 +28,9 @@ pieces (Service areas map, the F2 or S2 hero) and leave out the phone sticky bar
   the phone map shows the office pin plus the current town's pin.
 - Services on the town page is the homepage section (white on desktop, light green on phone), not the service
   page's "You're here" variant.
+- No `/areas/` page: in `site.js` the Areas item's `href` and the footer's "All areas" go to `/#service-areas`;
+  the Header's `currentOf` must still mark Areas on `/areas/<town>/` (match by path prefix `/areas/`, not href).
+  Breadcrumbs: Home › Plumber in <town>, so the BreadcrumbList has two items.
 - Ask Jafar before making the local section a component.
 - Photos: `design-images/town-0.png` (street hero), `town-1.png` (local plumber).
 - Placeholder facts for the client: 41 Chatham reviews; 25 min; 140+ jobs; "2 plumbers near Chatham today"; Dave

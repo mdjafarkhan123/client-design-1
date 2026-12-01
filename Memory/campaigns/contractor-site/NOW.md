@@ -6,14 +6,15 @@
 **Stage:** Design — inner pages, from 2026-11-30
 
 **Done:** homepage, About, the water heater service page, `/services/` and the Chatham town page designed at
-1440 and 390 in `design.pen` (approved 2026-12-01); homepage built 2026-11-30.
+1440 and 390 in `design.pen` (approved 2026-12-01); homepage built 2026-11-30. No `/areas/` page (Jafar,
+2026-12-01).
 
 **Workflow (Jafar, 2026-12-01):** one page designed per session; nothing is built until every page is designed
 (part 13b); phone frames leave out the sticky bar. The started About build is in `git stash`
 ([note](parts/10-about.md)).
 
-**Current part:** 9 — town page done; **next:** `/areas/` list, desktop then phone
-([note](parts/9-town-page.md)). Show Jafar the section list first.
+**Current part:** 10 — the Reviews page (`/reviews/`), desktop then phone ([note](parts/10-about.md)); then Our
+work. Show Jafar the section list first.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
 
