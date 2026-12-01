@@ -1,12 +1,12 @@
 # Contractor site — roadmap
 
-**Plan:** `docs/plans/contractor-site/plan.md` — proposed; build order below is a proposal for Jafar.
+**Plan:** `docs/plans/contractor-site/plan.md` — proposed; build order is a proposal.
 **Workflow (Jafar, 2026-12-01):** one page designed per session; no page is built until parts 8–13 are all designed, then part 13b builds them.
 
 | Part | Reads | Delivers | Waits for | Done when | State |
 | --- | --- | --- | --- | --- | --- |
-| 1 Kickoff | — | campaign, plan draft, trade folder `plumbing` | — | files committed | Done 2026-11-29 |
-| 2 Homework | — | reference and conversion research | 1 | `research.md` saved | Done 2026-11-29 — proof: `docs/plans/contractor-site/research.md` |
+| 1 Kickoff | — | campaign, plan draft, `plumbing` folder | — | files committed | Done 2026-11-29 |
+| 2 Homework | — | reference and conversion research | 1 | research saved | Done 2026-11-29 — proof: `docs/plans/contractor-site/research.md` |
 | 3 Homepage desktop design | `homepage.md`, `getting-leads.md` | full homepage at 1440 in `design.pen` | 2 | Jafar approves the whole page | Done 2026-11-30 — proof: `design.pen` frame "Home — desktop 1440 · review v3 (open hero)" |
 | 4 Plan approval | all topics | approved core, sections, page list, lead rules | 3 | Jafar's yes saved in `NOW.md` | Homepage approved 2026-11-30; core and page list wait |
 | 5 Homepage phone design | `homepage.md` | homepage at 390, sticky bar, form on phone | 3 | Jafar approves the phone page | Done 2026-11-30 — proof: `design.pen` frame "Home — mobile 390 · v3" |
@@ -18,6 +18,6 @@
 | 10 About, reviews, our work | `site-pages.md`, `inner-pages.md` | three pages designed, one per session | 7 | Jafar approves each at both widths | Done 2026-12-01 — proof: `design.pen` About, Reviews and Our work frames at 1440 and 390 (`e9c0be5`); notes for 13b: [About](parts/10-about.md), [Our work](parts/10-our-work.md) |
 | 11 Offers, contact, thank-you | `site-pages.md`, `getting-leads.md`, `inner-pages.md` | three pages designed | 7 | Jafar approves each | Contact done 2026-12-01 — proof: `design.pen` "Contact — … v1" at 1440 and 390 (`befcba7`); [note](parts/11-contact.md). Offers done 2026-12-01 — proof: `design.pen` "Offers — … v1" at 1440 and 390; [note](parts/11-offers.md). Thank-you done 2026-12-01 — proof: `design.pen` "Thank-you — … v1" at 1440 and 390; [note](parts/11-thank-you.md). Part done |
 | 12 Blog | `site-pages.md`, `inner-pages.md` | blog list and post template designed | 7 | Jafar approves | Done 2026-12-01 — proof: `design.pen` "Blog — … v1" (`fb21bb7`) and "Blog post — … v1 (Tank or tankless)" (`d3636ce`) at 1440 and 390; build note [here](parts/12-blog.md) |
-| 13 Legal and 404 | `site-pages.md`, `inner-pages.md` | privacy, terms, accessibility, 404 designed | 7 | Jafar approves | Legal desktop v2 (document style) drawn 2026-12-01, waits for approval; [note](parts/13-legal.md) |
+| 13 Legal and 404 | `site-pages.md`, `inner-pages.md` | privacy, terms, accessibility, 404 designed | 7 | Jafar approves at 1440 (no phone design) | Legal approved 2026-12-01 — proof: `design.pen` "Legal — desktop 1440 · v2"; 404 next ([note](parts/13-legal.md)) |
 | 13b Build inner pages | `inner-pages.md`, each page's topic, [About note](parts/10-about.md), [Our work note](parts/10-our-work.md), [Contact note](parts/11-contact.md), [Offers note](parts/11-offers.md), [Thank-you note](parts/11-thank-you.md), [blog note](parts/12-blog.md), [service note](parts/8-service-page.md), [town note](parts/9-town-page.md), [legal note](parts/13-legal.md) | every designed page built; start from the About stash | 8–13 | both builds pass; 1440 and 390 match the designs; every service and town in data has its page | Waits for 8–13 |
 | 14 Launch checks | plan core | titles, structured data, speed budget, demo build | 13b | `npm run build` and `build:demos` pass with no warnings; inline CSS under 14 KB | Not started |

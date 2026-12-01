@@ -38,3 +38,5 @@ The plan is the agreement; agents that design or build read the plan, not these 
 - 2026-12-01 · Blog post phone 390 · Jafar: "approved" · Decided: approved; part 12 done.
 - 2026-12-01 · Legal sections: no-photo hero and band, legal text with "In short" box, final call to action? · Jafar: "Draw it as listed" · Decided: drawn as v1 at 1440.
 - 2026-12-01 · (unasked) · Jafar: the legal page "looks like a regular page"; "every page has its convention of looking" · Decided: each kind of page gets its own design, only the brand stays the same (`DesignPreference.md` § General rules, `inner-pages.md` § 2); Legal redrawn as a document (v2), waiting for approval.
+- 2026-12-01 · Legal desktop v2 approved? · Jafar: "Approved" · Decided: approved; v1 deleted.
+- 2026-12-01 · (unasked) · Jafar: "no need to draw mobile version for any policy and 404 page..only desktop design is enough" · Decided: Legal and 404 are designed at 1440 only; the build makes their phone layout.
