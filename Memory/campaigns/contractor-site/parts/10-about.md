@@ -14,7 +14,7 @@
 - [x] Desktop 1440 approved 2026-12-01
 - [x] Phone 390 approved 2026-12-01: Our story as head, owner photo, letter, signature, vertical timeline; team 2 × 2
   without the per-card "Background-checked" line; credentials as one list; Reviews light; buttons full width
-- [ ] Reviews page design (next, from 2026-12-01), then Our work page (one per session, part 10)
+- [x] Reviews page designed 2026-12-01; Our work: [its note](10-our-work.md)
 - [ ] Build in 13b, starting from the stash
 
 ## Next
