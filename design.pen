@@ -52501,7 +52501,7 @@
           "padding": [
             "$space-md",
             "$space-sm",
-            "$space-lg",
+            "$space-fluid-2xl",
             "$space-sm"
           ],
           "children": [
@@ -68043,7 +68043,7 @@
           "padding": [
             "$space-md",
             "$space-sm",
-            "$space-lg",
+            "$space-fluid-2xl",
             "$space-sm"
           ],
           "children": [
