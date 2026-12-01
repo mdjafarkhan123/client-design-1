@@ -46,15 +46,15 @@ light and white alternate, with dark bands for reviews, the final call to action
 
 ## Still open
 
-- Prices on service cards: optional "from $" data field, shown in the demo; each client decides.
+- Prices on service cards: optional "from $" field, shown in the demo; each client decides.
 - Map in service areas: a real map (Jafar, 2026-11-30), loaded by the section's script as the visitor nears it;
-  the built map photo stays as placeholder and no-script view. Decided 2026-12-01: Leaflet with OpenStreetMap
-  tiles (MapTiler or Stadia, free key, no billing); one office, each served town a pin. Markers wait for 7b.
+  the map photo stays as the no-script view. Decided 2026-12-01: Leaflet with OpenStreetMap
+  tiles (MapTiler or Stadia, free key); one office, each town a pin. Markers wait for 7b.
 
 ## Not doing
 
-- Brand-logo rows, app-store badges and newsletter sign-up as a main action — they do not help a homeowner choose a
-  plumber (see [research.md](research.md)).
+- Brand-logo rows, app-store badges and newsletter sign-up as a main action — they don't help a homeowner choose
+  a plumber (see [research.md](research.md)).
 
 ## Sources
 
