@@ -2724,6 +2724,10 @@
 .services--tint {
     background-color: var(--color-background);
 }
+// On light green, the step cards after the first turn white so they still read as cards.
+.how--tint .how__step:not(:first-child) {
+    background-color: var(--color-white);
+}
 // On light green, the phone service rows turn white so they still read as cards.
 .services--tint .services__card {
     background-color: var(--color-white);
