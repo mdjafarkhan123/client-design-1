@@ -120,3 +120,7 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · All services cards: rich cards in groups, or one wide row per service? · Jafar: "Rich cards,
   grouped" · Decided: groups of 3 cards with common jobs, starting price and two buttons.
 - 2026-12-01 · `/services/` desktop · Jafar: "approved" · Decided: desktop 1440 approved.
+- 2026-12-01 · (unasked) · Jafar, of the `/services/` phone page: "the form area ... that section has lower padding
+  ... in the end" · Decided: the phone quote-form section ends with the section padding (72 px), on service pages
+  too.
+- 2026-12-01 · `/services/` phone 390 · Jafar: "thanks all approved" · Decided: phone 390 approved.
