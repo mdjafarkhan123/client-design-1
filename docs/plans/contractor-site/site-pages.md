@@ -4,8 +4,7 @@ Part of [the plan](plan.md); read its core first. Everything here is **Proposed*
 
 ## What happens
 
-Each page is one design used by every trade. Pages listed from a data file (services, towns, posts) are made from
-that file, so a trade adds a service or a town by adding an entry.
+Each page is one design for every trade. Pages listed in a data file (services, towns, posts) are made from it.
 
 | Page | Address | What it holds |
 | --- | --- | --- |
@@ -15,8 +14,8 @@ that file, so a trade adds a service or a town by adding an entry.
 | About | `/about/` | Approved 2026-12-01 ("About — … v1" at 1440 and 390): page hero and band; Our story (owner letter, signature, timeline); Why choose us (homepage section); Meet the team (4 people, "ask for them by name" row); Licensed & insured you can check (dark); Reviews (homepage section, light variant); final call to action (homepage section). |
 | Reviews | `/reviews/` | Approved 2026-12-01 ("Reviews — … v1" at 1440 and 390): S2 hero and band; Rating summary (new, white: Google card, other platforms, "Had us out?" row); All reviews (new, light green: Google widget or `reviews.js` cards, no filters); Why choose us (white); final call to action. |
 | Our work | `/our-work/` | Approved 2026-12-01 (frames "Our work — …" at 1440 and 390, with viewers): S2 hero and band; Projects (new, light green: videos first, then photo jobs as before/after sliders; All/Videos/Photos switch and service chips, a dropdown on phones; any card opens one viewer across all projects); Featured job (white); final call to action. |
-| Offers & financing | `/offers/` | Current coupons with terms and expiry, financing explained, quote form. |
-| Blog | `/blog/` and `/blog/<post>/` | Post cards with category; a post page with author, date, table of contents, a call to action box in the text and related posts. |
+| Offers & financing | `/offers/` | Low priority (Jafar, 2026-12-01). Coupons with terms and expiry, financing explained, quote form. |
+| Blog | `/blog/` and `/blog/<post>/` | List approved 2026-12-01 ("Blog — … v1", 1440 and 390): S2 hero, band; Guides (new, white: category chips as links, latest guide large, 6 cards, page numbers; phone: chips swipe, latest guide boxed, posts as compact rows); final call to action. No banner inside the list. Post page: author, date, table of contents, a call to action box in the text, related posts. |
 | Contact | `/contact/` | Approved 2026-12-01 ("Contact — … v1" at 1440 and 390): S2 hero and band; Contact (new, white): message form beside the ways to reach us (emergency line, text, email, office and hours); Service areas; FAQ; final call to action. Phone: ways first, then the form. |
 | Thank you | `/thank-you/` | Shown after a form: what happens next and when, call now for emergencies. Kept out of Google. |
 | Legal | `/privacy/`, `/terms/`, `/accessibility/` | Plain text pages from data. |
@@ -30,11 +29,11 @@ No `/areas/` page (Jafar, 2026-12-01): the Areas item and "All areas" link go to
 
 ## Reusing homepage sections
 
-An inner page reuses a homepage section instead of drawing a new one; a colour variant (for example Reviews on
-white instead of dark) keeps neighbouring sections apart (Jafar, 2026-11-30). Reused sections become components:
+An inner page reuses a homepage section instead of drawing a new one; a colour variant keeps neighbouring
+sections apart (Jafar, 2026-11-30). Reused sections become components:
 `PageHero`, `WhyUs`, `Reviews` (default dark, light), `CallToAction`, approved 2026-11-30.
 
-How to design an inner page, and the page hero every inner page uses: [inner-pages.md](inner-pages.md).
+How to design an inner page and its hero: [inner-pages.md](inner-pages.md).
 
 ## Checks
 
@@ -43,12 +42,12 @@ How to design an inner page, and the page hero every inner page uses: [inner-pag
 
 ## Still open
 
-- Careers page (contractors often hire through their site)? Proposed: later version.
-- A separate FAQ page, or FAQ only on the homepage, service and town pages? Proposed: no separate page.
+- Careers page? Proposed: later version.
+- A separate FAQ page? Proposed: no; FAQ stays on the pages.
 
 ## Not doing
 
-- Online shop or price calculator: trades sell visits.
+- Online shop or price calculator.
 
 ## Sources
 

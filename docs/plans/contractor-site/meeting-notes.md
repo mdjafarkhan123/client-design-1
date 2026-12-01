@@ -153,3 +153,8 @@ or build read the plan, not these notes. At most 3,000 words; continue in `meeti
 - 2026-12-01 · `/contact/` sections: S2 hero → band → Contact (form + ways to reach us) → Service areas → FAQ → final call to action? · Jafar: "Approve as listed" · Decided: as listed.
 - 2026-12-01 · (unasked) · Jafar: the contact page should let people send their own message, with an attachment if possible, not a quote form · Decided: a message form with topic, message, photos or video and reply choice replaces the quote form on the contact page only.
 - 2026-12-01 · Contact phone 390 (desktop taken as approved when Jafar asked for the phone version) · Jafar: "looks amazing.. approved" · Decided: both widths approved.
+- 2026-12-01 · (unasked) · Jafar: "You don't need offer page. That is low priority" · Decided: Offers waits until the higher-priority pages are designed; the blog went next.
+- 2026-12-01 · Blog list: a banner ("Water on the floor right now?") between the post rows? · Jafar: "remove the banner completely" · Decided: no banner inside the list; the final call to action carries the emergency message.
+- 2026-12-01 · Blog list desktop 1440 · Jafar: "approved" · Decided: approved.
+- 2026-12-01 · (unasked) · Jafar: the phone's latest guide is hard to tell apart from the list below; make it a box · Decided: on phones the latest guide sits in a light green box; desktop unchanged.
+- 2026-12-01 · Blog list phone 390 · Jafar: "approved" · Decided: approved; the post page goes to a new session.
