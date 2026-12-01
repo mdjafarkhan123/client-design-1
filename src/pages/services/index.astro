@@ -1,0 +1,296 @@
+---
+// Services list (/services/): every service with its common jobs and starting price, so a visitor finds their job
+// and books it (design.pen "Services list — desktop 1440 · v1" and "Services list — mobile 390 · v1").
+// Sections: F2 hero with the one-row quote form and green band; All services (wide emergency card, then each
+// group's cards; white, light green on phones); Text us a photo (light green, white on phones); Why choose us
+// (white, light green on phones); Reviews (dark); FAQ (white); final call to action.
+// Copy: services-list.js; the services, groups, common jobs and prices: services.js.
+// First-screen styles: pages/inner/critical.css and sections/critical/quote-form.css; the rest is in
+// pages/services-list/services-list.scss and, for the shared sections, sections.scss.
+import { Image } from "astro:assets";
+import Layout from "../../layout/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import WhyUs from "../../components/WhyUs.astro";
+import Reviews from "../../components/Reviews.astro";
+import Faq from "../../components/Faq.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import Icon from "../../components/Svg.astro";
+import { photo } from "../../assets/media";
+import { contactLinks, publicSite } from "../../data/client.js";
+import { services } from "../../trade/data/services.js";
+import { servicesList as copy } from "../../trade/data/services-list.js";
+import { financing } from "../../trade/data/offers.js";
+import { questions } from "../../trade/data/questions.js";
+import quoteFormCss from "../../styles/pages/sections/critical/quote-form.css?raw";
+import servicesListStyle from "../../styles/pages/services-list/services-list.scss?url";
+
+const { hero, all, textPhoto } = copy;
+const crumbs = [{ label: copy.crumb }];
+// Buttons on this page go to its own quote form in the hero.
+const quoteHref = "#quote";
+
+const emergencyService = publicSite.emergency ? services.find((service) => service.emergency) : undefined;
+const listed = services.filter((service) => !service.emergency);
+// Services in the order their groups first appear; services without a group come last, under `otherGroup`
+// when other services have a group, or with no heading when none do.
+const groupNames = [...new Set(listed.map((service) => service.group ?? ""))].sort((a, b) => (a === "") - (b === ""));
+const groups = groupNames.map((name) => ({
+    name: name || (groupNames.length > 1 ? all.otherGroup : ""),
+    text: all.groups[name] ?? "",
+    items: listed.filter((service) => (service.group ?? "") === name),
+}));
+const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const faqQuestions = questions.filter((item) => (!item.emergency || publicSite.emergency) && (!item.financing || financing));
+
+const pageUrl = new URL("/services/", publicSite.websiteUrl).href;
+const schema = [
+    {
+        "@type": "ItemList",
+        "@id": `${pageUrl}#services`,
+        name: all.label,
+        itemListElement: [...(emergencyService ? [emergencyService] : []), ...listed].map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: service.name,
+            url: new URL(`/services/${service.slug}/`, publicSite.websiteUrl).href,
+        })),
+    },
+    ...(faqQuestions.length
+        ? [
+              {
+                  "@type": "FAQPage",
+                  "@id": `${pageUrl}#faq`,
+                  mainEntity: faqQuestions.map((item) => ({
+                      "@type": "Question",
+                      name: item.question,
+                      acceptedAnswer: { "@type": "Answer", text: item.answer },
+                  })),
+              },
+          ]
+        : []),
+];
+---
+
+<Layout critical={[quoteFormCss]} title={copy.seo.title} description={copy.seo.description} breadcrumbs={crumbs} schema={schema}>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title}
+        accent={hero.accent}
+        lead={hero.lead}
+        image={photo("services-list/hero", "Services list hero")}
+        imageAlt={hero.imageAlt}
+        call={hero.call}
+        quote={hero.quote}
+        facts={hero.facts}
+    >
+        <QuoteForm slot="form" layout="row" />
+    </PageHero>
+
+    <section id="all-services" class="catalog" aria-labelledby="catalog-heading">
+        <div class="catalog__wrapper container">
+            <div class="catalog__head">
+                <p class="eyebrow">{all.label}</p>
+                <h2 id="catalog-heading" class="list-title">
+                    {all.title}
+                    <span class="list-title__end">
+                        {all.titleEnd} <span class="marked-text">{all.accent}</span>
+                    </span>
+                </h2>
+                <p class="catalog__intro">{all.intro}</p>
+            </div>
+
+            <div class="catalog__ask">
+                <p class="catalog__ask-text">{all.notFound}</p>
+                <a class="btn catalog__ask-button" href={contactLinks.tel}>
+                    <Icon name="phone" src="abovethefold" size={17} />
+                    {all.call}
+                </a>
+            </div>
+
+            {
+                emergencyService && (
+                    <article class="catalog__emergency" aria-labelledby="catalog-emergency-heading">
+                        <Image
+                            class="catalog__emergency-photo"
+                            src={photo(`services/${emergencyService.slug}`, emergencyService.name)}
+                            alt={emergencyService.photoAlt}
+                            widths={[400, 720, 1120]}
+                            sizes="(min-width: 992px) 560px, 100vw"
+                        />
+                        <div class="catalog__emergency-body">
+                            <p class="catalog__tag">
+                                <Icon name="siren" size={14} />
+                                {all.emergencyTag}
+                            </p>
+                            <h3 id="catalog-emergency-heading" class="catalog__emergency-title">
+                                {emergencyService.name}
+                            </h3>
+                            <p class="catalog__emergency-text">{emergencyService.text}</p>
+                            {emergencyService.jobs?.length > 0 && (
+                                <ul class="catalog__emergency-jobs">
+                                    {emergencyService.jobs.map((job) => (
+                                        <li class="catalog__job">
+                                            <Icon name="circle-check" size={16} className="catalog__tick" />
+                                            {job}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="catalog__emergency-actions">
+                                <a class="btn catalog__call" href={contactLinks.tel}>
+                                    <Icon name="phone" src="abovethefold" size={17} />
+                                    {all.emergencyCall}
+                                </a>
+                                <a class="btn catalog__more" href={`/services/${emergencyService.slug}/`}>
+                                    {all.emergencyLink}
+                                    <Icon name="arrow-right" src="abovethefold" size={16} />
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                )
+            }
+
+            {
+                groups.map((group) => (
+                    <div class="catalog__group">
+                        {group.name && (
+                            <div class="catalog__group-head">
+                                <h3 id={`group-${slugify(group.name)}`} class="catalog__group-title">
+                                    {group.name}
+                                </h3>
+                                {group.text && <p class="catalog__group-text">{group.text}</p>}
+                            </div>
+                        )}
+                        <ul class="catalog__cards" aria-labelledby={group.name ? `group-${slugify(group.name)}` : undefined}>
+                            {group.items.map((service) => (
+                                <li class="catalog__card">
+                                    <div class="catalog__card-top">
+                                        <Image
+                                            class="catalog__photo"
+                                            src={photo(`services/${service.slug}`, service.name)}
+                                            alt={service.photoAlt}
+                                            widths={[168, 400, 800]}
+                                            sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 84px"
+                                        />
+                                        <div class="catalog__card-title">
+                                            <h4 class="catalog__name">{service.name}</h4>
+                                            {service.price && (
+                                                <p class="catalog__price">
+                                                    <span class="catalog__price-label">{all.priceLabel}</span>
+                                                    <span class="catalog__price-value">{service.price}</span>
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+                                    <p class="catalog__text">{service.text}</p>
+                                    {service.jobs?.length > 0 && (
+                                        <div class="catalog__jobs">
+                                            <p class="catalog__jobs-label">{all.jobsLabel}</p>
+                                            <ul class="catalog__jobs-list">
+                                                {service.jobs.map((job) => (
+                                                    <li class="catalog__job">
+                                                        <Icon name="circle-check" size={16} className="catalog__tick" />
+                                                        {job}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                    <div class="catalog__actions">
+                                        <a
+                                            class="btn catalog__details"
+                                            href={`/services/${service.slug}/`}
+                                            aria-label={all.detailsLabel(service.name)}
+                                        >
+                                            {all.details}
+                                        </a>
+                                        <a class="btn btn--primary catalog__quote" href={quoteHref} aria-label={all.quoteLabel(service.name)}>
+                                            {all.quote}
+                                            <Icon name="arrow-right" src="abovethefold" size={16} />
+                                        </a>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <section id="text-photo" class="text-photo" aria-labelledby="text-photo-heading">
+        <div class="text-photo__wrapper container">
+            <div class="text-photo__head">
+                <p class="eyebrow">{textPhoto.label}</p>
+                <h2 id="text-photo-heading" class="list-title">
+                    {textPhoto.title}
+                    <span class="list-title__end">
+                        {textPhoto.titleEnd} <span class="marked-text">{textPhoto.accent}</span>
+                    </span>
+                </h2>
+                <p class="text-photo__lead">{textPhoto.lead}</p>
+            </div>
+            <div class="text-photo__media">
+                <Image
+                    class="text-photo__photo"
+                    src={photo("services-list/text-photo", "Text us a photo")}
+                    alt={textPhoto.imageAlt}
+                    widths={[400, 720, 960]}
+                    sizes="(min-width: 992px) 480px, 100vw"
+                />
+                <figure class="text-photo__thread">
+                    <figcaption class="text-photo__from">
+                        <span class="text-photo__avatar" aria-hidden="true">
+                            <Icon name="wrench" src="abovethefold" size={16} />
+                        </span>
+                        <span class="text-photo__who">
+                            <span class="text-photo__name">{textPhoto.thread.name}</span>
+                            <span class="text-photo__time">{textPhoto.thread.time}</span>
+                        </span>
+                    </figcaption>
+                    <blockquote class="text-photo__bubble">
+                        <p>{textPhoto.thread.message}</p>
+                    </blockquote>
+                </figure>
+            </div>
+            <ol class="text-photo__steps">
+                {
+                    textPhoto.steps.map((step) => (
+                        <li class="text-photo__step">
+                            <span class="text-photo__step-icon" aria-hidden="true">
+                                <Icon name={step.icon} size={18} />
+                            </span>
+                            {step.text}
+                        </li>
+                    ))
+                }
+            </ol>
+            <div class="text-photo__actions">
+                <a class="btn btn--primary text-photo__button" href={contactLinks.sms}>
+                    <Icon name="message-square" size={18} />
+                    {textPhoto.button}
+                </a>
+                <a class="btn text-photo__button text-photo__button--call" href={contactLinks.tel}>
+                    <Icon name="phone" src="abovethefold" size={18} />
+                    {textPhoto.call}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <WhyUs ctaHref={quoteHref} />
+
+    <Reviews />
+
+    <Faq questions={faqQuestions} />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={servicesListStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={servicesListStyle} /></noscript>
+    </Fragment>
+</Layout>

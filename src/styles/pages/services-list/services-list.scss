@@ -1,0 +1,747 @@
+@use "/src/styles/utils" as *;
+
+// Services list page (/services/) sections below the first screen. The hero and its form are in
+// pages/inner/critical.css and sections/critical/quote-form.css; the shared sections are in
+// pages/sections/sections.scss.
+// Phones alternate light green, white, light green; from 992px the page alternates white, light green, white.
+
+/*======== Section heading ========*/
+// "Find your job, / see the starting price.": the second line starts on its own line; phones set all of it in
+// the accent font, from 992px only the accent words.
+.list-title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.list-title__end {
+    display: block;
+    font-family: var(--font-accent);
+    font-size: var(--fs-accent-ml);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-tertiary);
+
+    .marked-text {
+        font-size: inherit;
+    }
+
+    @include respond-to(laptop) {
+        font-family: var(--font-heading);
+        font-size: inherit;
+        font-style: normal;
+        font-weight: 600;
+        letter-spacing: inherit;
+        color: inherit;
+
+        .marked-text {
+            font-size: var(--fs-accent-ml);
+        }
+    }
+}
+
+/*======== Outline buttons ========*/
+// Dark outline on light backgrounds ("See details", "Call instead", "Can't find your job?").
+.catalog__ask-button,
+.catalog__details,
+.text-photo__button--call {
+    border: 1.5px solid var(--color-heading-dark);
+    color: var(--color-heading-dark);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+
+/*======== All services ========*/
+// Phones: heading, the emergency card, each group's cards stacked, then "Can't find your job?".
+// From 768px the cards show photo on top, two to a row; from 992px three, with "Can't find" beside the heading.
+.catalog {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+
+    @include respond-to(laptop) {
+        background-color: var(--color-white);
+    }
+}
+.catalog__wrapper {
+    display: grid;
+    gap: var(--space-xl);
+
+    @include respond-to(laptop) {
+        grid-template-columns: 1fr auto;
+        gap: 48px 0;
+    }
+}
+.catalog__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+
+    @include respond-to(laptop) {
+        gap: var(--space-md);
+        max-width: 620px;
+    }
+}
+.catalog__intro {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+
+    @include respond-to(laptop) {
+        max-width: 560px;
+    }
+}
+.catalog__ask {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xsm);
+
+    @include respond-to(laptop) {
+        order: 0;
+        align-self: end;
+        align-items: flex-end;
+        gap: var(--space-2xsm);
+    }
+}
+.catalog__ask-text {
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-xsm);
+    }
+}
+.catalog__ask-button {
+    width: 100%;
+    min-height: 46px;
+    font-size: var(--fs-xsm);
+
+    @include respond-to(laptop) {
+        width: auto;
+        padding-inline: var(--space-md);
+    }
+}
+.catalog__emergency,
+.catalog__group {
+    @include respond-to(laptop) {
+        grid-column: 1 / -1;
+    }
+}
+
+// The wide emergency card: photo on top on phones, on the left from 992px.
+.catalog__emergency {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+
+    @include respond-to(laptop) {
+        flex-direction: row;
+        height: 340px;
+    }
+}
+.catalog__emergency-photo {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+
+    @include respond-to(tablet) {
+        height: 280px;
+    }
+
+    @include respond-to(laptop) {
+        flex: none;
+        width: 45%;
+        max-width: 560px;
+        height: 100%;
+    }
+}
+.catalog__emergency-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+
+    @include respond-to(laptop) {
+        flex: 1;
+        justify-content: center;
+        gap: var(--space-md);
+        padding: var(--space-xl) var(--space-2xl);
+    }
+}
+.catalog__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    min-height: 28px;
+    padding: 0 var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-accent);
+    font-size: var(--fs-3xsm);
+    font-weight: 700;
+    color: var(--color-white);
+}
+.catalog__emergency-title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.17;
+    color: var(--color-white);
+
+    @include respond-to(laptop) {
+        font-size: 4rem;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+}
+.catalog__emergency-text {
+    font-size: var(--fs-xsm);
+    line-height: 1.57;
+    color: #d3dedf;
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+    }
+}
+.catalog__emergency-jobs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xsm) 0;
+    width: 100%;
+
+    .catalog__job {
+        color: #d3dedf;
+    }
+    .catalog__tick {
+        color: var(--color-tertiary-light);
+    }
+
+    @include respond-to(laptop) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xsm) var(--space-lg);
+    }
+}
+.catalog__emergency-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    width: 100%;
+    padding-top: var(--space-2xsm);
+
+    .btn {
+        min-height: 46px;
+        font-size: var(--fs-xsm);
+    }
+
+    @include respond-to(tablet) {
+        flex-direction: row;
+        max-width: 520px;
+        padding-top: 0;
+
+        .btn {
+            flex: 1;
+            padding-inline: var(--space-sm);
+        }
+    }
+}
+.catalog__call {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+
+    &:hover {
+        background-color: #a3370a;
+    }
+}
+.catalog__more {
+    border: 1.5px solid color-mix(in srgb, var(--color-white) 40%, transparent);
+    color: var(--color-white);
+
+    &:hover {
+        border-color: var(--color-white);
+    }
+}
+
+// A group: its heading and line, then its cards.
+.catalog__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+
+    @include respond-to(laptop) {
+        gap: var(--space-lg);
+    }
+}
+.catalog__group-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+    padding-block: var(--space-xsm) var(--space-2xsm);
+
+    @include respond-to(laptop) {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-md);
+        padding-block: 0;
+
+        // The rule that runs to the right edge.
+        &::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--color-border);
+        }
+    }
+}
+.catalog__group-title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-xl);
+        letter-spacing: -0.025em;
+    }
+}
+.catalog__group-text {
+    font-size: var(--fs-xsm);
+    line-height: 1.2;
+
+    @include respond-to(laptop) {
+        font-size: var(--fs-sm);
+    }
+}
+.catalog__cards {
+    display: grid;
+    gap: var(--space-sm);
+
+    @include respond-to(tablet) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+
+    @include respond-to(laptop) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+// A service card. Phones: a small photo beside the name and price, then the text, jobs and buttons.
+// From 768px: the photo on top, then name, text, common jobs, a rule, the price and the buttons.
+.catalog__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+
+    @include respond-to(tablet) {
+        gap: var(--space-md);
+        padding: 0 0 var(--space-lg);
+        overflow: hidden;
+        outline: 1px solid var(--color-border);
+        outline-offset: -1px;
+
+        > :not(.catalog__card-top) {
+            margin-inline: var(--space-lg);
+        }
+    }
+}
+.catalog__card-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    @include respond-to(tablet) {
+        display: contents;
+    }
+}
+.catalog__photo {
+    flex: none;
+    width: 84px;
+    height: 84px;
+    border-radius: var(--round-md);
+    object-fit: cover;
+
+    @include respond-to(tablet) {
+        width: 100%;
+        height: 220px;
+        margin-bottom: var(--space-3xsm);
+        border-radius: 0;
+    }
+}
+.catalog__card-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+    min-width: 0;
+
+    @include respond-to(tablet) {
+        display: contents;
+    }
+}
+.catalog__name {
+    font-size: var(--fs-md);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+
+    @include respond-to(tablet) {
+        margin-inline: var(--space-lg);
+        font-size: var(--fs-lg);
+        letter-spacing: -0.02em;
+    }
+}
+.catalog__price {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+
+    @include respond-to(tablet) {
+        order: 1;
+        gap: 2px;
+        margin-inline: var(--space-lg);
+        padding-top: var(--space-md);
+        border-top: 1px solid var(--color-border);
+    }
+}
+.catalog__price-label {
+    font-size: var(--fs-3xsm);
+    line-height: 1.2;
+}
+.catalog__price-value {
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--color-primary);
+
+    @include respond-to(tablet) {
+        font-size: var(--fs-md);
+    }
+}
+.catalog__text {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+
+    @include respond-to(tablet) {
+        margin-top: calc(var(--space-2xsm) - var(--space-md));
+    }
+}
+.catalog__jobs-label {
+    display: none;
+
+    @include respond-to(tablet) {
+        display: block;
+        font-size: var(--fs-3xsm);
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--color-secondary);
+    }
+}
+.catalog__jobs {
+    @include respond-to(tablet) {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xsm);
+    }
+}
+.catalog__jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+
+    @include respond-to(tablet) {
+        gap: var(--space-xsm);
+    }
+}
+.catalog__job {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-xsm);
+    line-height: 1.2;
+}
+.catalog__tick {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--color-primary);
+
+    @include respond-to(laptop) {
+        width: 16px;
+        height: 16px;
+    }
+}
+.catalog__actions {
+    order: 2;
+    display: flex;
+    gap: var(--space-xsm);
+    margin-top: auto;
+    padding-top: var(--space-3xsm);
+
+    .btn {
+        flex: 1;
+        min-height: 46px;
+        padding-inline: var(--space-xsm);
+        font-size: var(--fs-xsm);
+    }
+
+    @include respond-to(tablet) {
+        padding-top: 0;
+    }
+}
+
+/*======== Not sure? Text us a photo ========*/
+// Phones: heading, the photo with the sample text over it, the three steps, the buttons.
+// From 992px: heading, steps and buttons on the left; the photo and text on the right.
+.text-photo {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+
+    @include respond-to(laptop) {
+        background-color: var(--color-background);
+    }
+}
+.text-photo__wrapper {
+    display: grid;
+    gap: var(--space-lg);
+
+    @include respond-to(laptop) {
+        grid-template-columns: 1fr 560px;
+        grid-template-areas:
+            "head media"
+            "steps media"
+            "actions media";
+        align-content: center;
+        align-items: center;
+        gap: var(--space-lg) var(--space-3xl);
+    }
+}
+.text-photo__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+
+    @include respond-to(laptop) {
+        grid-area: head;
+        gap: var(--space-lg);
+    }
+}
+.text-photo__lead {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+
+    @include respond-to(laptop) {
+        max-width: 540px;
+    }
+}
+// The photo with the sample text card overlapping its lower edge.
+.text-photo__media {
+    position: relative;
+    padding-bottom: 110px;
+
+    @include respond-to(laptop) {
+        grid-area: media;
+        align-self: center;
+        height: 440px;
+        padding-bottom: 0;
+    }
+}
+.text-photo__photo {
+    width: 100%;
+    height: 260px;
+    border-radius: var(--round-lg);
+    object-fit: cover;
+
+    @include respond-to(tablet) {
+        height: 400px;
+    }
+
+    @include respond-to(laptop) {
+        width: 480px;
+        height: 440px;
+    }
+}
+.text-photo__thread {
+    position: absolute;
+    top: 200px;
+    left: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    width: min(310px, calc(100% - 2 * var(--space-lg)));
+    margin: 0;
+    padding: var(--space-sm);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+    box-shadow: 0 12px 32px rgb(12 31 36 / 15%);
+
+    @include respond-to(tablet) {
+        top: auto;
+        bottom: 0;
+    }
+
+    @include respond-to(laptop) {
+        top: 250px;
+        bottom: auto;
+        left: 260px;
+        width: 300px;
+        padding: var(--space-md);
+    }
+}
+.text-photo__from {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+}
+.text-photo__avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    .icon {
+        width: 15px;
+        height: 15px;
+    }
+
+    @include respond-to(laptop) {
+        width: 32px;
+        height: 32px;
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+.text-photo__who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.text-photo__name {
+    font-size: var(--fs-2xsm);
+    font-weight: 700;
+    color: var(--color-heading-dark);
+}
+.text-photo__time {
+    font-size: var(--fs-3xsm);
+    color: #8a9a9e;
+}
+.text-photo__bubble {
+    margin: 0;
+    padding: var(--space-sm);
+    border-radius: var(--round-md);
+    background-color: var(--color-tint);
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+    color: var(--color-heading-dark);
+}
+.text-photo__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+
+    @include respond-to(laptop) {
+        grid-area: steps;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+    }
+}
+.text-photo__step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+
+    @include respond-to(laptop) {
+        gap: var(--space-xsm);
+    }
+}
+.text-photo__step-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+
+    .icon {
+        width: 17px;
+        height: 17px;
+    }
+
+    @include respond-to(laptop) {
+        width: 40px;
+        height: 40px;
+        background-color: var(--color-white);
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+.text-photo__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+
+    @include respond-to(tablet) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+    }
+
+    @include respond-to(laptop) {
+        grid-area: actions;
+    }
+}
+.text-photo__button {
+    gap: var(--space-xsm);
+    min-height: 52px;
+    font-size: var(--fs-sm);
+
+    .icon {
+        width: 17px;
+        height: 17px;
+    }
+
+    @include respond-to(laptop) {
+        min-height: 54px;
+        font-size: var(--fs-base);
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+
+/*======== Why choose us ========*/
+// Light green on phones (after the white Text us a photo); white from 992px (after the light green one).
+.why {
+    @include respond-to(laptop) {
+        background-color: var(--color-white);
+    }
+}

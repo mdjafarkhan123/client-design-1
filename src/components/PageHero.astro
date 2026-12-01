@@ -18,6 +18,8 @@ export interface HeroFact {
     long?: string;
     /** A star after the value (ratings). */
     star?: boolean;
+    /** Google's G before the value from 768px (a Google rating). */
+    google?: boolean;
 }
 interface Props {
     crumbs: Crumb[];
@@ -73,6 +75,11 @@ const hasForm = Astro.slots.has("form");
             <ul class="page-hero__facts">
                 {facts.slice(0, 4).map((fact) => (
                     <li class="page-hero__fact">
+                        {fact.google && (
+                            <span class="page-hero__source" aria-hidden="true">
+                                <Icon name="google-g" src="abovethefold" size={14} />
+                            </span>
+                        )}
                         <span class="page-hero__value">
                             {fact.value}
                             {fact.star && <Icon name="star-filled" src="abovethefold" size={16} className="page-hero__star" />}

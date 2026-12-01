@@ -3,7 +3,7 @@
  * The trade's services: the header's Services menu, the quote form's "What do you need?" list, and later the
  * homepage service cards and one page per service (/services/<slug>/).
  * Each entry: slug (its address, lower case with hyphens), name, short text, an optional price line
- * ("" hides it), and its photo: images/services/<slug>.jpg, described by `photoAlt`.
+ * ("" hides it), `jobs` (the three common jobs on /services/; the emergency service lists four), and its photo: images/services/<slug>.jpg, described by `photoAlt`.
  * `emergency: true` marks the 24/7 service; it shows only when client.js has `emergency: true`.
  * `page` is the service's own page (/services/<slug>/), section by section:
  *   seo, hero (title, accent, lead, facts for the green band), signs (the "Signs you need us" list beside a
@@ -20,6 +20,7 @@ export const services = [
         emergency: true,
         text: "Burst pipe, flooding or no water at all? A plumber at your door in about 60 minutes, day or night.",
         price: "",
+        jobs: ["Burst pipes", "Flooding", "No water", "Sewage backup"],
         photoAlt: "A plumber under a sink, head torch on, closing off a pipe that is spraying water",
         page: {
             seo: {
@@ -109,6 +110,7 @@ export const services = [
         name: "Drain cleaning",
         text: "Slow sinks, clogged toilets and backed-up main lines, cleared and camera-checked.",
         price: "From $99",
+        jobs: ["Clogged sinks, tubs and toilets", "Backed-up main lines", "Camera check after clearing"],
         photoAlt: "A plumber feeding a drain cable into the pipes under a kitchen sink",
         page: {
             seo: {
@@ -197,6 +199,7 @@ export const services = [
         name: "Water heaters",
         text: "Repair or same-day replacement of tank and tankless heaters. No hot water, no problem.",
         price: "From $149",
+        jobs: ["No hot water", "Tank or tankless swaps", "Same-day replacement"],
         photoAlt: "A plumber kneeling beside a new tank water heater, tightening its copper pipe",
         page: {
             seo: {
@@ -292,6 +295,7 @@ export const services = [
         name: "Leak detection",
         text: "We find hidden leaks behind walls and under slabs with acoustic and thermal tools.",
         price: "From $129",
+        jobs: ["Leaks under the slab", "Damp walls and ceilings", "Sudden high water bills"],
         photoAlt: "A plumber holding a thermal camera up to a damp wall to find a hidden leak",
         page: {
             seo: {
@@ -379,6 +383,7 @@ export const services = [
         name: "Sewer lines",
         text: "Camera inspection, hydro-jetting and trenchless repair for roots and broken pipes.",
         price: "Camera check $199",
+        jobs: ["Roots in the line", "Camera inspection", "Trenchless repair"],
         photoAlt: "A plumber in a front yard sending an inspection camera down the sewer cleanout",
         page: {
             seo: {
@@ -466,6 +471,7 @@ export const services = [
         name: "Toilets & faucets",
         text: "Running toilets, dripping faucets and new fixtures, installed and sealed properly.",
         price: "From $89",
+        jobs: ["Running or rocking toilets", "Dripping faucets", "New fixtures fitted"],
         photoAlt: "A plumber fitting a new faucet on a marble bathroom vanity",
         page: {
             seo: {
@@ -553,6 +559,7 @@ export const services = [
         name: "Repiping",
         text: "Whole-home repiping in PEX or copper, done in days with walls patched after.",
         price: "Free estimate",
+        jobs: ["Old galvanized pipes", "PEX or copper", "Walls patched after"],
         photoAlt: "A plumber fitting new white PEX pipes inside an opened wall",
         page: {
             seo: {

@@ -152,6 +152,17 @@
     width: 14px;
     height: 14px;
 }
+/* Google's G on a white tile before a Google rating, from 768px. */
+.page-hero__source {
+    display: none;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+}
 .page-hero__label {
     font-size: var(--fs-2xsm);
     line-height: 1.2;
@@ -210,6 +221,9 @@
         width: 18px;
         height: 18px;
     }
+    .page-hero__source {
+        display: inline-flex;
+    }
     .page-hero__label {
         font-size: var(--fs-sm);
     }
@@ -230,6 +244,7 @@
 @media (min-width: 992px) {
     .page-hero--form {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
     }
     .page-hero--form .page-hero__top {
         grid-area: 1 / 1;
@@ -241,6 +256,10 @@
     }
     .page-hero--form .page-hero__actions {
         display: none;
+    }
+    /* One line above the form when the lead is a sentence long (the services list). */
+    .page-hero--form .page-hero__lead {
+        max-width: 76rem;
     }
     .page-hero__form {
         position: relative;
@@ -255,5 +274,20 @@
         padding: 24px 28px;
         border: 0;
         box-shadow: 0 16px 40px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    }
+}
+/* From 1440px each band label stays on one line; the outer facts lose their outer padding, as in the design. */
+@media (min-width: 1440px) {
+    .page-hero__label {
+        white-space: nowrap;
+    }
+    .page-hero__facts {
+        padding-inline: var(--space-xl);
+    }
+    .page-hero__fact:first-child {
+        padding-left: 0;
+    }
+    .page-hero__fact:last-child {
+        padding-right: 0;
     }
 }
