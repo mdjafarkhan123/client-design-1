@@ -11,6 +11,10 @@ existing token stays, even when unused.
 A fluid token (`clamp`) keeps its phone value up to 390 px wide, then grows to its desktop value at 1440 px. Phones
 are designed at 360, so every phone from 360 to 390 gets the phone value unchanged.
 
+When an element's size differs between the phone and desktop designs and no fluid token has that pair, add one.
+`python3 .claude/skills/develop/scripts/fluid-token.py <phone px> <desktop px>` prints its value and names any
+token that already has it. Font sizes are `--fs-fluid-*`, spacing is `--space-fluid-*`.
+
 ## Critical CSS
 
 Critical CSS is the CSS a page's first screen needs at the phone and desktop widths, inlined in that page so the

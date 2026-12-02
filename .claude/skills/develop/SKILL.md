@@ -19,7 +19,11 @@ description: Building this Astro site in code - section structure, components, t
     - Critical CSS files (plain CSS, so they can't use the mixin): `@media (min-width: …)` with the same values.
     - JavaScript `matchMedia`: the same values.
 
-  When a design needs a width that isn't there, ask Jafar.
+    When a design needs a width that isn't there, ask Jafar.
+
+- **Sizes that grow with the screen are fluid.** A font size, gap, padding or margin that is one value on phones
+  and a bigger one on desktop uses one fluid token, set once, with no breakpoint ([styles.md](styles.md) § Tokens).
+  Breakpoints are for layout changes: columns, stacking, showing or hiding.
 - **Reuse components.** Look in `src/components` before writing markup, and extend an existing component's props
   while keeping its current uses working. A new component is only for markup used in two or more places, and Jafar
   approves it first: tell him what it is for, where it is reused and why no existing component fits. One-off
@@ -65,8 +69,3 @@ Example:
 
 **Done when** `python3 .claude/skills/develop/scripts/check-sections.py` shows no ERROR, and every CHECK it lists is
 a background or a full-bleed band.
-
-## Changing this skill
-
-When Jafar sets a standing rule for building, add it to this skill, in the one file where it belongs, written as
-the rule itself: no dates, names or history. A rule kept only in a campaign note is missed by the next agent.
