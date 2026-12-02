@@ -12,9 +12,9 @@ page for now. Built: homepage (2026-11-30), About (2026-12-01), service page and
 the frames' widths (develop skill), show it at desktop, then the next. Jafar runs the dev server. New phone designs are 360.
 
 **Current part:** 13b build ([note](parts/13b-build.md)). Reviews, town pages, Our work, Offers and Contact approved
-2026-12-02; thank-you built (`784734d`), blog committed (`5e6942e`), legal and 404 built (`395c867`). Next: form states. CMS needs: `docs/plans/contractor-site/cms-needs.md`.
+2026-12-02; thank-you built (`784734d`), blog committed (`5e6942e`), legal and 404 built (`395c867`), blog checked and fixed (`05ffe8b`). Next: form states. CMS needs: `docs/plans/contractor-site/cms-needs.md`.
 
-**Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
+**Also ready:** 7b real map (roadmap).
 
-**Blockers:** none; placeholder content. Waiting on Jafar: approve `/services/`, thank-you, legal and 404; save `design.pen`; review the
+**Blockers:** none. Waiting on Jafar: approve `/services/`, thank-you, legal, 404 and blog; say whether to commit the `blog.js` phone-band edit; save `design.pen`; review the
 CRM forms brief `docs/plans/contractor-site/crm-website-forms.md`.
