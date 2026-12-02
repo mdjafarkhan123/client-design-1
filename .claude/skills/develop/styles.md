@@ -8,8 +8,9 @@ blocks.
 Tokens live in `src/styles/critical.css`. Keep the existing names and their grouping; values may change. Every
 existing token stays, even when unused.
 
-A fluid token (`clamp`) keeps its phone value up to 390 px wide, then grows to its desktop value at 1440 px. Phones
-are designed at 360, so every phone from 360 to 390 gets the phone value unchanged.
+A fluid token (`clamp`) keeps its phone value up to 390 px wide, grows to its desktop value at the `desktop`
+breakpoint in `_mixins.scss` (1200 px), and keeps that value on wider screens. Phones are designed at 360, so every
+phone from 360 to 390 gets the phone value unchanged.
 
 When an element's size differs between the phone and desktop designs and no fluid token has that pair, add one.
 `python3 .claude/skills/develop/scripts/fluid-token.py <phone px> <desktop px>` prints its value and names any
