@@ -25,6 +25,8 @@ const longDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-
 export const legalCopy = {
     tabsLabel: "Legal pages",
     contents: "Contents",
+    // The document section's name for screen readers, so it is not a second "Privacy Policy" region.
+    documentLabel: (title) => `${title}, full text`,
     // Phones: "10 parts" beside the folded Contents.
     parts: (number) => `${number} parts`,
     effective: (date) => `Effective ${longDate(date)}`,

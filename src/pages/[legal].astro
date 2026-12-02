@@ -76,7 +76,7 @@ const crumbs = [{ label: page.tab }];
         </div>
     </section>
 
-    <section id="legal" class="legal" aria-labelledby="legal-heading">
+    <section id="legal" class="legal" aria-label={copy.documentLabel(page.title)}>
         <div class="legal__wrapper container">
             <nav class="legal__toc" aria-labelledby="legal-toc-heading">
                 <p id="legal-toc-heading" class="legal__toc-label">{copy.contents}</p>
