@@ -39644,7 +39644,7 @@
                           "content": "2015",
                           "lineHeight": 1,
                           "fontFamily": "$font-accent",
-                          "fontSize": 28,
+                          "fontSize": "$fs-accent-md",
                           "fontWeight": "normal",
                           "fontStyle": "italic"
                         },
@@ -39729,7 +39729,7 @@
                           "content": "2017",
                           "lineHeight": 1,
                           "fontFamily": "$font-accent",
-                          "fontSize": 28,
+                          "fontSize": "$fs-accent-md",
                           "fontWeight": "normal",
                           "fontStyle": "italic"
                         },
@@ -39814,7 +39814,7 @@
                           "content": "2019",
                           "lineHeight": 1,
                           "fontFamily": "$font-accent",
-                          "fontSize": 28,
+                          "fontSize": "$fs-accent-md",
                           "fontWeight": "normal",
                           "fontStyle": "italic"
                         },
@@ -39899,7 +39899,7 @@
                           "content": "2022",
                           "lineHeight": 1,
                           "fontFamily": "$font-accent",
-                          "fontSize": 28,
+                          "fontSize": "$fs-accent-md",
                           "fontWeight": "normal",
                           "fontStyle": "italic"
                         },
@@ -39981,7 +39981,7 @@
                           "content": "2026",
                           "lineHeight": 1,
                           "fontFamily": "$font-accent",
-                          "fontSize": 28,
+                          "fontSize": "$fs-accent-md",
                           "fontWeight": "normal",
                           "fontStyle": "italic"
                         },
@@ -171128,6 +171128,119 @@
     "color-error-light": {
       "type": "color",
       "value": "#FEF3F2"
+    },
+    "color-accent-hover": {
+      "type": "color",
+      "value": "#A3370A"
+    },
+    "color-success-light": {
+      "type": "color",
+      "value": "#E3F6EC"
+    },
+    "color-success-dark": {
+      "type": "color",
+      "value": "#17784A"
+    },
+    "color-dark-light": {
+      "type": "color",
+      "value": "#132C32"
+    },
+    "color-footer": {
+      "type": "color",
+      "value": "#08171B"
+    },
+    "color-footer-text": {
+      "type": "color",
+      "value": "#A9BDBD"
+    },
+    "color-footer-muted": {
+      "type": "color",
+      "value": "#8FA3A6"
+    },
+    "color-text-light": {
+      "type": "color",
+      "value": "#E3ECEC"
+    },
+    "color-text-soft": {
+      "type": "color",
+      "value": "#D3DEDF"
+    },
+    "color-text-muted": {
+      "type": "color",
+      "value": "#8A9A9E"
+    },
+    "color-placeholder": {
+      "type": "color",
+      "value": "#7D8E92"
+    },
+    "color-tint-text": {
+      "type": "color",
+      "value": "#D2EFE9"
+    },
+    "color-tertiary-pale": {
+      "type": "color",
+      "value": "#BDEFE4"
+    },
+    "color-tertiary-soft": {
+      "type": "color",
+      "value": "#7FE3CF"
+    },
+    "fs-2xl": {
+      "type": "number",
+      "value": 36
+    },
+    "fs-3xl": {
+      "type": "number",
+      "value": 40
+    },
+    "space-6xsm": {
+      "type": "number",
+      "value": 1
+    },
+    "space-5xsm": {
+      "type": "number",
+      "value": 2
+    },
+    "space-4xsm": {
+      "type": "number",
+      "value": 3
+    },
+    "space-4xl": {
+      "type": "number",
+      "value": 48
+    },
+    "space-5xl": {
+      "type": "number",
+      "value": 64
+    },
+    "space-6xl": {
+      "type": "number",
+      "value": 72
+    },
+    "space-7xl": {
+      "type": "number",
+      "value": 88
+    },
+    "space-8xl": {
+      "type": "number",
+      "value": 110
+    },
+    "space-fluid-3xl": {
+      "type": "number",
+      "value": [
+        {
+          "value": 96,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 48,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
     }
   },
   "fileToken": "4b01f7ba-fddf-46a6-acea-79cba1022c68"
