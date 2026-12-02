@@ -112,7 +112,7 @@ export const quoteForm = {
         ].filter((option) => emergency || !option.emergency),
     },
     name: { label: "Your name", placeholder: "Full name" },
-    phone: { label: "Phone", placeholder: "(555) 000-0000" },
+    phone: { label: "Phone", placeholder: "Best number" },
     zip: { label: "ZIP code", placeholder: `e.g. ${publicSite.address.postalCode}` },
     submit: "Get my free estimate",
     call: `Or call ${contact.phone}`,

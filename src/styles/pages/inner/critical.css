@@ -301,8 +301,8 @@
         box-shadow: var(--shadow-md);
     }
 }
-/* From 1440px each band label stays on one line; the outer facts lose their outer padding, as in the design. */
-@media (min-width: 1440px) {
+/* From 1366px (wide) each band label stays on one line; the outer facts lose their outer padding, as in the design. */
+@media (min-width: 1366px) {
     .page-hero__label {
         white-space: nowrap;
     }

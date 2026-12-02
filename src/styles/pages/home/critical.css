@@ -64,7 +64,7 @@
     flex-direction: column;
     justify-content: flex-end;
     gap: var(--space-sm);
-    min-height: clamp(54rem, 45.83rem + 20.95vw, 76rem);
+    min-height: clamp(54rem, 43.407rem + 27.16vw, 76rem);
     padding-inline: calc(max(var(--gutter), var(--space-md)) - var(--gutter));
     padding-bottom: var(--space-xl);
 }

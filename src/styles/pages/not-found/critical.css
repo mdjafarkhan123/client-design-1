@@ -8,7 +8,7 @@
 }
 .not-found__numerals {
     font-family: var(--font-heading);
-    font-size: clamp(12rem, 6rem + 15vw, 24rem);
+    font-size: clamp(12rem, 6.222rem + 14.815vw, 24rem);
     font-weight: 700;
     line-height: 0.9;
     color: var(--color-heading-dark);
