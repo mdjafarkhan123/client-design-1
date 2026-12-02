@@ -83,7 +83,7 @@
     width: 100%;
     height: 48px;
     margin: 0;
-    padding: 0 var(--space-xsm);
+    padding: 0 var(--space-sm);
     border: 1px solid var(--color-border);
     border-radius: var(--round-md);
     background-color: var(--color-background);
@@ -276,6 +276,11 @@
         align-items: center;
         gap: var(--space-sm);
     }
+    .quote-form--row .quote-form__availability {
+        min-height: 0;
+        gap: calc(var(--space-3xsm) + var(--space-5xsm));
+        padding: calc(var(--space-3xsm) + var(--space-6xsm)) calc(var(--space-2xsm) + var(--space-5xsm));
+    }
     .quote-form--row .quote-form__title {
         font-size: var(--fs-lg);
         white-space: nowrap;
@@ -283,9 +288,9 @@
     .quote-form--row .quote-form__head-call {
         display: inline-flex;
         align-items: center;
-        gap: var(--space-2xsm);
+        gap: calc(var(--space-3xsm) + var(--space-5xsm));
         margin-left: auto;
-        font-size: var(--fs-2xsm);
+        font-size: var(--fs-xsm);
         font-weight: 600;
         white-space: nowrap;
         color: var(--color-heading-dark);
@@ -303,16 +308,18 @@
     .quote-form--row .quote-form__when-pick {
         display: flex;
     }
-    .quote-form--row .quote-form__input {
-        padding-inline: var(--space-xsm);
-        font-size: var(--fs-xsm);
+    .quote-form--row .quote-form__field {
+        gap: calc(var(--space-3xsm) + var(--space-5xsm));
     }
-    .quote-form--row .quote-form__control .quote-form__input {
-        padding-left: var(--space-3xl);
+    .quote-form--row .quote-form__label {
+        font-size: var(--fs-3xsm);
+    }
+    .quote-form--row .quote-form__input {
+        font-size: var(--fs-sm);
     }
     .quote-form--row .quote-form__submit {
         min-height: 48px;
-        padding-inline: var(--space-md);
+        padding-inline: var(--space-lg);
         white-space: nowrap;
     }
 }
