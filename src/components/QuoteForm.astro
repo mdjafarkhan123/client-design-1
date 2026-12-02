@@ -1,7 +1,8 @@
 ---
-// Quote form card: homepage hero, contact, service and town pages. `layout="row"` (service and town pages, F2
-// hero) lays it out in one row from 992px, with "When?" as a dropdown and the call link in its head. One step, so
-// it sends without JavaScript.
+// Quote form card: homepage hero, contact, service, town and offers pages. `layout="row"` (service and town pages,
+// F2 hero) lays it out in one row from 992px, with "When?" as a dropdown and the call link in its head. `offers`
+// (offers page) adds a "Your offer" dropdown in place of the claimed-offer line. One step, so it sends without
+// JavaScript.
 // It posts to the client's lead webhook (client.js `leadWebhookUrl`); until one is connected, the demo opens the
 // thank-you page. Styles: styles/pages/sections/critical/quote-form.css.
 import Icon from "./Svg.astro";
@@ -18,8 +19,22 @@ interface Props {
     service?: string;
     /** The live line in place of the site's ("2 plumbers near Chatham today" on a town page). */
     availability?: string;
+    /** The form's title and button in place of the site's ("Claim your offer in 60 seconds"). */
+    title?: string;
+    submit?: string;
+    /** The coupons for a "Your offer" dropdown (offers page). offers.js chooses one when "Claim offer" is pressed. */
+    offers?: { id: string; amount: string; title: string; service?: string; ends?: string }[];
 }
-const { id = "quote", class: className, layout = "card", service, availability = copy.availability } = Astro.props;
+const {
+    id = "quote",
+    class: className,
+    layout = "card",
+    service,
+    availability = copy.availability,
+    title = copy.title,
+    submit = copy.submit,
+    offers,
+} = Astro.props;
 const row = layout === "row";
 const field = (name: string) => `${id}-${name}`;
 // Ten digits with any spaces, dots, dashes or brackets between them; a leading 1 or +1 is allowed.
@@ -40,7 +55,7 @@ const webhook = publicSite.leadWebhookUrl;
             <span class="quote-form__live" aria-hidden="true"></span>
             {availability}
         </p>
-        <h2 id={field("title")} class="quote-form__title">{copy.title}</h2>
+        <h2 id={field("title")} class="quote-form__title">{title}</h2>
         <p class="quote-form__lead">{copy.lead}</p>
         {
             row && (
@@ -52,14 +67,53 @@ const webhook = publicSite.leadWebhookUrl;
         }
     </div>
 
-    <!-- Filled by offers.js when a visitor claims an offer, so the office sees which deal it was. -->
-    <p class="quote-form__offer" hidden>
-        <span>{copy.offer} <strong class="quote-form__offer-name"></strong></span>
-        <button class="quote-form__offer-remove" type="button" aria-label={copy.removeOffer}>
-            <Icon name="x" src="abovethefold" size={14} />
-        </button>
-    </p>
-    <input class="quote-form__offer-input" type="hidden" name="offer" value="" />
+    {
+        offers ? (
+            /* A native dropdown; with scripts, offers.js draws the chosen offer in the box under it (two lines on
+               phones) and keeps the dropdown on top, invisible, so it still opens and takes the keyboard. */
+            <div class="quote-form__field quote-form__offer-field">
+                <label class="quote-form__label" for={field("offer")}>{copy.offerField.label}</label>
+                <div class="quote-form__control quote-form__offer-control">
+                    <span class="quote-form__offer-box" aria-hidden="true">
+                        <span class="quote-form__offer-icon">
+                            <Icon name="ticket-percent" size={18} />
+                        </span>
+                        <span class="quote-form__offer-text">
+                            <span class="quote-form__offer-amount"></span>
+                            <span class="quote-form__offer-title"></span>
+                        </span>
+                    </span>
+                    <Icon name="ticket-percent" size={18} className="quote-form__icon" />
+                    <select class="quote-form__input quote-form__input--select quote-form__offer-select" id={field("offer")} name="offer">
+                        <option value="">{copy.offerField.none}</option>
+                        {offers.map((offer) => (
+                            <option
+                                value={offer.id}
+                                data-amount={offer.amount}
+                                data-title={offer.title}
+                                data-service={offer.service}
+                                data-ends={offer.ends}
+                            >
+                                {offer.amount} · {offer.title}
+                            </option>
+                        ))}
+                    </select>
+                    <Icon name="chevron-down" src="abovethefold" size={17} className="quote-form__trail" />
+                </div>
+            </div>
+        ) : (
+            <>
+                {/* Filled by offers.js when a visitor claims an offer, so the office sees which deal it was. */}
+                <p class="quote-form__offer" hidden>
+                    <span>{copy.offer} <strong class="quote-form__offer-name"></strong></span>
+                    <button class="quote-form__offer-remove" type="button" aria-label={copy.removeOffer}>
+                        <Icon name="x" src="abovethefold" size={14} />
+                    </button>
+                </p>
+                <input class="quote-form__offer-input" type="hidden" name="offer" value="" />
+            </>
+        )
+    }
 
     <div class="quote-form__field">
         <label class="quote-form__label" for={field("service")}>{copy.service.label}</label>
@@ -159,7 +213,7 @@ const webhook = publicSite.leadWebhookUrl;
     <input type="hidden" name="page" value={Astro.url.pathname} />
 
     <button class="btn btn--primary btn--block quote-form__submit" type="submit">
-        {copy.submit}
+        {submit}
         <Icon name="arrow-right" src="abovethefold" size={18} />
     </button>
 

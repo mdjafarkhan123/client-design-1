@@ -1,0 +1,284 @@
+---
+// Offers & financing: every deal in one place, claimed in one step, and how monthly payments work for a bigger job.
+// Sections (agreed 2026-12-01): page hero and band; Current offers (a ticket per coupon, white); Claim your offer
+// (the quote form with the offer chosen, light green); Financing explained (white); FAQ (light green); final call
+// to action. Design: design.pen "Offers — desktop 1440 · v1" and "Offers — mobile 390 · v1".
+// "Claim offer" chooses the coupon in this page's form (offers.js); without scripts it opens the form with the
+// offer in the address, and the visitor picks it in "Your offer". No coupons hide Current offers and the form's
+// offer field; no financing hides Financing explained.
+// First-screen styles: pages/inner/critical.css (hero) and pages/offers/critical.css (the start of Current offers);
+// the quote form's styles load deferred (criticalLater); the rest is in offers.scss and sections.scss.
+import Layout from "../layout/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import Faq from "../components/Faq.astro";
+import CallToAction from "../components/CallToAction.astro";
+import Icon from "../components/Svg.astro";
+import { photo } from "../assets/media";
+import { contactLinks, publicSite } from "../data/client.js";
+import { offersPage as copy } from "../trade/data/offers-page.js";
+import { coupons, financing, offersFinePrint } from "../trade/data/offers.js";
+import offersCriticalCss from "../styles/pages/offers/critical.css?raw";
+import quoteFormCss from "../styles/pages/sections/critical/quote-form.css?url";
+import offersStyle from "../styles/pages/offers/offers.scss?url";
+
+const crumbs = [{ label: copy.crumb }];
+const { hero, claim } = copy;
+
+// Coupons past their last day are left out of the build; offers.js hides them in the browser when the build is
+// older than the date.
+const today = new Date().toISOString().slice(0, 10);
+const liveCoupons = coupons.filter((coupon) => !coupon.ends || coupon.ends >= today).slice(0, 3);
+const couponDay = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const claimHref = (id: string) => `/offers/?offer=${id}#quote`;
+
+const faqQuestions = copy.questions.filter((item) => !item.financing || financing);
+const pageUrl = new URL("/offers/", publicSite.websiteUrl).href;
+const schema = faqQuestions.length
+    ? [
+          {
+              "@type": "FAQPage",
+              "@id": `${pageUrl}#faq`,
+              mainEntity: faqQuestions.map((item) => ({
+                  "@type": "Question",
+                  name: item.question,
+                  acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+          },
+      ]
+    : [];
+---
+
+<Layout
+    critical={[offersCriticalCss]}
+    criticalLater={[quoteFormCss]}
+    title={copy.seo.title}
+    description={copy.seo.description}
+    breadcrumbs={crumbs}
+    schema={schema}
+>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title}
+        accent={hero.accent}
+        lead={hero.lead}
+        image={photo("offers/hero", "Offers hero")}
+        imageAlt={hero.imageAlt}
+        call={hero.call}
+        quote={hero.quote}
+        facts={hero.facts}
+    />
+
+    {
+        liveCoupons.length > 0 && (
+            <section id="current-offers" class="coupons" aria-labelledby="coupons-heading">
+                <div class="coupons__wrapper container">
+                    <div class="coupons__head">
+                        <div class="coupons__heading">
+                            <p class="eyebrow">{copy.coupons.label}</p>
+                            <h2 id="coupons-heading" class="coupons__title">
+                                {copy.coupons.title} <span class="marked-text marked-text--line">{copy.coupons.accent}</span>
+                            </h2>
+                        </div>
+                        <p class="coupons__intro">{copy.coupons.intro}</p>
+                    </div>
+                    <ul class="coupons__list" role="list">
+                        {liveCoupons.map((coupon, index) => (
+                            <li class="coupons__ticket" data-ends={coupon.ends}>
+                                <div class="coupons__stub">
+                                    <p class="coupons__number">{copy.coupons.number(index)}</p>
+                                    <p class="coupons__amount">{coupon.amount}</p>
+                                    <p class="coupons__ends">
+                                        {coupon.ends ? (
+                                            <>
+                                                <Icon name="calendar" src="abovethefold" size={16} />
+                                                <span>
+                                                    {copy.coupons.ends}{" "}
+                                                    <time datetime={coupon.ends}>{couponDay.format(new Date(coupon.ends))}</time>
+                                                </span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Icon name="infinity" size={16} />
+                                                {copy.coupons.always}
+                                            </>
+                                        )}
+                                    </p>
+                                </div>
+                                <span class="coupons__perforation" aria-hidden="true" />
+                                <div class="coupons__body">
+                                    <h3 class="coupons__name">{coupon.title}</h3>
+                                    <p class="coupons__text">{coupon.text}</p>
+                                    {coupon.terms?.length > 0 && (
+                                        <ul class="coupons__terms" role="list">
+                                            {coupon.terms.slice(0, 3).map((term) => (
+                                                <li class="coupons__term">
+                                                    <Icon name="check" src="abovethefold" size={16} />
+                                                    {term}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+                                <div class="coupons__actions">
+                                    <a
+                                        class="btn btn--primary coupons__button"
+                                        href={claimHref(coupon.id)}
+                                        data-offer={coupon.id}
+                                        data-offer-name={`${coupon.amount} ${coupon.title}`}
+                                    >
+                                        {copy.coupons.claim}
+                                        <span class="visually-hidden">, {copy.coupons.hint(coupon)}</span>
+                                        <Icon name="arrow-right" src="abovethefold" size={18} />
+                                    </a>
+                                    <a class="btn btn--outline coupons__button coupons__button--call" href={contactLinks.tel}>
+                                        <Icon name="phone" src="abovethefold" size={17} />
+                                        {copy.coupons.call}
+                                        <span class="visually-hidden">, {copy.coupons.hint(coupon)}</span>
+                                    </a>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                    {offersFinePrint && (
+                        <p class="coupons__fine">
+                            <Icon name="info" size={15} />
+                            {offersFinePrint}
+                        </p>
+                    )}
+                </div>
+            </section>
+        )
+    }
+
+    <section id="claim" class="claim" aria-labelledby="claim-heading">
+        <div class="claim__wrapper container">
+            <div class="claim__head">
+                <p class="eyebrow eyebrow--light">{claim.label}</p>
+                <h2 id="claim-heading" class="claim__title">
+                    {claim.title} <span class="marked-text marked-text--line">{claim.accent}</span>
+                </h2>
+                <p class="claim__intro">{claim.intro}</p>
+            </div>
+            <QuoteForm
+                class="claim__form"
+                title={claim.form.title}
+                submit={claim.form.submit}
+                offers={liveCoupons.length > 0 ? liveCoupons : undefined}
+            />
+            <ol class="claim__steps" role="list">
+                {
+                    claim.steps.map((step, index) => (
+                        <li class="claim__step">
+                            <span class="claim__number" aria-hidden="true">
+                                {index + 1}
+                            </span>
+                            <div class="claim__step-text">
+                                <h3 class="claim__step-title">{step.title}</h3>
+                                <p class="claim__step-desc">{step.text}</p>
+                            </div>
+                        </li>
+                    ))
+                }
+            </ol>
+        </div>
+    </section>
+
+    {
+        financing && (
+            <section id="financing" class="financing" aria-labelledby="financing-heading">
+                <div class="financing__wrapper container">
+                    <div class="financing__head">
+                        <p class="eyebrow">{copy.financing.label}</p>
+                        <h2 id="financing-heading" class="financing__title">
+                            {copy.financing.title} <span class="marked-text marked-text--line">{copy.financing.accent}</span>
+                        </h2>
+                        <p class="financing__intro">{copy.financing.intro}</p>
+                    </div>
+
+                    {financing.examples?.length > 0 && (
+                        <div class="financing__panel">
+                            <div class="financing__panel-head">
+                                <p class="financing__panel-label">{copy.financing.examples.label}</p>
+                                <p class="financing__from">
+                                    {copy.financing.examples.from} <strong class="financing__amount">{copy.financing.examples.amount}</strong>
+                                </p>
+                            </div>
+                            <table class="financing__table">
+                                <caption class="visually-hidden">{copy.financing.examples.caption}</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">{copy.financing.examples.job}</th>
+                                        <th scope="col" class="financing__price">
+                                            {copy.financing.examples.price}
+                                        </th>
+                                        <th scope="col" class="financing__monthly">
+                                            {copy.financing.examples.monthly}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {financing.examples.map((example) => (
+                                        <tr>
+                                            <th scope="row" class="financing__job">
+                                                {example.job}
+                                                <span class="financing__job-price">{copy.financing.examples.priceShort(example.price)}</span>
+                                            </th>
+                                            <td class="financing__price">{example.price}</td>
+                                            <td class="financing__monthly">{example.monthly}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                            {financing.footnote && <p class="financing__footnote">{financing.footnote}</p>}
+                        </div>
+                    )}
+
+                    {financing.steps?.length > 0 && (
+                        <ul class="financing__steps" role="list">
+                            {financing.steps.map((step) => (
+                                <li class="financing__step">
+                                    <span class="financing__icon" aria-hidden="true">
+                                        <Icon name={step.icon} size={20} />
+                                    </span>
+                                    <div class="financing__step-text">
+                                        <h3 class="financing__step-title">{step.title}</h3>
+                                        <p class="financing__step-desc">{step.text}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+
+                    <div class="financing__action">
+                        {financing.url ? (
+                            <>
+                                <a class="btn btn--primary financing__button" href={financing.url} target="_blank" rel="noopener">
+                                    {financing.button}
+                                    <span class="visually-hidden">, {copy.financing.newTab}</span>
+                                    <Icon name="arrow-up-right" src="abovethefold" size={18} />
+                                </a>
+                                <p class="financing__note">{copy.financing.note}</p>
+                            </>
+                        ) : (
+                            /* No lender connected yet: the button opens the form on this page. */
+                            <a class="btn btn--primary financing__button" href="#quote">
+                                {financing.button}
+                                <Icon name="arrow-right" src="abovethefold" size={18} />
+                            </a>
+                        )}
+                    </div>
+                </div>
+            </section>
+        )
+    }
+
+    <Faq questions={faqQuestions} copy={copy.faq} />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={offersStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={offersStyle} /></noscript>
+    </Fragment>
+</Layout>

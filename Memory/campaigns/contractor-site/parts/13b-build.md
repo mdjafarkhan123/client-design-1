@@ -17,13 +17,14 @@ in data has its page; Jafar approves each page (desktop first)
   201 stepped sizes now fluid (`f192e83`, `4dda26f`); 10-digit phone check (`5f3eea5`)
 - [ ] Reviews, town pages and Our work (`518bbfa`) built and checked 2026-12-02, waiting for Jafar
   ([Reviews note](13b-reviews.md), [town note](9-town-page.md), [Our work note](10-our-work.md))
-- [ ] Contact built and checked 2026-12-02 on branch `contact-page`, waiting to merge ([note](11-contact.md))
-- [ ] Then offers, thank-you, blog list and post, legal, 404 (rebuild the starter to `LtKvP`),
-  form states
+- [ ] Offers (`7d7223c`) built and checked 2026-12-02, waiting for Jafar ([note](11-offers.md))
+- [ ] Contact (`0963483`) built and checked 2026-12-02, waiting for Jafar ([note](11-contact.md))
+- [ ] Then thank-you, blog list and post, legal, 404 (rebuild the starter to `LtKvP`), form states
 
 ## Next
 
-Merge Contact ([note](11-contact.md)); Offers is claimed by another agent. Show Jafar `/services/`, Reviews, town pages and Our work at desktop.
+Thank-you ([note](11-thank-you.md)). Show Jafar `/services/`, Reviews, town pages, Our work, Offers and Contact
+at desktop.
 
 **`design.pen`:** unsaved in Pencil: 40 new fluid-token variables, review dates hidden, the All reviews intro
 without "dates". Ask Jafar to save, then commit it.
@@ -32,6 +33,11 @@ without "dates". Ask Jafar to save, then commit it.
 
 - Global `button` styles in `globals/base.scss` set `width: 100%` and `12px 20px` padding: a button without `.btn`
   needs `width: auto` and its own padding (found on Our work, 2026-12-02).
+
+- The dev server returns 500 "MissingSharp" for every `/_image` (2026-12-02); `npm run build` is fine. Jafar to
+  restart `npm run dev`.
+- `public/sprite.svg`: the Contact copy adds `message-square-text` at the file's end, where Offers added three
+  icons; keep both sides when merging.
 
 - Ask Jafar before building the blog post's Related guides: it needs the homepage Tips section as a component.
 - Forms stay minimal (post to `leadWebhookUrl`, else `/thank-you/`); the CRM link is settled after the build. Failure and field-error states:

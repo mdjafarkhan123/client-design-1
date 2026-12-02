@@ -85,6 +85,9 @@ const SECTION_MODULES = {
     ".reviews": () => import("./modules/reviews.js"),
     ".work": () => import("./modules/work.js"),
     ".offers": () => import("./modules/offers.js"),
+    // Offers page: its tickets and its form's "Your offer" dropdown (offers.js starts once).
+    ".coupons": () => import("./modules/offers.js"),
+    ".claim": () => import("./modules/offers.js"),
     ".faq": () => import("./modules/faq.js"),
     ".wall": () => import("./modules/wall.js"),
     ".projects": () => import("./modules/projects.js"),

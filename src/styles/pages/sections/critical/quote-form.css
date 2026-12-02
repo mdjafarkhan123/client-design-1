@@ -248,6 +248,121 @@
     color: inherit;
     cursor: pointer;
 }
+/* "Your offer" (offers page). Without scripts the native dropdown shows; offers.js marks the field enhanced and
+   draws the chosen offer in the box, with the dropdown over it, invisible. Phones: the amount over the title beside
+   a filled ticket; from 1200px one line. */
+.quote-form__offer-box {
+    display: none;
+}
+.quote-form__offer-field.is-enhanced .quote-form__offer-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    width: 100%;
+    min-height: 64px;
+    padding: var(--space-xsm) calc(var(--space-3xl) + var(--space-3xsm)) var(--space-xsm) var(--space-xsm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-md);
+    background-color: var(--color-background);
+    transition: border-color var(--transition);
+}
+.quote-form__offer-field.is-enhanced .quote-form__icon {
+    display: none;
+}
+.quote-form__offer-field.is-enhanced .quote-form__offer-select {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+}
+.quote-form__offer-control:hover .quote-form__offer-box,
+.quote-form__offer-field.is-chosen .quote-form__offer-box {
+    border-color: var(--color-primary);
+}
+.quote-form__offer-field.is-chosen .quote-form__offer-box {
+    background-color: var(--color-tint);
+}
+.quote-form__offer-control:has(:focus-visible) .quote-form__offer-box {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.quote-form__offer-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--round-sm);
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+}
+.quote-form__offer-field.is-chosen .quote-form__offer-icon {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.quote-form__offer-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5xsm);
+    min-width: 0;
+    line-height: 1.25;
+}
+.quote-form__offer-amount {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--color-heading-dark);
+}
+.quote-form__offer-field.is-chosen .quote-form__offer-amount {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+.quote-form__offer-title {
+    font-size: var(--fs-xsm);
+    font-weight: 500;
+    color: var(--color-heading-dark);
+}
+.quote-form__offer-title:empty {
+    display: none;
+}
+.quote-form__offer-field.is-enhanced .quote-form__trail {
+    color: var(--color-text-dark);
+}
+@media (min-width: 1200px) {
+    .quote-form__offer-field.is-enhanced .quote-form__offer-box {
+        min-height: 48px;
+        padding-block: 0;
+        padding-left: var(--space-sm);
+    }
+    .quote-form__offer-icon,
+    .quote-form__offer-field.is-chosen .quote-form__offer-icon {
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        color: var(--color-primary);
+    }
+    .quote-form__offer-text {
+        flex-direction: row;
+        gap: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    .quote-form__offer-amount,
+    .quote-form__offer-field.is-chosen .quote-form__offer-amount,
+    .quote-form__offer-title {
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: var(--color-heading-dark);
+    }
+    .quote-form__offer-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .quote-form__offer-title::before {
+        content: "\00a0·\00a0";
+    }
+}
 /* The one-row form (layout="row"): stacked like the card on phones; from 992px the head runs in one line with the
    call link at its end, then every field and the button in one row. "When?" is a dropdown there (quote-form.js
    sends it in place of the segments). */
