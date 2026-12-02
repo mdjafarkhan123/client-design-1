@@ -10,7 +10,8 @@ export function init() {
     document.querySelectorAll(".work__videos").forEach(setUpPlayer);
 }
 
-function setUpCompare(compare) {
+// Also used by projects.js (the work page's cards, featured job and viewer).
+export function setUpCompare(compare) {
     const range = compare.querySelector(".work__range");
     if (!range) return;
 

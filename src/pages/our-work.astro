@@ -1,0 +1,463 @@
+---
+// Our work: real jobs, so a visitor can see what we do and what it costs, then ask for a price.
+// Sections (agreed 2026-12-01): page hero, Projects (videos first, then the job photos, a before/after slider when
+// the job has a before photo; filters by kind and by service; any card opens the viewer), Featured job, final call
+// to action. Design: design.pen "Our work — desktop 1440 · v1" and "Our work — mobile 390 · v1", viewers
+// D90Hnu, wElF7 (desktop) and qsOBs, OLT7y (phone).
+// Without JavaScript every card shows, the filters stay hidden, a video card opens the video file and a photo card
+// the full-size photo. With it (code/modules/projects.js) the filters work, the first 9 cards show (6 on phones)
+// and a card opens the viewer. The sliders reuse the homepage Our work section's classes (work__compare…).
+// First-screen styles: pages/inner/critical.css (hero) and pages/our-work/critical.css (the Projects heading);
+// the rest is in our-work.scss.
+import { Image, getImage } from "astro:assets";
+import Layout from "../layout/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import Icon from "../components/Svg.astro";
+import { photo, video } from "../assets/media";
+import { contactLinks } from "../data/client.js";
+import { workPage as copy } from "../trade/data/work-page.js";
+import { jobPhotos, jobVideos } from "../trade/data/work.js";
+import { services } from "../trade/data/services.js";
+import { areas } from "../trade/data/areas.js";
+import workCriticalCss from "../styles/pages/our-work/critical.css?raw";
+import workStyle from "../styles/pages/our-work/our-work.scss?url";
+
+const crumbs = [{ label: copy.crumb }];
+const { hero, projects: text, viewer, featured } = copy;
+
+const serviceOf = (slugs: string[] = []) => services.find((service) => slugs.includes(service.slug));
+const townOf = (slugs: string[] = []) => areas.find((area) => slugs.includes(area.slug));
+const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" · ");
+
+// Every project as one card: videos first, then jobs with a before photo, then the other jobs.
+const photoJobs = [...jobPhotos.filter((job) => job.before), ...jobPhotos.filter((job) => !job.before)];
+const cards = await Promise.all([
+    ...jobVideos.map(async (clip) => {
+        const service = serviceOf(clip.services);
+        return {
+            kind: "video",
+            service,
+            town: townOf(clip.towns),
+            title: clip.title,
+            text: clip.text,
+            story: Boolean(clip.story),
+            poster: photo(clip.poster, "Our work page"),
+            alt: "",
+            href: video(clip.file, clip.title),
+            footer: clip.kind,
+            length: clip.length,
+        };
+    }),
+    ...photoJobs.map(async (job) => {
+        const after = photo(job.photo, "Our work page");
+        return {
+            kind: "photo",
+            service: serviceOf(job.services),
+            town: townOf(job.towns),
+            title: job.title || job.label || "",
+            problem: job.problem,
+            fix: job.fix,
+            text: [job.problem, job.fix].filter(Boolean).join(" "),
+            time: job.time,
+            price: job.price,
+            after,
+            alt: job.alt,
+            before: job.before ? photo(job.before, "Our work page") : undefined,
+            beforeAlt: job.beforeAlt || "",
+            href: (await getImage({ src: after, width: 1600 })).src,
+        };
+    }),
+]);
+const counts = {
+    all: cards.length,
+    video: cards.filter((card) => card.kind === "video").length,
+    photo: cards.filter((card) => card.kind === "photo").length,
+};
+// The service filter: each service with at least one project, in services.js order. Hidden for a single service.
+const serviceFilters = services
+    .map((service) => ({ ...service, count: cards.filter((card) => card.service?.slug === service.slug).length }))
+    .filter((service) => service.count > 0);
+const showServices = serviceFilters.length > 1;
+const limit = { phone: 6, wide: 9 };
+const cardSizes = "(min-width: 1200px) 400px, (min-width: 768px) 50vw, 100vw";
+
+const featuredService = services.find((service) => service.slug === featured.service);
+const featuredTown = areas.find((area) => area.slug === featured.town);
+---
+
+<Layout critical={[workCriticalCss]} title={copy.seo.title} description={copy.seo.description} breadcrumbs={crumbs}>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title}
+        accent={hero.accent}
+        lead={hero.lead}
+        image={photo("work/hero", "Our work hero")}
+        imageAlt={hero.imageAlt}
+        call={hero.call}
+        quote={hero.quote}
+        facts={hero.facts}
+    />
+
+    {
+        cards.length > 0 && (
+            <section id="projects" class="projects" aria-labelledby="projects-heading" data-limit-phone={limit.phone} data-limit-wide={limit.wide}>
+                <div class="projects__wrapper container">
+                    <div class="projects__head">
+                        <div class="projects__heading">
+                            <p class="eyebrow">{text.label}</p>
+                            <h2 id="projects-heading" class="projects__title">
+                                {text.title} <span class="marked-text marked-text--line">{text.accent}</span>
+                            </h2>
+                        </div>
+                        <div class="projects__aside">
+                            <p class="projects__intro">{text.intro}</p>
+                            {counts.video > 0 && counts.photo > 0 && (
+                                <div class="projects__kinds" role="group" aria-label={text.kindsLabel} hidden>
+                                    {[
+                                        { kind: "all", label: text.all, count: counts.all },
+                                        { kind: "video", label: text.videos, count: counts.video, icon: "play-filled" },
+                                        { kind: "photo", label: text.photos, count: counts.photo, icon: "image" },
+                                    ].map((option) => (
+                                        <button
+                                            class="projects__kind"
+                                            type="button"
+                                            aria-pressed={option.kind === "all" ? "true" : "false"}
+                                            data-kind={option.kind}
+                                            data-name={option.label}
+                                        >
+                                            {option.icon && <Icon name={option.icon} size={14} />}
+                                            {option.label}
+                                            <span class="projects__count">{option.count}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {showServices && (
+                        <div class="projects__services" hidden>
+                            <div class="projects__chips" role="group" aria-label={text.servicesLabel}>
+                                <button class="projects__chip" type="button" aria-pressed="true" data-service="">
+                                    {text.all}
+                                    <span class="projects__count">{counts.all}</span>
+                                </button>
+                                {serviceFilters.map((service) => (
+                                    <button class="projects__chip" type="button" aria-pressed="false" data-service={service.slug} data-name={service.name}>
+                                        {service.name}
+                                        <span class="projects__count">{service.count}</span>
+                                    </button>
+                                ))}
+                            </div>
+                            <label class="projects__select">
+                                <Icon name="sliders-horizontal" size={16} className="projects__select-icon" />
+                                <span class="projects__select-label">{text.show}</span>
+                                <select class="projects__select-input" aria-label={text.servicesLabel}>
+                                    <option value="">
+                                        {text.allServices} ({counts.all})
+                                    </option>
+                                    {serviceFilters.map((service) => (
+                                        <option value={service.slug}>
+                                            {service.name} ({service.count})
+                                        </option>
+                                    ))}
+                                </select>
+                                <Icon name="chevron-down" src="abovethefold" size={18} className="projects__select-chevron" />
+                            </label>
+                        </div>
+                    )}
+
+                    <ul id="projects-list" class="projects__list" role="list">
+                        {cards.map((card) => (
+                            <li
+                                class="projects__card"
+                                tabindex="-1"
+                                data-kind={card.kind}
+                                data-service={card.service?.slug || ""}
+                                data-meta={join(
+                                    card.kind === "video" && card.story ? text.storyTag : undefined,
+                                    card.service?.name,
+                                    card.town?.name,
+                                    card.time,
+                                    card.price,
+                                )}
+                                data-text={card.text}
+                                data-video={card.kind === "video" ? card.href : undefined}
+                            >
+                                {card.kind === "video" && (
+                                    <a class="projects__media projects__media--video" href={card.href} data-open>
+                                        <Image class="projects__shot" src={card.poster} alt="" widths={[400, 800, 1260]} sizes={cardSizes} />
+                                        <span class:list={["projects__tag", { "projects__tag--story": card.story }]}>
+                                            <Icon name={card.story ? "star-filled" : "play-filled"} src={card.story ? "abovethefold" : "sprite"} size={11} />
+                                            {card.story ? text.storyTag : text.videoTag}
+                                        </span>
+                                        <span class="projects__play" aria-hidden="true">
+                                            <Icon name="play-filled" size={22} />
+                                        </span>
+                                        {card.length && <span class="projects__length">{card.length}</span>}
+                                        <span class="visually-hidden">{text.play(card.title)}</span>
+                                    </a>
+                                )}
+                                {card.kind === "photo" && card.before && (
+                                    <div class="projects__media work__compare" style="--position: 50%">
+                                        <Image class="work__shot" src={card.after} alt={card.alt} widths={[400, 800, 1260]} sizes={cardSizes} />
+                                        <Image
+                                            class="work__shot work__shot--before"
+                                            src={card.before}
+                                            alt={card.beforeAlt}
+                                            widths={[400, 800, 1260]}
+                                            sizes={cardSizes}
+                                        />
+                                        <span class="work__tag work__tag--before" aria-hidden="true">
+                                            {text.before}
+                                        </span>
+                                        <span class="work__tag work__tag--after" aria-hidden="true">
+                                            {text.after}
+                                        </span>
+                                        <span class="work__handle" aria-hidden="true">
+                                            <span class="work__knob">
+                                                <Icon name="chevrons-left-right" size={18} />
+                                            </span>
+                                        </span>
+                                        <input class="work__range" type="range" min="0" max="100" value="50" aria-label={text.sliderLabel} hidden />
+                                        <a class="projects__open" href={card.href} data-open>
+                                            <Icon name="maximize-2" size={16} />
+                                            <span class="visually-hidden">{text.open(card.title)}</span>
+                                        </a>
+                                    </div>
+                                )}
+                                {card.kind === "photo" && !card.before && (
+                                    <a class="projects__media" href={card.href} data-open>
+                                        <Image class="projects__shot" src={card.after} alt={card.alt} widths={[400, 800, 1260]} sizes={cardSizes} />
+                                        <span class="projects__open">
+                                            <Icon name="maximize-2" size={16} />
+                                        </span>
+                                        <span class="visually-hidden">{text.open(card.title)}</span>
+                                    </a>
+                                )}
+                                <div class="projects__body">
+                                    {(card.service || card.town) && <p class="projects__where">{join(card.service?.name, card.town?.name)}</p>}
+                                    <h3 class="projects__name">{card.title}</h3>
+                                    {card.kind === "video" && card.text && <p class="projects__text">{card.text}</p>}
+                                    {card.kind === "photo" && (card.problem || card.fix) && (
+                                        <dl class="projects__details">
+                                            {card.problem && (
+                                                <div class="projects__detail">
+                                                    <dt>{text.problem}</dt>
+                                                    <dd>{card.problem}</dd>
+                                                </div>
+                                            )}
+                                            {card.fix && (
+                                                <div class="projects__detail">
+                                                    <dt>{text.fix}</dt>
+                                                    <dd>{card.fix}</dd>
+                                                </div>
+                                            )}
+                                        </dl>
+                                    )}
+                                    <div class="projects__footer">
+                                        <p class="projects__facts">
+                                            {card.kind === "video" && card.footer && (
+                                                <span class="projects__fact">
+                                                    <Icon name="video" size={14} />
+                                                    {card.footer}
+                                                </span>
+                                            )}
+                                            {card.time && (
+                                                <span class="projects__fact">
+                                                    <Icon name="timer" size={14} />
+                                                    <span class="visually-hidden">{text.time}:</span>
+                                                    {card.time}
+                                                </span>
+                                            )}
+                                            {card.price && (
+                                                <span class="projects__fact">
+                                                    <Icon name="tag" size={14} />
+                                                    <span class="visually-hidden">{text.price}:</span>
+                                                    {card.price}
+                                                </span>
+                                            )}
+                                        </p>
+                                        {card.service && (
+                                            <a class="projects__service" href={`/services/${card.service.slug}/`}>
+                                                <span class="visually-hidden">{text.serviceLink(card.service.name)}: </span>
+                                                <span aria-hidden="true">{card.service.name}</span>
+                                                <Icon name="arrow-right" src="abovethefold" size={14} />
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <p class="projects__none" hidden>
+                        {text.none}
+                    </p>
+                    <div class="projects__more">
+                        <button class="btn btn--outline projects__show" type="button" aria-controls="projects-list" hidden>
+                            {text.showMore}
+                            <Icon name="chevron-down" src="abovethefold" size={18} />
+                        </button>
+                        <p class="projects__shown" aria-live="polite" data-template={text.showing("{shown}", "{total}")} hidden />
+                    </div>
+
+                    <dialog class="viewer" aria-label={viewer.label}>
+                        <div class="viewer__top">
+                            <p class="viewer__count">
+                                <span class="viewer__position" data-template={viewer.position("{index}", "{total}")} />
+                                <span class="viewer__scope" data-all={viewer.allProjects} />
+                            </p>
+                            <button class="viewer__close" type="button" aria-label={viewer.close}>
+                                <Icon name="x" src="abovethefold" size={22} />
+                            </button>
+                        </div>
+                        <div class="viewer__stage">
+                            <button class="viewer__step viewer__step--previous" type="button" aria-label={viewer.previous}>
+                                <Icon name="arrow-left" size={22} />
+                            </button>
+                            <div class="viewer__media" />
+                            <button class="viewer__step viewer__step--next" type="button" aria-label={viewer.next}>
+                                <Icon name="arrow-right" src="abovethefold" size={22} />
+                            </button>
+                        </div>
+                        <p class="viewer__swipe">
+                            <Icon name="move-horizontal" size={16} />
+                            {viewer.swipe}
+                        </p>
+                        <div class="viewer__info">
+                            <div class="viewer__text">
+                                <p class="viewer__meta" />
+                                <p class="viewer__title" />
+                                <p class="viewer__about" />
+                            </div>
+                            <a class="btn btn--primary viewer__quote" href={contactLinks.quote}>
+                                {viewer.quote}
+                                <Icon name="arrow-right" src="abovethefold" size={18} />
+                            </a>
+                        </div>
+                        <ul class="viewer__thumbs" role="list" aria-label={viewer.thumbs} />
+                    </dialog>
+                </div>
+            </section>
+        )
+    }
+
+    <section id="featured-job" class="featured" aria-labelledby="featured-heading">
+        <div class="featured__wrapper container">
+            <div class="featured__head">
+                <p class="eyebrow">{featured.label}</p>
+                <h2 id="featured-heading" class="featured__title">
+                    {featured.title} <span class="marked-text marked-text--line">{featured.accent}</span>
+                </h2>
+            </div>
+            <div class="featured__media work__compare" style="--position: 50%">
+                <Image
+                    class="work__shot"
+                    src={photo(featured.after, "Featured job")}
+                    alt={featured.afterAlt}
+                    widths={[400, 800, 1280]}
+                    sizes="(min-width: 1200px) 640px, 100vw"
+                />
+                <Image
+                    class="work__shot work__shot--before"
+                    src={photo(featured.before, "Featured job")}
+                    alt={featured.beforeAlt}
+                    widths={[400, 800, 1280]}
+                    sizes="(min-width: 1200px) 640px, 100vw"
+                />
+                <span class="work__tag work__tag--before" aria-hidden="true">{text.before}</span>
+                <span class="work__tag work__tag--after" aria-hidden="true">{text.after}</span>
+                <span class="work__handle" aria-hidden="true">
+                    <span class="work__knob">
+                        <Icon name="chevrons-left-right" size={22} />
+                    </span>
+                </span>
+                <input class="work__range" type="range" min="0" max="100" value="50" aria-label={text.sliderLabel} hidden />
+            </div>
+            <div class="featured__body">
+                <ul class="featured__meta" role="list">
+                    {featured.serviceName && (
+                        <li class="featured__meta-item">
+                            <Icon name="wrench" src="abovethefold" size={16} />
+                            {featured.serviceName}
+                        </li>
+                    )}
+                    {featuredTown && (
+                        <li class="featured__meta-item">
+                            <Icon name="map-pin" src="abovethefold" size={16} />
+                            {featuredTown.name}
+                        </li>
+                    )}
+                    {featured.date && (
+                        <li class="featured__meta-item">
+                            <Icon name="calendar" src="abovethefold" size={16} />
+                            {featured.date}
+                        </li>
+                    )}
+                </ul>
+                <dl class="featured__details">
+                    {featured.details.map((detail) => (
+                        <div class="featured__detail">
+                            <dt>{detail.label}</dt>
+                            <dd>{detail.text}</dd>
+                        </div>
+                    ))}
+                </dl>
+                {featured.facts.length > 0 && (
+                    <dl class="featured__facts">
+                        {featured.facts.map((fact) => (
+                            <div class="featured__fact">
+                                <dt class="featured__fact-label">{fact.label}</dt>
+                                <dd class="featured__fact-value">{fact.value}</dd>
+                                {fact.sub && <dd class="featured__fact-sub">{fact.sub}</dd>}
+                            </div>
+                        ))}
+                    </dl>
+                )}
+                {featured.review && (
+                    <figure class="featured__review">
+                        <span class="featured__stars" role="img" aria-label={featured.ratingLabel(featured.review.rating)}>
+                            {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={16} />)}
+                        </span>
+                        <blockquote class="featured__quote">
+                            <p>“{featured.review.text}”</p>
+                        </blockquote>
+                        <figcaption class="featured__by">
+                            {featured.review.by}
+                            {featured.review.source === "Google" ? (
+                                <>
+                                    <span aria-hidden="true">·</span>
+                                    <Icon name="google-g" src="abovethefold" size={16} />
+                                    <span class="visually-hidden">{featured.review.source}</span>
+                                </>
+                            ) : (
+                                featured.review.source && <span>· {featured.review.source}</span>
+                            )}
+                        </figcaption>
+                    </figure>
+                )}
+                <div class="featured__actions">
+                    <a class="btn btn--primary featured__button" href={contactLinks.quote}>
+                        {featured.quote}
+                        <Icon name="arrow-right" src="abovethefold" size={18} />
+                    </a>
+                    {featuredService && (
+                        <a class="featured__link" href={`/services/${featuredService.slug}/`}>
+                            {featured.serviceLink}
+                            <Icon name="arrow-up-right" src="abovethefold" size={16} />
+                        </a>
+                    )}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={workStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={workStyle} /></noscript>
+    </Fragment>
+</Layout>

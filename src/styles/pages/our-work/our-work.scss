@@ -1,0 +1,951 @@
+@use "/src/styles/utils" as *;
+
+// Our work page sections below the first screen. The Projects heading is in pages/our-work/critical.css; the
+// before/after sliders reuse the homepage Our work classes (work__compare…) in pages/sections/sections.scss, and the
+// final call to action is there too.
+
+/*======== Projects ========*/
+// Phones: the kind switch full width, a service dropdown, one card per row. From 768px: service chips in place of
+// the dropdown, two cards per row. From 1200px: three per row. The filters, "Show more projects" and the viewer
+// work with projects.js; without it every card shows.
+
+// The switch between All, Videos and Photos.
+.projects__kinds {
+    display: flex;
+    gap: var(--space-3xsm);
+    padding: var(--space-3xsm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+
+    &[hidden] {
+        display: none;
+    }
+}
+.projects__kind,
+.projects__chip {
+    display: inline-flex;
+    width: auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    min-height: 38px;
+    padding: 0 var(--space-sm);
+    border-radius: var(--round-pill);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
+    .icon {
+        width: 14px;
+        height: 14px;
+        color: var(--color-primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+.projects__kind {
+    flex: 1;
+    gap: var(--space-3xsm);
+
+    &:hover {
+        color: var(--color-primary);
+    }
+
+    &[aria-pressed="true"] {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+
+        .icon,
+        .projects__count {
+            color: color-mix(in srgb, var(--color-white) 70%, transparent);
+        }
+    }
+
+    @include respond-to(laptop) {
+        flex: none;
+    }
+}
+.projects__count {
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+// Services: chips from 768px, a dropdown on phones.
+.projects__services[hidden] {
+    display: none;
+}
+.projects__chips {
+    display: none;
+
+    @include respond-to(tablet) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xsm);
+    }
+}
+.projects__chip {
+    min-height: 42px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+
+    &:hover {
+        border-color: var(--color-heading-dark);
+    }
+
+    &[aria-pressed="true"] {
+        border-color: var(--color-heading-dark);
+        background-color: var(--color-heading-dark);
+        color: var(--color-white);
+
+        .projects__count {
+            color: color-mix(in srgb, var(--color-white) 70%, transparent);
+        }
+    }
+}
+.projects__select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    min-height: 48px;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    font-size: var(--fs-sm);
+
+    &:focus-within {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    @include respond-to(tablet) {
+        display: none;
+    }
+}
+.projects__select-icon {
+    flex: none;
+    color: var(--color-primary);
+}
+.projects__select-label {
+    color: var(--color-text-dark);
+}
+// The native select fills the rest of the row; the chevron sits over its right end.
+.projects__select-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding-right: var(--space-xl);
+    border: 0;
+    background: none;
+    appearance: none;
+    font: inherit;
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+    cursor: pointer;
+
+    &:focus {
+        outline: none;
+    }
+}
+.projects__select-chevron {
+    position: absolute;
+    right: var(--space-md);
+    color: var(--color-heading-dark);
+    pointer-events: none;
+}
+
+// The cards.
+.projects__list {
+    display: grid;
+    gap: var(--space-lg);
+
+    @include respond-to(tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.projects__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+// The photo, poster or slider at the top of a card.
+.projects__media {
+    position: relative;
+    display: block;
+    flex: none;
+    height: 230px;
+    overflow: hidden;
+    background-color: var(--color-offwhite);
+
+    &.work__compare {
+        height: 230px;
+        border-radius: 0;
+    }
+
+    @include respond-to(tablet) {
+        &,
+        &.work__compare {
+            height: 280px;
+        }
+    }
+
+    .work__handle {
+        width: 2px;
+    }
+
+    .work__knob {
+        width: 36px;
+        height: 36px;
+    }
+
+    .work__tag {
+        min-height: 24px;
+        padding: 0 var(--space-fluid-8-10);
+        font-size: var(--fs-3xsm);
+        font-weight: 600;
+    }
+}
+a.projects__media:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -4px;
+}
+.projects__shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--transition);
+}
+a.projects__media:hover .projects__shot {
+    scale: 1.03;
+}
+// A video poster: a light shade, the play button, the Video tag and the length.
+.projects__media--video::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: color-mix(in srgb, var(--color-dark) 20%, transparent);
+}
+.projects__tag,
+.projects__length {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    min-height: 26px;
+    padding: 0 var(--space-2xsm);
+    border-radius: var(--round-pill);
+    background-color: color-mix(in srgb, var(--color-dark) 70%, transparent);
+    backdrop-filter: blur(10px);
+    font-size: var(--fs-3xsm);
+    font-weight: 700;
+    color: var(--color-white);
+}
+.projects__tag {
+    top: var(--space-xsm);
+    left: var(--space-xsm);
+}
+.projects__tag--story {
+    background-color: var(--color-primary);
+}
+.projects__length {
+    right: var(--space-xsm);
+    bottom: var(--space-xsm);
+    font-weight: 600;
+}
+.projects__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-white) 90%, transparent);
+    backdrop-filter: blur(10px);
+    color: var(--color-heading-dark);
+    transition: scale var(--transition);
+}
+a.projects__media:hover .projects__play {
+    scale: 1.08;
+}
+// "See it full size": a round white button in the photo's lower right corner.
+.projects__open {
+    position: absolute;
+    right: var(--space-xsm);
+    bottom: var(--space-xsm);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-2xs);
+    color: var(--color-heading-dark);
+    transition: scale var(--transition);
+
+    &:hover {
+        scale: 1.08;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+.projects__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+}
+.projects__where {
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-tertiary);
+}
+.projects__name {
+    font-size: var(--fs-md);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+.projects__text {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+}
+.projects__details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+}
+.projects__detail {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: var(--space-xsm);
+
+    dt {
+        font-weight: 600;
+        color: var(--color-heading-dark);
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+// The foot of a card: time and price (or the video's kind) on the left, the service's page on the right.
+.projects__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xsm) var(--space-sm);
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+}
+.projects__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+.projects__fact,
+.projects__service {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+
+    .icon {
+        width: 14px;
+        height: 14px;
+        color: var(--color-primary);
+    }
+}
+.projects__service {
+    transition: color var(--transition);
+
+    .icon {
+        transition: translate var(--transition);
+    }
+
+    &:hover {
+        color: var(--color-primary);
+
+        .icon {
+            translate: 3px 0;
+        }
+    }
+}
+
+.projects__none {
+    padding: var(--space-xl);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+    text-align: center;
+
+    &[hidden] {
+        display: none;
+    }
+}
+.projects__more {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+    text-align: center;
+
+    @include respond-to(tablet) {
+        align-items: center;
+    }
+}
+.projects__show {
+    min-height: 54px;
+    border-width: 1px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-base);
+
+    .icon {
+        color: var(--color-primary);
+    }
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+}
+.projects__shown {
+    font-size: var(--fs-sm);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+/*======== Project viewer ========*/
+// A full-screen dark dialog: the count and Close on top, the project large between the previous and next buttons,
+// its words and the quote button under it, then a row of thumbnails. Phones: the project full width, "Swipe for
+// the next project", no step buttons or thumbnails, the quote button at the foot.
+.viewer {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-xsm) 0 var(--space-lg);
+    border: 0;
+    background-color: var(--color-footer);
+    color: var(--color-text-white);
+
+    &[open] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    &::backdrop {
+        background-color: var(--color-footer);
+    }
+
+    @include respond-to(laptop) {
+        padding: var(--space-lg) var(--space-3xl);
+    }
+}
+.viewer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--space-sm);
+
+    @include respond-to(laptop) {
+        padding-inline: 0;
+    }
+}
+.viewer__count {
+    display: flex;
+    gap: var(--space-sm);
+    font-size: var(--fs-sm);
+}
+.viewer__position {
+    font-weight: 600;
+    color: var(--color-white);
+}
+.viewer__close,
+.viewer__step {
+    display: inline-flex;
+    flex: none;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-white) 12%, transparent);
+    color: var(--color-white);
+    cursor: pointer;
+    transition: background-color var(--transition);
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--color-white) 22%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-tertiary-light);
+        outline-offset: 2px;
+    }
+
+    @include respond-to(laptop) {
+        width: 48px;
+        height: 48px;
+    }
+}
+// The stage sits in the middle of the free space on phones.
+.viewer__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    margin-block: auto 0;
+
+    @include respond-to(laptop) {
+        margin-block: 0;
+    }
+}
+.viewer__step {
+    display: none;
+
+    @include respond-to(laptop) {
+        display: inline-flex;
+        width: 52px;
+        height: 52px;
+    }
+}
+.viewer__media {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+
+    @include respond-to(tablet) {
+        height: auto;
+        aspect-ratio: 1000 / 560;
+    }
+
+    @include respond-to(laptop) {
+        max-height: calc(100dvh - 340px);
+    }
+}
+.viewer__compare,
+.viewer__compare.work__compare {
+    height: 100%;
+    border-radius: 0;
+}
+.viewer__photo,
+.viewer__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.viewer__video {
+    object-fit: contain;
+    background-color: var(--color-dark);
+}
+.viewer__swipe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3xsm);
+    font-size: var(--fs-xsm);
+    color: var(--color-text-white);
+
+    @include respond-to(laptop) {
+        display: none;
+    }
+}
+.viewer__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-bottom: auto;
+    padding: var(--space-2xsm) var(--space-sm) 0;
+
+    @include respond-to(laptop) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0;
+    }
+}
+.viewer__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+}
+.viewer__meta {
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    color: var(--color-tertiary);
+}
+.viewer__title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-20-24);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-white);
+}
+.viewer__about {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+}
+// Phones: the quote button stays at the foot of the screen.
+.viewer__quote {
+    position: absolute;
+    right: var(--space-sm);
+    bottom: var(--space-lg);
+    left: var(--space-sm);
+    min-height: 52px;
+    font-size: var(--fs-base);
+
+    @include respond-to(laptop) {
+        position: static;
+        flex: none;
+        min-height: 50px;
+    }
+}
+.viewer__thumbs {
+    display: none;
+
+    @include respond-to(laptop) {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-2xsm);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+}
+.viewer__thumb {
+    position: relative;
+    display: block;
+    padding: 0;
+    width: 84px;
+    height: 56px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: var(--round-md);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--transition);
+
+    &:hover,
+    &[aria-current="true"] {
+        opacity: 1;
+    }
+
+    &[aria-current="true"] {
+        border-color: var(--color-tertiary-light);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-tertiary-light);
+        outline-offset: 2px;
+    }
+}
+.viewer__thumb-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.viewer__thumb-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-white) 80%, transparent);
+    color: var(--color-heading-dark);
+
+    .icon {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/*======== Featured job ========*/
+// Phones: the heading, the before/after slider, then the job's details. From 1200px: a square slider on the left,
+// the heading and details beside it.
+.featured {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.featured__wrapper {
+    display: grid;
+    gap: var(--space-lg);
+
+    @include respond-to(desktop) {
+        grid-template-columns: 640px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: var(--space-3xl);
+        align-items: start;
+    }
+}
+.featured__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+
+    @include respond-to(desktop) {
+        grid-column: 2;
+    }
+}
+.featured__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.featured__media.work__compare {
+    height: 320px;
+
+    @include respond-to(tablet) {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    @include respond-to(desktop) {
+        grid-row: 1 / span 2;
+        grid-column: 1;
+        aspect-ratio: 1;
+    }
+
+    .work__knob {
+        width: 48px;
+        height: 48px;
+    }
+
+    .work__tag {
+        min-height: 30px;
+        padding: 0 var(--space-xsm);
+        font-size: var(--fs-xsm);
+        font-weight: 600;
+    }
+}
+.featured__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+
+    @include respond-to(desktop) {
+        grid-column: 2;
+    }
+}
+.featured__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xsm) var(--space-md);
+}
+.featured__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--color-heading-dark);
+
+    .icon {
+        color: var(--color-primary);
+    }
+}
+.featured__details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin: 0;
+    font-size: var(--fs-base);
+    line-height: 1.6;
+
+    @include respond-to(tablet) {
+        gap: var(--space-sm);
+    }
+}
+.featured__detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5xsm);
+
+    dt {
+        font-weight: 600;
+        color: var(--color-heading-dark);
+    }
+
+    dd {
+        margin: 0;
+    }
+
+    @include respond-to(tablet) {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: var(--space-md);
+    }
+}
+.featured__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-sm);
+    margin: 0;
+    padding-block: var(--space-md);
+    border-block: 1px solid var(--color-border);
+
+    @include respond-to(tablet) {
+        gap: 0;
+    }
+}
+.featured__fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+
+    dd {
+        margin: 0;
+    }
+}
+.featured__fact-label {
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+.featured__fact-value {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.featured__fact-sub {
+    font-size: var(--fs-sm);
+}
+.featured__review {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    margin: 0;
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.featured__stars {
+    display: flex;
+    gap: var(--space-5xsm);
+    color: var(--color-star);
+}
+.featured__quote {
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-heading-dark);
+}
+.featured__by {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3xsm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+
+    span {
+        font-weight: 400;
+        color: var(--color-text-dark);
+    }
+}
+.featured__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+
+    @include respond-to(tablet) {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-md);
+    }
+}
+.featured__button {
+    min-height: 54px;
+    font-size: var(--fs-base);
+}
+.featured__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3xsm);
+    min-height: 44px;
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+    transition: color var(--transition);
+
+    .icon {
+        color: var(--color-primary);
+    }
+
+    &:hover {
+        color: var(--color-primary);
+    }
+}
