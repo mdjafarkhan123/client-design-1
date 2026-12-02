@@ -18,7 +18,7 @@
 .local__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-32);
 }
 .local__title {
     font-weight: 600;
@@ -26,7 +26,7 @@
     line-height: 1.08;
 }
 .local__text {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 
@@ -59,41 +59,41 @@
 .local__rating-text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6xsm);
+    gap: var(--space-fluid-1-2);
 }
 .local__score {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     font-weight: 600;
     color: var(--color-heading-dark);
 }
 .local__count {
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     color: var(--color-text-dark);
 }
 .local__plumber {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xsm);
+    gap: var(--space-fluid-4-8);
     margin: calc(-1 * var(--space-5xl)) var(--space-sm) 0;
-    padding: var(--space-md);
+    padding: var(--space-fluid-20-24);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
     box-shadow: var(--shadow-lg);
 }
 .local__plumber-label {
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     font-weight: 600;
     color: var(--color-primary);
 }
 .local__plumber-name {
     font-family: var(--font-heading);
-    font-size: var(--fs-md);
+    font-size: var(--fs-fluid-18-20);
     font-weight: 600;
     color: var(--color-heading-dark);
 }
 .local__plumber-line {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     line-height: 1.5;
 }
 
@@ -122,15 +122,15 @@
 .local__fact-text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xsm);
+    gap: var(--space-fluid-4-12);
 }
 .local__fact-title {
     font-family: var(--font-body);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-16);
     font-weight: 600;
 }
 .local__fact-body {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     line-height: 1.55;
 }
 
@@ -149,11 +149,9 @@
     }
     .local__head {
         grid-area: head;
-        gap: var(--space-xl);
     }
     .local__text {
         max-width: 580px;
-        font-size: var(--fs-md);
     }
     .local__visual {
         grid-area: visual;
@@ -167,33 +165,15 @@
         left: 28px;
         padding: var(--space-sm) var(--space-md);
     }
-    .local__rating-text {
-        gap: var(--space-5xsm);
-    }
-    .local__score {
-        font-size: var(--fs-sm);
-    }
-    .local__count {
-        font-size: var(--fs-2xsm);
-    }
     // The card from the photo's middle to 40px past its right edge, 38px above its foot.
     .local__plumber {
         position: absolute;
         left: 50%;
         right: -40px;
         bottom: 38px;
-        gap: var(--space-2xsm);
         margin: 0;
-        padding: var(--space-lg);
-    }
-    .local__plumber-label {
-        font-size: var(--fs-2xsm);
-    }
-    .local__plumber-name {
-        font-size: var(--fs-lg);
     }
     .local__plumber-line {
-        font-size: var(--fs-sm);
         line-height: 1.55;
     }
     .local__facts {
@@ -216,14 +196,5 @@
             width: 18px;
             height: 18px;
         }
-    }
-    .local__fact-text {
-        gap: var(--space-xsm);
-    }
-    .local__fact-title {
-        font-size: var(--fs-base);
-    }
-    .local__fact-body {
-        font-size: var(--fs-sm);
     }
 }

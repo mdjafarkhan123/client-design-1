@@ -8,12 +8,11 @@
 // on the left beside the other sites, and the ask row in one line under both.
 .ratings__grid {
     display: grid;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-24);
 
     @include respond-to(laptop) {
         grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
         align-items: start;
-        gap: var(--space-lg);
     }
 }
 
@@ -66,28 +65,19 @@
 .ratings__main {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
-    padding: var(--space-md);
+    gap: var(--space-fluid-16-20);
+    padding: var(--space-fluid-20-32);
     border: 1px solid var(--color-border);
     border-radius: var(--round-lg);
     background-color: var(--color-background);
-
-    @include respond-to(laptop) {
-        gap: var(--space-md);
-        padding: var(--space-xl);
-    }
 }
 .ratings__main-title {
     display: flex;
     align-items: center;
     gap: var(--space-xsm);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-16);
     font-weight: 600;
     color: var(--color-heading-dark);
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-base);
-    }
 }
 .ratings__score-row {
     display: flex;
@@ -115,11 +105,7 @@
 .ratings__score-text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xsm);
-
-    @include respond-to(laptop) {
-        gap: var(--space-2xsm);
-    }
+    gap: var(--space-fluid-4-8);
 }
 .ratings__stars,
 .ratings__site-stars {
@@ -158,11 +144,7 @@
 
 .ratings__sites {
     display: grid;
-    gap: var(--space-sm);
-
-    @include respond-to(laptop) {
-        gap: var(--space-md);
-    }
+    gap: var(--space-fluid-16-20);
 }
 .ratings__site {
     position: relative;
@@ -199,38 +181,35 @@
 .ratings__name {
     grid-area: name;
     font-family: var(--font-body);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
 
     @include respond-to(laptop) {
         grid-area: auto;
-        font-size: var(--fs-md);
     }
 }
 .ratings__value {
     display: contents;
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
 
     @include respond-to(laptop) {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: var(--space-sm);
-        font-size: var(--fs-sm);
     }
 }
 .ratings__number {
     grid-area: number;
     line-height: 1.2;
     font-family: var(--font-heading);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-24);
     font-weight: 700;
     color: var(--color-heading-dark);
 
     @include respond-to(laptop) {
-        font-size: var(--fs-xl);
         font-weight: 600;
     }
 }
@@ -249,12 +228,8 @@
 }
 .ratings__note {
     grid-area: note;
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     line-height: 1.3;
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-sm);
-    }
 }
 // Phones: the "Read on Yelp" text hides behind a round arrow that covers the whole row.
 .ratings__site .ratings__link {
@@ -289,7 +264,7 @@
 .ratings__ask {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-20);
     padding: var(--space-md);
     border-radius: var(--round-lg);
     background-color: var(--color-tint);
@@ -297,7 +272,6 @@
     @include respond-to(laptop) {
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
-        gap: var(--space-md);
         padding: var(--space-lg) var(--space-xl);
     }
 }
@@ -318,14 +292,10 @@
 }
 .ratings__ask-title {
     font-family: var(--font-body);
-    font-size: var(--fs-base);
+    font-size: var(--fs-fluid-16-18);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.3;
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-md);
-    }
 }
 .ratings__ask-note {
     margin-top: var(--space-3xsm);
@@ -373,11 +343,7 @@
 .wall__heading {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
-
-    @include respond-to(laptop) {
-        gap: var(--space-md);
-    }
+    gap: var(--space-fluid-xsm);
 
     @include respond-to(laptop) {
         &.wall__head {
@@ -394,22 +360,20 @@
     line-height: 1.08;
 }
 .wall__intro {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-16);
     line-height: 1.6;
 
     @include respond-to(laptop) {
         max-width: 420px;
-        font-size: var(--fs-base);
     }
 }
 .wall__list {
     display: grid;
     align-items: start;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-24);
 
     @include respond-to(tablet) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-lg);
     }
     @include respond-to(desktop) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -426,23 +390,15 @@
 }
 .wall__card {
     order: var(--order);
-    padding: var(--space-md);
+    padding: var(--space-fluid-20-32);
     border: 1px solid var(--color-border);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
-
-    @include respond-to(tablet) {
-        padding: var(--space-xl);
-    }
 }
 .wall__figure {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
-
-    @include respond-to(tablet) {
-        gap: var(--space-md);
-    }
+    gap: var(--space-fluid-xsm);
 }
 .wall__top {
     display: flex;
@@ -452,7 +408,7 @@
 }
 .wall__stars {
     display: inline-flex;
-    gap: var(--space-6xsm);
+    gap: var(--space-fluid-1-2);
     color: var(--color-star);
 
     .icon {
@@ -461,8 +417,6 @@
     }
 
     @include respond-to(tablet) {
-        gap: var(--space-5xsm);
-
         .icon {
             width: 16px;
             height: 16px;
@@ -475,8 +429,8 @@
 .wall__meta {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2xsm);
-    font-size: var(--fs-3xsm);
+    gap: var(--space-fluid-8-12);
+    font-size: var(--fs-fluid-12-13);
     font-weight: 500;
     line-height: 1.3;
 
@@ -486,9 +440,6 @@
     }
 
     @include respond-to(tablet) {
-        gap: var(--space-xsm);
-        font-size: var(--fs-2xsm);
-
         .wall__source {
             width: 20px;
             height: 20px;
@@ -501,12 +452,11 @@
 }
 .wall__quote {
     margin: 0;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-16);
     line-height: 1.55;
     color: var(--color-heading-dark);
 
     @include respond-to(tablet) {
-        font-size: var(--fs-base);
         line-height: 1.6;
     }
 }
@@ -514,12 +464,8 @@
     padding: var(--space-sm);
     border-radius: var(--round-md);
     background-color: var(--color-background);
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     line-height: 1.55;
-
-    @include respond-to(tablet) {
-        font-size: var(--fs-2xsm);
-    }
 }
 .wall__reply-by {
     margin-bottom: var(--space-3xsm);
@@ -530,12 +476,8 @@
     display: flex;
     align-items: center;
     gap: var(--space-xsm);
-    padding-top: var(--space-xsm);
+    padding-top: var(--space-fluid-12-16);
     border-top: 1px solid var(--color-border);
-
-    @include respond-to(tablet) {
-        padding-top: var(--space-sm);
-    }
 }
 .wall__avatar {
     display: inline-flex;
@@ -546,7 +488,7 @@
     height: 34px;
     border-radius: var(--round-pill);
     background-color: var(--color-primary);
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-16);
     font-weight: 600;
     line-height: 1;
     color: var(--color-white);
@@ -554,36 +496,29 @@
     @include respond-to(tablet) {
         width: 40px;
         height: 40px;
-        font-size: var(--fs-base);
         font-weight: 700;
     }
 }
 .wall__person {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6xsm);
-
-    @include respond-to(tablet) {
-        gap: var(--space-5xsm);
-    }
+    gap: var(--space-fluid-1-2);
 }
 .wall__name {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     font-weight: 600;
     line-height: 1.3;
     color: var(--color-heading-dark);
 
     @include respond-to(tablet) {
-        font-size: var(--fs-sm);
         line-height: 1.2;
     }
 }
 .wall__service {
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     line-height: 1.3;
 
     @include respond-to(tablet) {
-        font-size: var(--fs-2xsm);
         line-height: 1.2;
     }
 }

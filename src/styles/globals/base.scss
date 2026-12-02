@@ -197,7 +197,6 @@ hr {
 
 
 
-
 .divider {
     width: 100%;
     height: 1px;
@@ -231,7 +230,7 @@ hr {
     padding: 0 var(--space-xsm);
     border-radius: var(--round-pill);
     background-color: var(--color-tint);
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     font-weight: 600;
     line-height: 1.2;
     color: var(--color-secondary);
@@ -247,7 +246,6 @@ hr {
 
     @include respond-to(desktop) {
         min-height: 30px;
-        font-size: var(--fs-2xsm);
     }
 }
 // On a light green section (the reviews page's All reviews): a white pill.

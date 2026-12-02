@@ -16,7 +16,7 @@
 .prices__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 }
 .prices__title {
     font-weight: 600;
@@ -25,20 +25,20 @@
     text-wrap: balance;
 }
 .prices__intro {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 .prices__list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: var(--space-fluid-20-24);
     margin-top: var(--space-md);
 }
 .prices__card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
-    padding: var(--space-md);
+    gap: var(--space-fluid-20-24);
+    padding: var(--space-fluid-20-32);
     border-radius: var(--round-lg);
     background-color: var(--color-background);
     color: var(--color-text-dark);
@@ -113,7 +113,7 @@
     padding-block: var(--space-md);
     border-block: 1px solid var(--color-border);
     font-family: var(--font-heading);
-    font-size: var(--fs-2xl);
+    font-size: var(--fs-fluid-36-40);
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -186,27 +186,13 @@
         column-gap: var(--space-fluid-xl);
         row-gap: var(--space-4xl);
     }
-    .prices__head {
-        gap: var(--space-md);
-    }
-    .prices__intro {
-        font-size: var(--fs-md);
-    }
     .prices__list {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: var(--space-lg);
         margin-top: 0;
-    }
-    .prices__card {
-        gap: var(--space-lg);
-        padding: var(--space-xl);
     }
     .prices__card--featured {
         order: 0;
-    }
-    .prices__price {
-        font-size: var(--fs-3xl);
     }
 }

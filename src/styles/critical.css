@@ -104,6 +104,24 @@
     --fs-accent-ml: clamp(3.8rem, 2.548rem + 3.21vw, 6.4rem);
     --fs-accent-lg: clamp(4.2rem, 2.756rem + 3.704vw, 7.2rem);
     --fs-accent-xl: clamp(4.8rem, 2.296rem + 6.42vw, 10rem);
+    /* Body-size fluid steps, named by their phone and desktop px. */
+    --fs-fluid-12-13: clamp(1.2rem, 1.152rem + 0.123vw, 1.3rem);
+    --fs-fluid-12-14: clamp(1.2rem, 1.104rem + 0.247vw, 1.4rem);
+    --fs-fluid-13-14: clamp(1.3rem, 1.252rem + 0.123vw, 1.4rem);
+    --fs-fluid-13-15: clamp(1.3rem, 1.204rem + 0.247vw, 1.5rem);
+    --fs-fluid-14-15: clamp(1.4rem, 1.352rem + 0.123vw, 1.5rem);
+    --fs-fluid-14-16: clamp(1.4rem, 1.304rem + 0.247vw, 1.6rem);
+    --fs-fluid-15-16: clamp(1.5rem, 1.452rem + 0.123vw, 1.6rem);
+    --fs-fluid-15-18: clamp(1.5rem, 1.356rem + 0.37vw, 1.8rem);
+    --fs-fluid-15-20: clamp(1.5rem, 1.259rem + 0.617vw, 2rem);
+    --fs-fluid-15-24: clamp(1.5rem, 1.067rem + 1.111vw, 2.4rem);
+    --fs-fluid-16-18: clamp(1.6rem, 1.504rem + 0.247vw, 1.8rem);
+    --fs-fluid-16-20: clamp(1.6rem, 1.407rem + 0.494vw, 2rem);
+    --fs-fluid-18-20: clamp(1.8rem, 1.704rem + 0.247vw, 2rem);
+    --fs-fluid-18-24: clamp(1.8rem, 1.511rem + 0.741vw, 2.4rem);
+    --fs-fluid-20-24: clamp(2rem, 1.807rem + 0.494vw, 2.4rem);
+    --fs-fluid-24-40: clamp(2.4rem, 1.63rem + 1.975vw, 4rem);
+    --fs-fluid-36-40: clamp(3.6rem, 3.407rem + 0.494vw, 4rem);
     /* Off-scale steps are sums of these, e.g. 6px = calc(var(--space-3xsm) + var(--space-5xsm)). */
     --space-6xsm: 1px;
     --space-5xsm: 2px;
@@ -129,6 +147,30 @@
     --space-fluid-xl: clamp(3.6rem, 1.867rem + 4.444vw, 7.2rem);
     --space-fluid-2xl: clamp(7.2rem, 4.889rem + 5.926vw, 12rem);
     --space-fluid-3xl: clamp(4.8rem, 2.489rem + 5.926vw, 9.6rem);
+    /* Small fluid steps, named by their phone and desktop px. */
+    --space-fluid-1-2: clamp(0.1rem, 0.052rem + 0.123vw, 0.2rem);
+    --space-fluid-2-3: clamp(0.2rem, 0.152rem + 0.123vw, 0.3rem);
+    --space-fluid-2-8: clamp(0.2rem, -0.089rem + 0.741vw, 0.8rem);
+    --space-fluid-3-8: clamp(0.3rem, 0.059rem + 0.617vw, 0.8rem);
+    --space-fluid-4-8: clamp(0.4rem, 0.207rem + 0.494vw, 0.8rem);
+    --space-fluid-4-12: clamp(0.4rem, 0.015rem + 0.988vw, 1.2rem);
+    --space-fluid-4-16: clamp(0.4rem, -0.178rem + 1.481vw, 1.6rem);
+    --space-fluid-4-20: clamp(0.4rem, -0.37rem + 1.975vw, 2rem);
+    --space-fluid-6-8: clamp(0.6rem, 0.504rem + 0.247vw, 0.8rem);
+    --space-fluid-8-10: clamp(0.8rem, 0.704rem + 0.247vw, 1rem);
+    --space-fluid-8-12: clamp(0.8rem, 0.607rem + 0.494vw, 1.2rem);
+    --space-fluid-8-16: clamp(0.8rem, 0.415rem + 0.988vw, 1.6rem);
+    --space-fluid-12-16: clamp(1.2rem, 1.007rem + 0.494vw, 1.6rem);
+    --space-fluid-12-24: clamp(1.2rem, 0.622rem + 1.481vw, 2.4rem);
+    --space-fluid-12-32: clamp(1.2rem, 0.237rem + 2.469vw, 3.2rem);
+    --space-fluid-16-20: clamp(1.6rem, 1.407rem + 0.494vw, 2rem);
+    --space-fluid-16-24: clamp(1.6rem, 1.215rem + 0.988vw, 2.4rem);
+    --space-fluid-16-32: clamp(1.6rem, 0.83rem + 1.975vw, 3.2rem);
+    --space-fluid-20-24: clamp(2rem, 1.807rem + 0.494vw, 2.4rem);
+    --space-fluid-20-32: clamp(2rem, 1.422rem + 1.481vw, 3.2rem);
+    --space-fluid-24-32: clamp(2.4rem, 2.015rem + 0.988vw, 3.2rem);
+    --space-fluid-32-40: clamp(3.2rem, 2.815rem + 0.988vw, 4rem);
+    --space-fluid-36-40: clamp(3.6rem, 3.407rem + 0.494vw, 4rem);
     --gutter: clamp(1.6rem, -2.444rem + 10.37vw, 10rem);
     --round-sm: 8px;
     --round-md: 12px;
@@ -452,7 +494,7 @@ h2 .marked-text {
     flex-flow: row;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2xsm);
+    gap: var(--space-fluid-8-12);
     min-height: 38px;
     padding-block: var(--space-2xsm);
 }
@@ -464,7 +506,7 @@ h2 .marked-text {
     background-color: var(--color-accent);
 }
 .announcement__text {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-14);
     line-height: 1.25;
 }
 .announcement__link {
@@ -488,7 +530,7 @@ h2 .marked-text {
 .header__wrapper {
     flex-flow: row;
     align-items: center;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
     min-height: 64px;
 }
 .header .brand {
@@ -502,7 +544,7 @@ h2 .marked-text {
 .header__actions {
     display: flex;
     align-items: center;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 }
 .header__call,
 .header__menu-toggler {
@@ -656,15 +698,11 @@ body {
         display: none;
     }
     .announcement__wrapper {
-        gap: var(--space-xsm);
         min-height: 44px;
     }
     .announcement__live {
         width: 8px;
         height: 8px;
-    }
-    .announcement__text {
-        font-size: var(--fs-xsm);
     }
     .announcement__link {
         display: inline;
@@ -679,7 +717,6 @@ body {
     }
     .header__wrapper {
         justify-content: space-between;
-        gap: var(--space-md);
         min-height: 72px;
     }
     .header .brand {
@@ -691,9 +728,6 @@ body {
     }
     .header__cta {
         display: inline-flex;
-    }
-    .header__actions {
-        gap: var(--space-md);
     }
     .header__call,
     .header__menu-toggler {

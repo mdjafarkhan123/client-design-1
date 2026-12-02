@@ -14,7 +14,7 @@
 .why__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-24);
 }
 .why__title {
     font-weight: 600;
@@ -22,7 +22,7 @@
     line-height: 1.08;
 }
 .why__intro {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 
@@ -46,14 +46,14 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xsm);
-    padding: var(--space-sm);
+    gap: var(--space-fluid-8-16);
+    padding: var(--space-fluid-16-24);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
 }
 .why__stars {
     display: flex;
-    gap: var(--space-6xsm);
+    gap: var(--space-fluid-1-2);
     color: var(--color-star);
 
     .icon {
@@ -62,12 +62,12 @@
     }
 }
 .why__quote {
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-15);
     line-height: 1.5;
     color: var(--color-heading-dark);
 }
 .why__by {
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     line-height: 1.5;
 }
 .why__owner {
@@ -109,7 +109,7 @@
     line-height: 1.3;
 }
 .why__item-text {
-    margin-top: var(--space-5xsm);
+    margin-top: var(--space-fluid-2-3);
     font-size: var(--fs-xsm);
     line-height: 1.5;
 }
@@ -121,10 +121,6 @@
 @include respond-to(tablet) {
     .why__head {
         max-width: 600px;
-        gap: var(--space-lg);
-    }
-    .why__intro {
-        font-size: var(--fs-md);
     }
     .why__visual {
         min-height: 520px;
@@ -135,24 +131,16 @@
     }
     .why__review {
         max-width: 340px;
-        gap: var(--space-sm);
-        padding: var(--space-lg);
         box-shadow: var(--shadow-lg);
     }
     .why__stars {
-        gap: var(--space-5xsm);
-
         .icon {
             width: 15px;
             height: 15px;
         }
     }
     .why__quote {
-        font-size: var(--fs-sm);
         line-height: 1.55;
-    }
-    .why__by {
-        font-size: var(--fs-2xsm);
     }
     .why__owner {
         position: absolute;
@@ -197,9 +185,6 @@
             width: 21px;
             height: 21px;
         }
-    }
-    .why__item-text {
-        margin-top: var(--space-4xsm);
     }
     .why__cta {
         align-self: flex-start;
@@ -271,7 +256,7 @@
 .reviews__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 }
 .reviews__title {
     font-weight: 600;
@@ -286,7 +271,7 @@
 .reviews__score {
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-20);
 }
 .reviews__value {
     font-family: var(--font-heading);
@@ -300,8 +285,8 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-3xsm);
-    font-size: var(--fs-2xsm);
+    gap: var(--space-fluid-4-8);
+    font-size: var(--fs-fluid-13-15);
     line-height: 1.2;
 }
 .reviews__stars,
@@ -365,7 +350,7 @@
 }
 .reviews__list {
     display: flex;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
     width: max-content;
     padding-inline: var(--reviews-edge);
 }
@@ -378,10 +363,10 @@
 .reviews__figure {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
     width: 100%;
     margin: 0;
-    padding: var(--space-md);
+    padding: var(--space-fluid-20-32);
     border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
     border-radius: var(--round-lg);
     background-color: var(--color-dark-light);
@@ -402,8 +387,8 @@
 .reviews__source {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2xsm);
-    font-size: var(--fs-3xsm);
+    gap: var(--space-fluid-8-12);
+    font-size: var(--fs-fluid-12-13);
     line-height: 1.2;
 
     .reviews__source-icon {
@@ -416,7 +401,7 @@
 }
 .reviews__quote {
     margin: 0;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-16);
     line-height: 1.55;
     color: var(--color-text-light);
 }
@@ -426,7 +411,7 @@
     align-items: center;
     gap: var(--space-xsm);
     margin-top: auto;
-    padding-top: var(--space-xsm);
+    padding-top: var(--space-fluid-12-16);
     border-top: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
 }
 .reviews__avatar {
@@ -438,23 +423,23 @@
     height: 34px;
     border-radius: 50%;
     background-color: var(--color-primary);
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-16);
     font-weight: 600;
     color: var(--color-white);
 }
 .reviews__person {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6xsm);
+    gap: var(--space-fluid-1-2);
     line-height: 1.3;
 }
 .reviews__name {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     font-weight: 600;
     color: var(--color-white);
 }
 .reviews__service {
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
 }
 
 // Arrows and dots, shown by reviews.js once it runs and only when the cards overflow.
@@ -514,24 +499,15 @@
 }
 
 @include respond-to(tablet) {
-    .reviews__list {
-        gap: var(--space-md);
-    }
     .reviews__card {
         width: 380px;
         min-height: 272px;
-    }
-    .reviews__figure {
-        gap: var(--space-md);
-        padding: var(--space-xl);
     }
     .reviews__card-stars .icon {
         width: 16px;
         height: 16px;
     }
     .reviews__source {
-        gap: var(--space-xsm);
-        font-size: var(--fs-2xsm);
         font-weight: 600;
 
         .reviews__source-icon {
@@ -540,26 +516,12 @@
         }
     }
     .reviews__quote {
-        font-size: var(--fs-base);
         line-height: 1.6;
-    }
-    .reviews__who {
-        padding-top: var(--space-sm);
     }
     .reviews__avatar {
         width: 40px;
         height: 40px;
-        font-size: var(--fs-base);
         font-weight: 700;
-    }
-    .reviews__person {
-        gap: var(--space-5xsm);
-    }
-    .reviews__name {
-        font-size: var(--fs-sm);
-    }
-    .reviews__service {
-        font-size: var(--fs-2xsm);
     }
     .reviews__arrows {
         display: flex;
@@ -574,16 +536,6 @@
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
-    }
-    .reviews__head {
-        gap: var(--space-md);
-    }
-    .reviews__score {
-        gap: var(--space-md);
-    }
-    .reviews__summary {
-        gap: var(--space-2xsm);
-        font-size: var(--fs-sm);
     }
     .reviews__stars .icon {
         width: 20px;
@@ -677,7 +629,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: var(--space-fluid-20-32);
     padding-top: var(--space-2xsm);
     padding-bottom: var(--space-fluid-lg);
 }
@@ -693,7 +645,7 @@
 }
 .cta__lead {
     margin-top: calc(var(--space-xsm) - var(--space-md));
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 .cta__actions {
@@ -703,8 +655,8 @@
 }
 .cta__button {
     min-height: 50px;
-    padding-inline: var(--space-sm);
-    font-size: var(--fs-sm);
+    padding-inline: var(--space-fluid-16-24);
+    font-size: var(--fs-fluid-15-16);
 }
 .cta__button--call {
     grid-column: 1 / -1;
@@ -720,7 +672,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2xsm);
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-14);
     line-height: 1.2;
     color: var(--color-text-soft);
 }
@@ -742,7 +694,6 @@
     }
     .cta__lead {
         max-width: 560px;
-        font-size: var(--fs-md);
         line-height: 1.55;
     }
     .cta__actions {
@@ -751,8 +702,6 @@
     }
     .cta__button {
         min-height: 54px;
-        padding-inline: var(--space-lg);
-        font-size: var(--fs-base);
     }
     .cta__button--call .icon {
         color: var(--color-primary);
@@ -764,7 +713,6 @@
         flex-direction: row;
         flex-wrap: wrap;
         gap: var(--space-2xsm) var(--space-md);
-        font-size: var(--fs-xsm);
         color: var(--color-text-soft);
     }
 }
@@ -790,7 +738,6 @@
         }
     }
     .cta__wrapper {
-        gap: var(--space-xl);
         padding-block: var(--space-fluid-xl);
     }
     .cta__title {
@@ -813,7 +760,7 @@
 .services__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 }
 .services__title {
     font-weight: 600;
@@ -821,7 +768,7 @@
     line-height: 1.08;
 }
 .services__intro {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 .services__all {
@@ -876,8 +823,8 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
-    padding: var(--space-lg);
+    gap: var(--space-fluid-12-16);
+    padding: var(--space-fluid-24-32);
 }
 .services__tag {
     display: inline-flex;
@@ -898,7 +845,7 @@
     color: var(--color-white);
 }
 .services__emergency-text {
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-15);
     line-height: 1.5;
     color: var(--color-text-light);
 }
@@ -948,7 +895,7 @@
     min-width: 0;
 }
 .services__name {
-    font-size: var(--fs-md);
+    font-size: var(--fs-fluid-18-20);
     font-weight: 600;
     letter-spacing: -0.02em;
 }
@@ -970,14 +917,14 @@
 .services__text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4xsm);
+    gap: var(--space-fluid-3-8);
 }
 .services__foot {
     display: contents;
 }
 .services__price {
     grid-row: 2;
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     font-weight: 600;
     line-height: 1.2;
     color: var(--color-primary);
@@ -1006,10 +953,6 @@
 @include respond-to(tablet) {
     .services__head {
         max-width: 600px;
-        gap: var(--space-md);
-    }
-    .services__intro {
-        font-size: var(--fs-md);
     }
     .services__all {
         align-self: flex-start;
@@ -1024,8 +967,6 @@
     }
     .services__emergency-body {
         max-width: 560px;
-        gap: var(--space-sm);
-        padding: var(--space-xl);
     }
     .services__emergency-title {
         font-size: var(--fs-fluid-md);
@@ -1033,7 +974,6 @@
         line-height: 1.1;
     }
     .services__emergency-text {
-        font-size: var(--fs-sm);
         line-height: 1.6;
     }
     .services__call {
@@ -1064,12 +1004,6 @@
         gap: var(--space-sm);
         padding: var(--space-md) var(--space-3xsm) 0;
     }
-    .services__text {
-        gap: var(--space-2xsm);
-    }
-    .services__name {
-        font-size: var(--fs-lg);
-    }
     .services__desc {
         display: block;
         font-size: var(--fs-xsm);
@@ -1082,7 +1016,6 @@
         justify-content: space-between;
     }
     .services__price {
-        font-size: var(--fs-sm);
         font-weight: 700;
     }
     // Keeps the arrow at the right when a service has no price.
@@ -1134,7 +1067,7 @@
 .how__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 }
 .how__title {
     font-weight: 600;
@@ -1142,7 +1075,7 @@
     line-height: 1.08;
 }
 .how__intro {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 .how__actions {
@@ -1173,15 +1106,15 @@
 
 .how__steps {
     display: grid;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-24);
 }
 .how__step {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: var(--space-xsm);
-    padding: var(--space-md);
+    gap: var(--space-fluid-12-24);
+    padding: var(--space-fluid-20-32);
     border-radius: var(--round-lg);
     background-color: var(--color-background);
 }
@@ -1202,6 +1135,9 @@
     flex-direction: column;
     gap: var(--space-xsm);
 }
+.how__top {
+    gap: var(--space-fluid-xsm);
+}
 .how__icon {
     display: inline-flex;
     align-items: center;
@@ -1218,21 +1154,21 @@
     }
 }
 .how__step-title {
-    font-size: var(--fs-lg);
+    font-size: var(--fs-fluid-20-24);
     font-weight: 600;
     letter-spacing: -0.0125em;
     line-height: 1.25;
 }
 .how__step-desc {
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-15);
     line-height: 1.5;
 }
 .how__proof {
     display: flex;
     align-items: center;
     gap: var(--space-2xsm);
-    padding-top: var(--space-3xsm);
-    font-size: var(--fs-2xsm);
+    padding-top: var(--space-fluid-4-16);
+    font-size: var(--fs-fluid-13-14);
     font-weight: 500;
     line-height: 1.2;
     color: var(--color-heading-dark);
@@ -1267,10 +1203,6 @@
 @include respond-to(tablet) {
     .how__head {
         max-width: 600px;
-        gap: var(--space-md);
-    }
-    .how__intro {
-        font-size: var(--fs-md);
     }
     .how__button {
         flex: none;
@@ -1281,18 +1213,12 @@
     }
     .how__steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-lg);
     }
     .how__step {
         min-height: 320px;
-        gap: var(--space-lg);
-        padding: var(--space-xl);
     }
     .how__number {
         top: var(--space-sm);
-    }
-    .how__top {
-        gap: var(--space-md);
     }
     .how__icon {
         width: 48px;
@@ -1304,17 +1230,13 @@
         }
     }
     .how__step-title {
-        font-size: var(--fs-xl);
         line-height: 1.2;
     }
     .how__step-desc {
-        font-size: var(--fs-sm);
         line-height: 1.55;
     }
     .how__proof {
-        padding-top: var(--space-sm);
         border-top: 1px solid var(--color-border);
-        font-size: var(--fs-xsm);
     }
     .how__check {
         width: 16px;
@@ -1370,7 +1292,7 @@
 .work__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 }
 .work__title {
     font-weight: 600;
@@ -1380,7 +1302,7 @@
 // Sits right under the heading on phones (the wrapper's gap is the larger section gap).
 .work__intro {
     margin-top: calc(var(--space-xsm) - var(--space-fluid-lg));
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 .work__all {
@@ -1398,7 +1320,7 @@
 .work__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 }
 
 // Photos fill their tile; the before photo is cut at the slider's position.
@@ -1432,7 +1354,7 @@
     border-radius: var(--round-pill);
     background-color: color-mix(in srgb, var(--color-dark) 70%, transparent);
     backdrop-filter: blur(10px);
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     font-weight: 500;
     line-height: 1.2;
     color: var(--color-white);
@@ -1496,7 +1418,7 @@
 .work__photos,
 .work__video-list {
     display: flex;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
     overflow-x: auto;
@@ -1524,7 +1446,7 @@
 .work__job {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-24);
     padding-top: var(--space-xsm);
 }
 .work__job-tag {
@@ -1579,13 +1501,13 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-fluid-lg);
-    padding-top: var(--space-xsm);
+    padding-top: var(--space-fluid-12-24);
 }
 .work__videos-title {
     display: flex;
     align-items: center;
     gap: var(--space-xsm);
-    font-size: var(--fs-lg);
+    font-size: var(--fs-fluid-20-24);
     font-weight: 600;
     line-height: 1.2;
 }
@@ -1618,7 +1540,7 @@
     justify-content: flex-end;
     width: 220px;
     height: 320px;
-    padding: var(--space-sm);
+    padding: var(--space-fluid-16-20);
     overflow: hidden;
     border-radius: var(--round-lg);
     background-color: var(--color-dark);
@@ -1690,11 +1612,11 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xsm);
+    gap: var(--space-fluid-4-8);
 }
 .work__video-title {
     font-family: var(--font-body);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-20);
     font-weight: 600;
     line-height: 1.3;
     color: var(--color-white);
@@ -1719,7 +1641,7 @@
     outline: none;
 }
 .work__video-meta {
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     line-height: 1.2;
     color: var(--color-text-soft);
 }
@@ -1766,13 +1688,9 @@
 @include respond-to(tablet) {
     .work__intro {
         max-width: 600px;
-        font-size: var(--fs-md);
     }
     .work__all {
         align-self: flex-start;
-    }
-    .work__body {
-        gap: var(--space-md);
     }
     .work__compare,
     .work__tile--lead {
@@ -1782,7 +1700,6 @@
         left: var(--space-sm);
         bottom: var(--space-sm);
         min-height: 30px;
-        font-size: var(--fs-2xsm);
     }
     .work__tag--before,
     .work__tag--after {
@@ -1808,7 +1725,6 @@
     .work__video-list {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: var(--space-md);
         margin-inline: 0;
         padding-inline: 0;
         overflow: visible;
@@ -1817,12 +1733,6 @@
         width: auto;
         height: 200px;
     }
-    .work__job {
-        gap: var(--space-lg);
-    }
-    .work__videos {
-        padding-top: var(--space-lg);
-    }
     .work__videos-head {
         display: flex;
         align-items: center;
@@ -1830,7 +1740,6 @@
         gap: var(--space-md);
     }
     .work__videos-title {
-        font-size: var(--fs-xl);
         letter-spacing: -0.015em;
     }
     .work__videos-icon {
@@ -1851,7 +1760,6 @@
     .work__video {
         width: auto;
         height: 440px;
-        padding: var(--space-md);
     }
     .work__badge {
         top: var(--space-sm);
@@ -1867,17 +1775,10 @@
             height: 22px;
         }
     }
-    .work__caption {
-        gap: var(--space-2xsm);
-    }
     .work__video-title {
         font-family: var(--font-heading);
-        font-size: var(--fs-lg);
         letter-spacing: -0.015em;
         line-height: 1.25;
-    }
-    .work__video-meta {
-        font-size: var(--fs-2xsm);
     }
 }
 
@@ -1891,7 +1792,6 @@
     .work__head {
         grid-row: span 2;
         align-self: end;
-        gap: var(--space-md);
     }
     .work__intro {
         align-self: end;
@@ -1955,7 +1855,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
     text-align: center;
 
     .eyebrow {
@@ -1969,13 +1869,13 @@
 }
 .offers__intro {
     max-width: 560px;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 .offers__deals {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-20);
 }
 .offers__list {
     display: flex;
@@ -2012,7 +1912,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: var(--space-2xsm);
+    gap: var(--space-fluid-8-12);
     padding: var(--space-lg) var(--space-lg) var(--space-sm);
 }
 .offers__amount {
@@ -2025,12 +1925,12 @@
 }
 .offers__name {
     font-family: var(--font-body);
-    font-size: var(--fs-md);
+    font-size: var(--fs-fluid-18-20);
     font-weight: 600;
     line-height: 1.3;
 }
 .offers__text {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-14);
     line-height: 1.5;
 }
 .offers__perforation {
@@ -2045,14 +1945,14 @@
     border-top: 1px solid var(--color-border);
 }
 .offers__ends {
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
     line-height: 1.2;
 }
 .offers__claim {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3xsm);
-    font-size: var(--fs-2xsm);
+    gap: var(--space-fluid-4-8);
+    font-size: var(--fs-fluid-13-14);
     font-weight: 600;
     line-height: 1.2;
     color: var(--color-primary);
@@ -2071,8 +1971,8 @@
 .offers__financing {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
-    padding: var(--space-lg);
+    gap: var(--space-fluid-12-24);
+    padding: var(--space-fluid-24-32);
     border-radius: var(--round-lg);
     background-color: var(--color-primary);
     color: color-mix(in srgb, var(--color-white) 85%, transparent);
@@ -2086,7 +1986,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-xsm);
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-14);
     font-weight: 500;
     line-height: 1.2;
     color: var(--color-tint-text);
@@ -2121,17 +2021,10 @@
 }
 
 @include respond-to(tablet) {
-    .offers__head {
-        gap: var(--space-md);
-    }
-    .offers__intro {
-        font-size: var(--fs-md);
-    }
     // Two cards a row; four are too narrow below 1200px.
     .offers__deals {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-md);
     }
     .offers__list {
         display: contents;
@@ -2142,7 +2035,6 @@
         overflow: hidden;
     }
     .offers__top {
-        gap: var(--space-xsm);
         padding: var(--space-xl) var(--space-lg) var(--space-lg);
     }
     .offers__amount {
@@ -2150,11 +2042,7 @@
     }
     .offers__name {
         font-family: var(--font-heading);
-        font-size: var(--fs-lg);
         letter-spacing: -0.015em;
-    }
-    .offers__text {
-        font-size: var(--fs-xsm);
     }
     // The torn-ticket line: a half circle cut from each side and a dashed rule between them.
     .offers__perforation {
@@ -2185,13 +2073,7 @@
         padding: var(--space-sm) var(--space-lg) var(--space-lg);
         border-top: 0;
     }
-    .offers__ends {
-        font-size: var(--fs-2xsm);
-    }
     .offers__claim {
-        gap: var(--space-2xsm);
-        font-size: var(--fs-xsm);
-
         .icon {
             width: 16px;
             height: 16px;
@@ -2199,11 +2081,8 @@
     }
     .offers__financing {
         justify-content: space-between;
-        gap: var(--space-lg);
-        padding: var(--space-xl);
     }
     .offers__financing-label {
-        font-size: var(--fs-xsm);
         font-weight: 600;
         color: var(--color-tint-text);
     }
@@ -2247,7 +2126,7 @@
 .areas__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-32);
 }
 .areas__title {
     font-weight: 600;
@@ -2256,7 +2135,7 @@
 }
 .areas__intro {
     max-width: 520px;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 
@@ -2322,7 +2201,7 @@
     top: calc(var(--y) - 22px);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xsm);
+    gap: var(--space-fluid-8-10);
     transform: translateX(-50%);
 
     .areas__dot {
@@ -2334,7 +2213,7 @@
     .areas__pin-label {
         padding-block: calc(var(--space-2xsm) - var(--space-6xsm));
         background-color: var(--color-dark);
-        font-size: var(--fs-3xsm);
+        font-size: var(--fs-fluid-12-13);
         color: var(--color-white);
     }
 }
@@ -2353,7 +2232,7 @@
 
 .areas__towns {
     columns: 2;
-    column-gap: var(--space-sm);
+    column-gap: var(--space-fluid-16-24);
 }
 .areas__towns li {
     break-inside: avoid;
@@ -2366,7 +2245,7 @@
     // 46px rows with their line.
     padding-block: calc(var(--space-xsm) + var(--space-5xsm)) calc(var(--space-xsm) + var(--space-6xsm));
     border-bottom: 1px solid var(--color-border);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-16);
     font-weight: 500;
     line-height: 1.2;
     color: var(--color-heading-dark);
@@ -2391,7 +2270,7 @@
 .areas__note {
     display: flex;
     gap: var(--space-2xsm);
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-15);
     line-height: 1.5;
     color: var(--color-heading-dark);
 
@@ -2466,7 +2345,6 @@
     }
     .areas__towns {
         columns: 3;
-        column-gap: var(--space-lg);
     }
 }
 
@@ -2487,13 +2365,9 @@
     }
     .areas__head {
         grid-area: head;
-        gap: var(--space-xl);
     }
     .areas__title {
         line-height: 1.06;
-    }
-    .areas__intro {
-        font-size: var(--fs-md);
     }
     .areas__map {
         grid-area: map;
@@ -2502,7 +2376,6 @@
     }
     .areas__pin--office {
         top: calc(var(--y) - 26px);
-        gap: calc(var(--space-2xsm) + var(--space-5xsm));
 
         .areas__dot {
             width: 52px;
@@ -2512,7 +2385,6 @@
         }
         .areas__pin-label {
             padding-block: var(--space-2xsm);
-            font-size: var(--fs-2xsm);
         }
     }
     .areas__logo {
@@ -2525,7 +2397,6 @@
     }
     .areas__town {
         padding-block: var(--space-xsm) calc(var(--space-xsm) - var(--space-6xsm));
-        font-size: var(--fs-base);
 
         .icon {
             width: 16px;
@@ -2535,7 +2406,6 @@
     .areas__note {
         grid-area: note;
         align-items: center;
-        font-size: var(--fs-sm);
         font-weight: 500;
         line-height: 1.2;
 
@@ -2562,7 +2432,7 @@
 .faq__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-32);
 }
 .faq__title {
     font-weight: 600;
@@ -2570,7 +2440,7 @@
     line-height: 1.08;
 }
 .faq__intro {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.6;
 }
 
@@ -2581,9 +2451,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-xsm);
-    padding-block: var(--space-md);
-    font-size: var(--fs-base);
+    gap: var(--space-fluid-12-24);
+    padding-block: var(--space-fluid-20-24);
+    font-size: var(--fs-fluid-16-20);
     font-weight: 600;
     line-height: 1.35;
     color: var(--color-heading-dark);
@@ -2627,8 +2497,8 @@
 }
 .faq__answer {
     margin-top: calc(var(--space-xsm) - var(--space-md));
-    padding-bottom: var(--space-md);
-    font-size: var(--fs-xsm);
+    padding-bottom: var(--space-fluid-20-24);
+    font-size: var(--fs-fluid-14-16);
     line-height: 1.6;
 }
 // faq.js hides the questions past the first five on phones until "Show all" is pressed.
@@ -2654,7 +2524,7 @@
 .faq__contact {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-20);
     padding: var(--space-md);
     border-radius: var(--round-lg);
     background-color: var(--color-background);
@@ -2690,26 +2560,19 @@
 .faq__button {
     flex: 1;
     min-height: 50px;
-    padding-inline: var(--space-sm);
+    padding-inline: var(--space-fluid-16-20);
     font-size: var(--fs-sm);
 }
 
 @include respond-to(tablet) {
     .faq__head {
         max-width: 600px;
-        gap: var(--space-lg);
-    }
-    .faq__intro {
-        font-size: var(--fs-md);
     }
     .faq__item:first-child {
         border-top: 1px solid var(--color-border);
     }
     .faq__question {
-        gap: var(--space-lg);
-        padding-block: var(--space-lg);
         font-family: var(--font-heading);
-        font-size: var(--fs-lg);
         letter-spacing: -0.01em;
         line-height: 1.3;
     }
@@ -2726,8 +2589,6 @@
     .faq__answer {
         max-width: 640px;
         margin-top: calc(var(--space-xsm) - var(--space-lg));
-        padding-bottom: var(--space-lg);
-        font-size: var(--fs-base);
         line-height: 1.65;
     }
     // Every question shows from here; the button is for phones only.
@@ -2742,7 +2603,6 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: var(--space-md);
         padding: var(--space-lg);
     }
     .faq__avatar {
@@ -2752,7 +2612,6 @@
     .faq__button {
         flex: none;
         min-height: 48px;
-        padding-inline: var(--space-md);
     }
 }
 
@@ -2770,7 +2629,6 @@
     }
     .faq__head {
         grid-area: head;
-        gap: var(--space-xl);
     }
     .faq__title {
         line-height: 1.06;

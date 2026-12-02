@@ -5,7 +5,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
-    padding: var(--space-md);
+    padding: var(--space-fluid-20-32);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
     box-shadow: var(--shadow-xl);
@@ -214,9 +214,6 @@
     color: var(--color-placeholder);
 }
 @media (min-width: 1200px) {
-    .quote-form {
-        padding: var(--space-xl);
-    }
     .quote-form__input {
         padding-inline: var(--space-sm);
         font-size: var(--fs-sm);

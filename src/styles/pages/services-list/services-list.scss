@@ -77,10 +77,9 @@
 .catalog__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-xsm);
 
     @include respond-to(laptop) {
-        gap: var(--space-md);
         max-width: 620px;
     }
 }
@@ -164,13 +163,12 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-20);
     padding: var(--space-md);
 
     @include respond-to(laptop) {
         flex: 1;
         justify-content: center;
-        gap: var(--space-md);
         padding: var(--space-xl) var(--space-2xl);
     }
 }
@@ -187,25 +185,23 @@
     color: var(--color-white);
 }
 .catalog__emergency-title {
-    font-size: var(--fs-xl);
+    font-size: var(--fs-fluid-24-40);
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.17;
     color: var(--color-white);
 
     @include respond-to(laptop) {
-        font-size: var(--fs-3xl);
         letter-spacing: -0.02em;
         line-height: 1.1;
     }
 }
 .catalog__emergency-text {
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-15);
     line-height: 1.57;
     color: var(--color-text-soft);
 
     @include respond-to(laptop) {
-        font-size: var(--fs-sm);
         line-height: 1.6;
     }
 }
@@ -272,22 +268,17 @@
 .catalog__group {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
-
-    @include respond-to(laptop) {
-        gap: var(--space-lg);
-    }
+    gap: var(--space-fluid-16-24);
 }
 .catalog__group-head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xsm);
+    gap: var(--space-fluid-4-20);
     padding-block: var(--space-xsm) var(--space-2xsm);
 
     @include respond-to(laptop) {
         flex-direction: row;
         align-items: center;
-        gap: var(--space-md);
         padding-block: 0;
 
         // The rule that runs to the right edge.
@@ -300,31 +291,25 @@
     }
 }
 .catalog__group-title {
-    font-size: var(--fs-lg);
+    font-size: var(--fs-fluid-20-24);
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.2;
 
     @include respond-to(laptop) {
-        font-size: var(--fs-xl);
         letter-spacing: -0.025em;
     }
 }
 .catalog__group-text {
-    font-size: var(--fs-xsm);
+    font-size: var(--fs-fluid-14-15);
     line-height: 1.2;
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-sm);
-    }
 }
 .catalog__cards {
     display: grid;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-24);
 
     @include respond-to(tablet) {
         grid-template-columns: repeat(2, 1fr);
-        gap: var(--space-lg);
     }
 
     @include respond-to(laptop) {
@@ -337,13 +322,12 @@
 .catalog__card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-fluid-16-20);
     padding: var(--space-sm);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
 
     @include respond-to(tablet) {
-        gap: var(--space-md);
         padding: 0 0 var(--space-lg);
         overflow: hidden;
         outline: 1px solid var(--color-border);
@@ -388,14 +372,13 @@
     }
 }
 .catalog__name {
-    font-size: var(--fs-md);
+    font-size: var(--fs-fluid-18-20);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
 
     @include respond-to(tablet) {
         margin-inline: var(--space-lg);
-        font-size: var(--fs-lg);
         letter-spacing: -0.02em;
     }
 }
@@ -417,14 +400,10 @@
     line-height: 1.2;
 }
 .catalog__price-value {
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-18);
     line-height: 1.2;
     font-weight: 700;
     color: var(--color-primary);
-
-    @include respond-to(tablet) {
-        font-size: var(--fs-md);
-    }
 }
 .catalog__text {
     font-size: var(--fs-xsm);
@@ -456,11 +435,7 @@
 .catalog__jobs-list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xsm);
-
-    @include respond-to(tablet) {
-        gap: var(--space-xsm);
-    }
+    gap: var(--space-fluid-8-12);
 }
 .catalog__job {
     display: flex;
@@ -528,11 +503,10 @@
 .text-photo__head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-24);
 
     @include respond-to(laptop) {
         grid-area: head;
-        gap: var(--space-lg);
     }
 }
 .text-photo__lead {
@@ -579,7 +553,7 @@
     gap: var(--space-xsm);
     width: min(310px, calc(100% - 2 * var(--space-lg)));
     margin: 0;
-    padding: var(--space-sm);
+    padding: var(--space-fluid-16-20);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
     box-shadow: var(--shadow-sm);
@@ -594,7 +568,6 @@
         bottom: auto;
         left: 260px;
         width: 300px;
-        padding: var(--space-md);
     }
 }
 .text-photo__from {
@@ -654,13 +627,12 @@
 .text-photo__steps {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-24);
 
     @include respond-to(laptop) {
         grid-area: steps;
         flex-direction: row;
         flex-wrap: wrap;
-        gap: var(--space-lg);
     }
 }
 .text-photo__step {
@@ -705,12 +677,11 @@
 .text-photo__actions {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    gap: var(--space-fluid-12-16);
 
     @include respond-to(tablet) {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: var(--space-sm);
     }
 
     @include respond-to(laptop) {
@@ -720,7 +691,7 @@
 .text-photo__button {
     gap: var(--space-xsm);
     min-height: 52px;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-fluid-15-16);
 
     .icon {
         width: 17px;
@@ -729,7 +700,6 @@
 
     @include respond-to(laptop) {
         min-height: 54px;
-        font-size: var(--fs-base);
 
         .icon {
             width: 18px;

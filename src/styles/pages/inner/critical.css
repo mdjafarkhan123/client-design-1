@@ -91,8 +91,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-md);
-    padding-block: var(--space-2xl);
+    gap: var(--space-fluid-20-24);
+    padding-block: var(--space-fluid-36-40);
     padding-inline: calc(max(var(--gutter), var(--space-md)) - var(--gutter));
     text-align: center;
 }
@@ -105,7 +105,7 @@
 .page-hero .crumbs__list {
     justify-content: center;
     line-height: 1.25;
-    font-size: var(--fs-3xsm);
+    font-size: var(--fs-fluid-12-13);
 }
 .page-hero__title {
     max-width: 22ch;
@@ -122,7 +122,7 @@
 }
 .page-hero__lead {
     max-width: 64rem;
-    font-size: var(--fs-base);
+    font-size: var(--fs-fluid-16-18);
     line-height: 1.55;
     color: var(--color-text-light);
 }
@@ -151,7 +151,7 @@
 .page-hero__fact {
     display: flex;
     align-items: center;
-    gap: calc(var(--space-3xsm) + var(--space-5xsm));
+    gap: var(--space-fluid-6-8);
     min-width: 0;
 }
 .page-hero__value {
@@ -159,7 +159,7 @@
     align-items: center;
     gap: var(--space-3xsm);
     font-family: var(--font-heading);
-    font-size: var(--fs-md);
+    font-size: var(--fs-fluid-18-24);
     font-weight: 600;
     line-height: 1.2;
     color: var(--color-white);
@@ -181,29 +181,21 @@
     background-color: var(--color-white);
 }
 .page-hero__label {
-    font-size: var(--fs-2xsm);
+    font-size: var(--fs-fluid-13-15);
     line-height: 1.2;
 }
 @media (min-width: 768px) {
     .page-hero__content {
         min-height: 44rem;
-        gap: var(--space-lg);
-        padding-block: var(--space-3xl);
     }
     .page-hero .crumbs {
         padding-inline: calc(var(--space-xsm) + var(--space-5xsm));
-    }
-    .page-hero .crumbs__list {
-        font-size: var(--fs-2xsm);
     }
     .page-hero__title {
         max-width: none;
     }
     .page-hero__title .marked-text {
         display: inline;
-    }
-    .page-hero__lead {
-        font-size: var(--fs-md);
     }
     .page-hero__actions {
         width: auto;
@@ -223,14 +215,10 @@
         padding-block: var(--space-sm);
     }
     .page-hero__fact {
-        gap: var(--space-2xsm);
         padding-inline: var(--space-xl);
     }
     .page-hero__fact + .page-hero__fact {
         border-left: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
-    }
-    .page-hero__value {
-        font-size: var(--fs-xl);
     }
     .page-hero__star {
         width: 18px;
@@ -238,9 +226,6 @@
     }
     .page-hero__source {
         display: inline-flex;
-    }
-    .page-hero__label {
-        font-size: var(--fs-sm);
     }
 }
 /*======== Page hero with the quote form (service and town pages, design F2) ========*/

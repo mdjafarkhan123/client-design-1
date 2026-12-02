@@ -53,23 +53,15 @@
     gap: var(--space-md);
 }
 .story__text {
-    font-size: var(--fs-base);
+    font-size: var(--fs-fluid-16-18);
     line-height: 1.65;
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-md);
-    }
 }
 .story__sign {
     display: flex;
     flex-direction: column;
     gap: var(--space-5xsm);
-    padding-top: var(--space-2xsm);
+    padding-top: var(--space-fluid-8-12);
     font-size: var(--fs-xsm);
-
-    @include respond-to(laptop) {
-        padding-top: var(--space-xsm);
-    }
 }
 .story__signature {
     font-family: var(--font-accent);
@@ -83,11 +75,7 @@
 .story__timeline {
     display: flex;
     flex-direction: column;
-    gap: var(--space-lg);
-
-    @include respond-to(laptop) {
-        gap: var(--space-xl);
-    }
+    gap: var(--space-fluid-24-32);
 }
 .story__timeline-title {
     font-size: var(--fs-xl);
@@ -202,11 +190,7 @@
 .team__heading {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
-
-    @include respond-to(laptop) {
-        gap: var(--space-xl);
-    }
+    gap: var(--space-fluid-20-32);
 }
 .team__title {
     font-weight: 600;
@@ -214,12 +198,11 @@
     line-height: 1.08;
 }
 .team__intro {
-    font-size: var(--fs-base);
+    font-size: var(--fs-fluid-16-18);
     line-height: 1.65;
 
     @include respond-to(laptop) {
         max-width: 500px;
-        font-size: var(--fs-md);
     }
 }
 .team__list {
@@ -242,22 +225,17 @@
     width: 100%;
     height: auto;
     aspect-ratio: 171 / 210;
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-fluid-16-20);
     object-fit: cover;
     border-radius: var(--round-lg);
 
     @include respond-to(laptop) {
         aspect-ratio: 286 / 360;
-        margin-bottom: var(--space-md);
     }
 }
 .team__name {
-    font-size: var(--fs-lg);
+    font-size: var(--fs-fluid-20-24);
     font-weight: 600;
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-xl);
-    }
 }
 .team__role {
     font-size: var(--fs-sm);
@@ -307,14 +285,13 @@
     display: flex;
     align-items: flex-start;
     gap: var(--space-sm);
-    font-size: var(--fs-base);
+    font-size: var(--fs-fluid-16-18);
     font-weight: 500;
     line-height: 1.4;
     color: var(--color-heading-dark);
 
     @include respond-to(laptop) {
         align-items: center;
-        font-size: var(--fs-md);
     }
 }
 .team__ask-icon {
@@ -358,11 +335,10 @@
 .licensed__text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: var(--space-fluid-20-32);
 
     @include respond-to(laptop) {
         flex: 0 1 480px;
-        gap: var(--space-xl);
     }
 }
 .licensed__title {
@@ -376,12 +352,8 @@
     }
 }
 .licensed__lead {
-    font-size: var(--fs-base);
+    font-size: var(--fs-fluid-16-18);
     line-height: 1.65;
-
-    @include respond-to(laptop) {
-        font-size: var(--fs-md);
-    }
 }
 .licensed__actions {
     display: flex;
@@ -464,11 +436,7 @@
 .licensed__item-text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3xsm);
-
-    @include respond-to(laptop) {
-        gap: var(--space-xsm);
-    }
+    gap: var(--space-fluid-4-12);
 }
 .licensed__item-title {
     font-family: var(--font-body);
