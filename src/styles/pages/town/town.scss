@@ -62,11 +62,13 @@
     gap: var(--space-fluid-1-2);
 }
 .local__score {
+    line-height: 1.2;
     font-size: var(--fs-fluid-13-15);
     font-weight: 600;
     color: var(--color-heading-dark);
 }
 .local__count {
+    line-height: 1.2;
     font-size: var(--fs-fluid-12-13);
     color: var(--color-text-dark);
 }
@@ -82,11 +84,13 @@
     box-shadow: var(--shadow-lg);
 }
 .local__plumber-label {
+    line-height: 1.2;
     font-size: var(--fs-fluid-12-13);
     font-weight: 600;
     color: var(--color-primary);
 }
 .local__plumber-name {
+    line-height: 1.2;
     font-family: var(--font-heading);
     font-size: var(--fs-fluid-18-20);
     font-weight: 600;

@@ -41,13 +41,14 @@ const crumbs = [{ label: copy.crumb(town) }];
 const local = copy.local;
 const plumber = page.plumber;
 
-// The local section's facts: each shows only when the town has its data.
+// The local section's facts: each shows only when the town has its data. Neighbourhoods are listed without a
+// serial comma, as in the design ("Walnut Hills and Elm Haven").
 const localFacts = [
     page.driveMinutes && { icon: "timer", title: local.drive.title(town), text: local.drive.text(town) },
     page.neighbourhoods?.length && {
         icon: "map-pin",
         title: local.area.title(town),
-        text: new Intl.ListFormat("en-US", { type: "conjunction" }).format(page.neighbourhoods) + ".",
+        text: new Intl.ListFormat("en-GB", { type: "conjunction" }).format(page.neighbourhoods) + ".",
     },
     page.tripFee && { icon: "receipt", title: local.tripFee.title(town), text: page.tripFee },
     page.fixMost && { icon: "wrench", title: local.fixMost.title, text: page.fixMost },
@@ -112,7 +113,7 @@ const schema = [
         <QuoteForm slot="form" layout="row" availability={copy.hero.availability(town)} />
     </PageHero>
 
-    <Services variant="tint-phone" />
+    <Services variant="tint-phone" copy={copy.services(town)} />
 
     {
         page.text && (

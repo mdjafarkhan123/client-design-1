@@ -26,6 +26,10 @@ const tagged = service
 const reviews = tagged.length >= 3 ? tagged : allReviews;
 const light = variant === "light";
 
+// Google's logo before the count on the dark section; then the count needs no site name (a page's own count has none).
+const showLogo = publicSite.rating.source === "Google" && !light;
+const count = copy.count ?? (showLogo && defaults.logoCount ? defaults.logoCount : defaults.count);
+
 // "Read them all" goes to the business's page on the review site, or to the site's reviews page.
 const { rating } = publicSite;
 const allReviewsUrl = rating.url || "/reviews/";
@@ -46,7 +50,14 @@ const allReviewsUrl = rating.url || "/reviews/";
                     <span class="reviews__stars" role="img" aria-label={reviewsSection.ratingLabel(rating.value)}>
                         {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={20} />)}
                     </span>
-                    <p class="reviews__count">{reviewsSection.count}</p>
+                    <p class="reviews__count">
+                        {showLogo && (
+                            <span class="reviews__count-logo" role="img" aria-label={rating.source}>
+                                <Icon name="google-g" src="abovethefold" size={14} />
+                            </span>
+                        )}
+                        {count}
+                    </p>
                     <a
                         class="reviews__all"
                         href={allReviewsUrl}

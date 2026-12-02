@@ -43,6 +43,14 @@ export const townPage = {
         availability: (town) => (town.page.nearby ? `${town.page.nearby} plumber${town.page.nearby === 1 ? "" : "s"} near ${town.name} today` : undefined),
     },
 
+    // Services: the homepage section with the town's own head.
+    services: (town) => ({
+        label: `Services in ${town.name}`,
+        title: `What we fix in ${town.name}`,
+        accent: "homes.",
+        intro: `Every service below is available in ${town.name}, from a dripping faucet to a burst pipe at 2 a.m., with one flat price agreed before we start.`,
+    }),
+
     // Your local plumbers in <town>: the town's text, its facts and the plumber who covers it.
     local: {
         label: (town) => `Local to ${town.name}`,
@@ -71,6 +79,7 @@ export const townPage = {
         label: `${town.name} reviews`,
         title: `Your neighbours in ${town.name},`,
         accent: "in their words.",
+        allLink: "Read all reviews",
         ...(town.page.reviewCount ? { count: reviewsFrom(town) } : {}),
     }),
 

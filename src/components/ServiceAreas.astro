@@ -56,7 +56,16 @@ const pinPosition = (pin: { x: number; y: number }) => `--x: ${pin.x}%; --y: ${p
                         )}
                         {mapPins.map((town) => (
                             <span
-                                class:list={["areas__pin", { "areas__pin--current": town.slug === current }]}
+                                class:list={[
+                                    "areas__pin",
+                                    {
+                                        "areas__pin--current": town.slug === current,
+                                        // The label left of the pin, so it stays on the map: past the middle on phones,
+                                        // past 60% on the wider maps from 768px.
+                                        "areas__pin--end": town.slug === current && town.pin.x > 50,
+                                        "areas__pin--end-wide": town.slug === current && town.pin.x > 60,
+                                    },
+                                ]}
                                 style={pinPosition(town.pin)}
                             >
                                 <span class="areas__dot">

@@ -42,6 +42,8 @@ export const reviewsSection = {
     title: "Your neighbors",
     accent: "say it best.",
     count: `${publicSite.rating.count.toLocaleString("en-US")} reviews on ${publicSite.rating.source}`,
+    // The count beside the review site's logo (dark sections, Google only).
+    logoCount: `${publicSite.rating.count.toLocaleString("en-US")} reviews`,
     // What screen readers hear instead of a row of stars.
     ratingLabel: (value) => `Rated ${value} out of 5`,
     allLink: "Read them all",

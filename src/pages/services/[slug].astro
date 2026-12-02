@@ -155,7 +155,7 @@ const schema = [
 
     <HowItWorks variant="tint" bookHref={quoteHref} />
 
-    <Reviews service={service.slug} copy={page.reviews} />
+    <Reviews service={service.slug} copy={{ allLink: shared.reviewsAllLink, ...page.reviews }} />
 
     <OurWork service={service.slug} allLink={page.work?.allLink} hideVideos={page.work?.hideVideos} />
 

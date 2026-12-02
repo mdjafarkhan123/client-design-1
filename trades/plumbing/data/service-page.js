@@ -17,4 +17,6 @@ export const servicePage = {
     crumb: "Services",
     // The tag on the featured price card.
     featuredTag: "Most chosen",
+    // Reviews: the link under the service's own count.
+    reviewsAllLink: "Read all reviews",
 };

@@ -4,20 +4,23 @@
 // inner pages (service, town). Copy: servicesSection in trades/<trade>/data/sections.js. Styles:
 // pages/sections/sections.scss. `variant="tint"` gives the light green background, `"tint-phone"` only below 992px
 // (town pages, where the white quote form sits above it on phones); `current` marks the page's own service
-// "You're here" in place of its link.
+// "You're here" in place of its link; `copy` replaces the head's words (town pages: "What we fix in Chatham homes.").
 import { Image } from "astro:assets";
 import Icon from "./Svg.astro";
 import { photo } from "../assets/media";
 import { contactLinks, publicSite } from "../data/client.js";
-import { servicesSection } from "../trade/data/sections.js";
+import { servicesSection as defaults } from "../trade/data/sections.js";
 import { services } from "../trade/data/services.js";
 
 interface Props {
     variant?: "white" | "tint" | "tint-phone";
     /** The slug of the service whose page this is. */
     current?: string;
+    /** The page's own label, title, accent and intro. */
+    copy?: Partial<typeof defaults>;
 }
-const { variant = "white", current } = Astro.props;
+const { variant = "white", current, copy = {} } = Astro.props;
+const servicesSection = { ...defaults, ...copy };
 
 const emergencyService = publicSite.emergency ? services.find((service) => service.emergency) : undefined;
 const cardServices = services.filter((service) => !service.emergency);

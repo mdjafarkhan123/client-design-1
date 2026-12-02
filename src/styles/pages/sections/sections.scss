@@ -298,6 +298,22 @@
     font-size: var(--fs-fluid-13-15);
     line-height: 1.2;
 }
+// The review site's logo before the count, on a white tile (Google only).
+.reviews__count {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+}
+.reviews__count-logo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+}
 .reviews__stars,
 .reviews__card-stars {
     display: inline-flex;
@@ -1329,7 +1345,7 @@
 .work__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-fluid-xsm);
+    gap: var(--space-fluid-lg);
 }
 
 // Photos fill their tile; the before photo is cut at the slider's position.
@@ -1820,6 +1836,7 @@
     .work__body {
         display: grid;
         grid-template-columns: minmax(0, 630fr) minmax(0, 590fr);
+        gap: var(--space-fluid-xsm);
     }
     .work__compare,
     .work__tile--lead {
@@ -1884,7 +1901,7 @@
 .offers__deals {
     display: flex;
     flex-direction: column;
-    gap: var(--space-fluid-16-20);
+    gap: var(--space-fluid-lg);
 }
 .offers__list {
     display: flex;
@@ -2022,8 +2039,9 @@
         color: var(--color-heading-dark);
     }
 }
+// Phones: the section's own gap above it, as in the phone designs. From 768px it sits closer to the cards (the
+// desktop designs leave it out).
 .offers__fine {
-    margin-top: calc(var(--space-sm) - var(--space-fluid-lg));
     font-size: var(--fs-3xsm);
     line-height: 1.5;
     text-align: center;
@@ -2034,9 +2052,13 @@
     .offers__deals {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
     }
     .offers__list {
         display: contents;
+    }
+    .offers__fine {
+        margin-top: calc(var(--space-sm) - var(--space-fluid-lg));
     }
     .offers__coupon {
         width: auto;
@@ -2337,6 +2359,13 @@
         color: var(--color-secondary);
     }
 }
+// A current town far right has its label on the pin's left: past the middle on phones (`--end`), past 60% from
+// 768px (`--end-wide`).
+.areas__pin--end {
+    left: auto;
+    right: calc(100% - var(--x) - 17px);
+    flex-direction: row-reverse;
+}
 .areas__pin--current {
     display: flex;
 
@@ -2351,6 +2380,11 @@
 @include respond-to(tablet) {
     .areas__pin {
         display: flex;
+    }
+    .areas__pin--end:not(.areas__pin--end-wide) {
+        left: calc(var(--x) - 17px);
+        right: auto;
+        flex-direction: row;
     }
     .areas__towns {
         columns: 3;
