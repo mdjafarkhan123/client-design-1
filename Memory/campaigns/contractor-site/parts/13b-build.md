@@ -17,12 +17,13 @@ in data has its page; Jafar approves each page (desktop first)
   201 stepped sizes now fluid (`f192e83`, `4dda26f`); 10-digit phone check (`5f3eea5`)
 - [ ] Reviews, town pages and Our work (`518bbfa`) built and checked 2026-12-02, waiting for Jafar
   ([Reviews note](13b-reviews.md), [town note](9-town-page.md), [Our work note](10-our-work.md))
-- [ ] Then contact, offers, thank-you, blog list and post, legal, 404 (rebuild the starter to `LtKvP`),
+- [ ] Contact built and checked 2026-12-02 on branch `contact-page`, waiting to merge ([note](11-contact.md))
+- [ ] Then offers, thank-you, blog list and post, legal, 404 (rebuild the starter to `LtKvP`),
   form states
 
 ## Next
 
-Contact ([note](11-contact.md)). Show Jafar `/services/`, Reviews, town pages and Our work at desktop.
+Merge Contact ([note](11-contact.md)); Offers is claimed by another agent. Show Jafar `/services/`, Reviews, town pages and Our work at desktop.
 
 **`design.pen`:** unsaved in Pencil: 40 new fluid-token variables, review dates hidden, the All reviews intro
 without "dates". Ask Jafar to save, then commit it.
