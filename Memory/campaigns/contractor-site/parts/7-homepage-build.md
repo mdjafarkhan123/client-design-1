@@ -15,6 +15,7 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 - [x] Offers: `offers.js` data; "Claim offer" fills the form's hidden `offer` field and chip (`offers.js` module,
   `?offer=<id>`). Fixed: the hero headline block covered the form's top on desktop (wrapper `z-index: 2`)
 - [x] About, FAQ (`questions.js`, `faq.js`, FAQPage schema), Tips (`posts.js`), final CTA (`#call-us`)
+- [x] Hero in plain flow (`d08fa2e`, 2026-12-02): form column box as tall as `--hero-form-rise`; card hangs over
 - [x] Service areas with still pins (`pin` per town in `areas.js`; map opens `contactLinks.map`); pins move after 7b
 - [x] Footer (`footer.js` closes groups on phones; `otherRatings`, placeholder socials in `client.js`); fitted
   2026-11-30: 1440 is 501 tall vs 500 drawn (logo block 51 vs 46); phone order contact → groups as drawn
@@ -22,14 +23,13 @@ v3" (`mQpub`), the next section's node; read it with `execute` + `Get`, icons ar
 ## Next
 
 Jafar reviews the homepage at 1440, then 390. Then 7b (real map). Phone swipe rows:
-negative-gutter scroll-snap list (see `.work__photos`); give a card `position: relative` when it holds
+negative-gutter scroll-snap list (see `.work__photos`); give the scroller `position: relative` when it holds
 `.visually-hidden` text, or it widens the page. Labels use `.eyebrow`; H2 is `title <span class="marked-text">`.
 
 ## Proof
 
-Playwright headless at 1440, 900 and 390 (`npx astro preview`); section heights within a few px of the design:
-Services 1319/1436, Why 943/1201, How 788/1290, Reviews 871/663 (design 833: the first quote wraps to 5 lines).
-Work 1628/1330, Offers 846/822, About 894/1049, FAQ 927/1131, Tips 854/652, CTA 560/670, Areas 840/996, Footer 501/746.
+Playwright at 1440, 900 and 390: section heights within a few px of the design (Reviews at 1440 871 vs 833:
+the first quote wraps to 5 lines).
 Every control tested; FAQ also without JavaScript. No sideways page scroll at 390.
 
 ## Notes

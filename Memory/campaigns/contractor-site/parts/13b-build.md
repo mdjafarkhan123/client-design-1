@@ -9,50 +9,43 @@ in data has its page; Jafar approves each page (desktop first)
 
 ## Steps
 
-- [x] About (`e05d3b7`), shared section components (`4ab8d6a`; copy `sections.js`, styles `sections.scss`), service
-  page (`6a51254`), review cards with the source mark (`4c44961`; `design.pen` unchanged, Jafar), all 2026-12-01
-- [x] `/services/` built and checked at 1440 and 390, 2026-12-01 (`106f64d`); not yet shown to Jafar
-- [ ] Reviews page `/reviews/` nearly done ([note](13b-reviews.md))
-- [ ] Town pages built (`bc9faa1`), unchecked ([note](9-town-page.md))
-- [ ] Then our work, contact, offers, thank-you, blog list
-  and post, legal, 404, form states
+- [x] About, shared sections (`sections.js`, `sections.scss`), service page, review cards, `/services/` (checked,
+  not shown to Jafar), 2026-12-01
+- [x] 2026-12-02: style values are tokens (`619d16d`; raw on purpose: relative sizes, fade masks, 404 starter,
+  line heights, letter spacing, icon sizes); both heroes follow the section structure below, checked
+- [ ] Reviews page nearly done ([note](13b-reviews.md)); town pages: hero checked, rest unchecked
+  ([note](9-town-page.md))
+- [ ] Then our work, contact, offers, thank-you, blog list and post, legal, 404, form states
 
 ## Next
 
-**Reviews page:** finish it first, per [its note](13b-reviews.md).
+Reviews page, then town page, per their notes; show Jafar `/services/`.
 
-**Town page:** [its note](9-town-page.md).
+**Ask Jafar (2026-12-02):** "iPhones zoom in when someone taps a field with text under 16 px. I followed the
+design's 15 px. Do you want 16 px on phones anyway?" (At 16 px the phone placeholder no longer fits.)
 
-**`/services/`:** raw values in `pages/services-list/services-list.scss` to tokens, recheck both widths, show
-Jafar at desktop.
-
-**Bug:** pages with the Reviews slider (not `/reviews/`) scroll ~400 px sideways at 1440: `.reviews__list` sticks
-out. Fix in `sections.scss` once the session editing it has committed.
-
-**Then:** the next free page, from its part note.
+**`design.pen`:** new variables and phone About years unsaved in Pencil; commit it once Jafar saves.
 
 ## Rules for this part
 
 - Never start a server: screenshot Jafar's port 4321 with Playwright (`/home/jafar/Projects/Ucrm/node_modules/
-  playwright`; scroll, wait 2.5 s).
+  playwright`; scroll, wait 2.5 s; write screenshots to the scratchpad, never the project).
 - Ask Jafar before a new component: the blog post's Related guides needs the homepage Tips section as one.
 - Show Jafar each built page at desktop; he approves before the next.
+- **Section structure (Jafar, 2026-12-02):** a section's only direct children are its background (photo, video,
+  shade) and one `__wrapper container` with all content; a strip is a direct child only when full width. Build in
+  plain flow, not absolute placement or overlaid cells; positioned grid layers need end lines (`1 / 1 / 2 / 2`).
 - **Every value is a token (Jafar, 2026-12-01):** no raw sizes, gaps or font sizes; add missing tokens to
   `critical.css` and `design.pen`. Only design differences matter, not content.
 - **Check every build against its design before showing it (Jafar, 2026-12-01).** Export each top-level section
-  of the desktop and phone frames on its own (`Export([id], "png", dir, {scale: 1})`; a whole frame is shrunk to
-  fit 8192 px), screenshot the page at 1440 and 390, measure section tops and heights in the browser, and put
-  design and build side by side section by section. Read exact sizes, gaps, fills and borders from the design
-  (`Get` with `resolveVariables`) wherever they differ; fix, rerun, and only then report. Colour variants of
-  shared components count (the white How it works cards were missed once).
+  of both frames alone (`Export([id], "png", dir, {scale: 1})`; whole frames shrink), screenshot 1440 and 390,
+  measure tops and heights in the browser, compare section by section; read exact values with `Get`
+  (`resolveVariables`) where they differ; fix, rerun, then report. Colour variants of shared components count.
 
 ## Notes
 
-- Forms: keep the current minimal setup (posts to `leadWebhookUrl`, else `/thank-you/`). How forms work with
-  Jafar's CRM (GoHighLevel-like, with a chatbot) is settled after the build. Failure and field-error states:
+- Forms stay minimal (post to `leadWebhookUrl`, else `/thank-you/`); the CRM link is settled after the build. Failure and field-error states:
   `design.pen` `q0ys7`, `W17IOO`; send by JavaScript to show the failure message; add a 10-digit phone pattern.
-  Error colour to choose: `--color-error` is #D64545, the design used #B42318 (`color-error`).
-- Legal and 404 have desktop designs only (`ycGFS`, `LtKvP`); build their phone layouts from
-  [the legal note](13-legal.md).
-- About placeholder facts for the client: team names, timeline, $2M insurance, licence number and expiry, BBB
-  since 2017; `about.js` `verifyUrl` is a placeholder.
+  Error colour to choose: `--color-error` #D64545 vs the design's #B42318.
+- Legal and 404: desktop designs only (`ycGFS`, `LtKvP`); phone layouts per [the legal note](13-legal.md).
+- About placeholders: team, timeline, $2M insurance, licence, BBB since 2017, `about.js` `verifyUrl`.
