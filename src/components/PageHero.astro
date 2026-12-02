@@ -38,21 +38,21 @@ const hasForm = Astro.slots.has("form");
 ---
 
 <section id="page-hero" class:list={["page-hero", { "page-hero--plain": !image, "page-hero--form": hasForm }]} aria-labelledby="page-hero-heading">
-    <div class="page-hero__top">
-        {
-            image && (
-                <Image
-                    class="page-hero__image"
-                    src={image}
-                    alt={imageAlt}
-                    widths={[480, 800, 1376]}
-                    sizes="100vw"
-                    loading="eager"
-                    fetchpriority="high"
-                />
-            )
-        }
-        <div class="page-hero__wrapper container">
+    {
+        image && (
+            <Image
+                class="page-hero__image"
+                src={image}
+                alt={imageAlt}
+                widths={[480, 800, 1376]}
+                sizes="100vw"
+                loading="eager"
+                fetchpriority="high"
+            />
+        )
+    }
+    <div class="page-hero__wrapper container">
+        <div class="page-hero__content">
             <Breadcrumbs items={crumbs} tone="light" />
             <h1 id="page-hero-heading" class="page-hero__title">
                 {title}{" "}{accent && <span class="marked-text">{accent}</span>}
@@ -69,6 +69,13 @@ const hasForm = Astro.slots.has("form");
                 </a>
             </div>
         </div>
+        {
+            hasForm && (
+                <div class="page-hero__form">
+                    <slot name="form" />
+                </div>
+            )
+        }
     </div>
     {
         facts.length > 0 && (
@@ -95,13 +102,6 @@ const hasForm = Astro.slots.has("form");
                     </li>
                 ))}
             </ul>
-        )
-    }
-    {
-        hasForm && (
-            <div class="page-hero__form container">
-                <slot name="form" />
-            </div>
         )
     }
 </section>
