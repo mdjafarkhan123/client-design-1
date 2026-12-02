@@ -16,4 +16,4 @@ same names as variables, with a desktop (1440) and a mobile (390) value for each
 - `--color-background` is `#EFF6F2`, a light green-white (Jafar, 2026-11-30).
 - `--color-accent` is `#C2410C` (white text 5.2:1) and marks emergencies only: the emergency card, the live dot, the
   Emergency option in the form. Nothing else uses it (Jafar, 2026-11-30).
-- Ratings and reviews show the platform's logo, not its name: the Google "G" beside each review's date, the review count, the rating in the green band and the final call to action. On dark backgrounds the logo sits in a small white circle (Jafar, 2026-12-01).
+- Ratings and reviews show the platform's logo, not its name: the Google "G" on each review card (cards show no date), the review count, the overall Google rating in the green band (not a service's own rating) and the final call to action. On dark backgrounds the logo sits in a small white circle (Jafar, 2026-12-01).

@@ -9,13 +9,13 @@
 page for now. Built: homepage (2026-11-30), About (2026-12-01), service page and `/services/` (2026-12-01). No `/areas/` page.
 
 **Workflow (Jafar, 2026-12-01):** build one page at a time, check it against its design section by section at
-the frames' widths (develop skill), show it at desktop, then the next. Jafar runs the dev server. Phone frames so
-far are 390; new phone designs are 360 (2026-12-02).
+the frames' widths (develop skill), show it at desktop, then the next. Jafar runs the dev server. New phone designs are 360.
 
-**Current part:** 13b build ([note](parts/13b-build.md)): tokens and both heroes done 2026-12-02.
-Reviews page nearly done ([note](parts/13b-reviews.md)); town pages to check ([note](parts/9-town-page.md)); then our work, contact, offers. What the site needs from Jafar's UCRM CMS: `docs/plans/contractor-site/cms-needs.md`.
+**Current part:** 13b build ([note](parts/13b-build.md)). Reviews page built and checked 2026-12-02, waiting for
+Jafar's approval ([note](parts/13b-reviews.md)). Next: town pages to check ([note](parts/9-town-page.md)), then
+our work, contact, offers, thank-you, blog list and post, legal, 404. CMS needs: `docs/plans/contractor-site/cms-needs.md`.
 
 **Also ready:** 7b real map — provider and pins answered 2026-12-01 (roadmap).
 
-**Blockers:** none; content and photos are placeholders. Waiting on Jafar: save `design.pen`; four questions in
-the [13b note](parts/13b-build.md).
+**Blockers:** none; content and photos are placeholders. Waiting on Jafar: approve the Reviews page; save
+`design.pen` (unsaved changes listed in the [13b note](parts/13b-build.md)).
