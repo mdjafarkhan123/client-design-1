@@ -5,7 +5,7 @@
 // pages/inner/critical.css, which Layout inlines on every page with breadcrumbs. Pass the same `crumbs` to
 // Layout's `breadcrumbs` prop. Service and town pages (design F2) put their quote form in the `form` slot: from
 // 992px it sits in the taller banner as one row in place of the buttons; phones show the Call button and the full
-// form after the band.
+// form after the band. The contact page passes `text` for a see-through Text button in place of the quote button.
 import { Image } from "astro:assets";
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs.astro";
 import Icon from "./Svg.astro";
@@ -30,10 +30,13 @@ interface Props {
     image?: ImageMetadata;
     imageAlt?: string;
     call: string;
-    quote: string;
+    /** The quote button's label; ignored when `text` is given. */
+    quote?: string;
+    /** A see-through Text button (an sms: link) in place of the quote button; phones show only the Call button. */
+    text?: string;
     facts?: HeroFact[];
 }
-const { crumbs, title, accent, lead, image, imageAlt = "", call, quote, facts = [] } = Astro.props;
+const { crumbs, title, accent, lead, image, imageAlt = "", call, quote, text, facts = [] } = Astro.props;
 const hasForm = Astro.slots.has("form");
 ---
 
@@ -63,10 +66,19 @@ const hasForm = Astro.slots.has("form");
                     <Icon name="phone" src="abovethefold" size={18} />
                     {call}
                 </a>
-                <a class="btn btn--primary page-hero__button page-hero__button--quote" href={contactLinks.quote}>
-                    {quote}
-                    <Icon name="arrow-right" src="abovethefold" size={18} />
-                </a>
+                {
+                    text ? (
+                        <a class="btn btn--glass page-hero__button page-hero__button--text" href={contactLinks.sms}>
+                            <Icon name="message-square-text" src="abovethefold" size={18} />
+                            {text}
+                        </a>
+                    ) : (
+                        <a class="btn btn--primary page-hero__button page-hero__button--quote" href={contactLinks.quote}>
+                            {quote}
+                            <Icon name="arrow-right" src="abovethefold" size={18} />
+                        </a>
+                    )
+                }
             </div>
         </div>
         {

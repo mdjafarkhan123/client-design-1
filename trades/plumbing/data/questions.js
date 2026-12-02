@@ -42,3 +42,34 @@ export const questions = [
         financing: true,
     },
 ];
+
+// The contact page's questions (about getting in touch), in this order, the first one open. The same
+// `emergency` and `financing` rules apply.
+const shared = (start) => questions.find((item) => item.question.startsWith(start));
+
+export const contactQuestions = [
+    {
+        question: "How fast will you reply to my message?",
+        answer: publicSite.emergency
+            ? `The same working day (${publicSite.hours.text}), by call, text or email, whichever you chose. Messages sent later get a reply the next working morning. For an emergency, call: the line is open 24/7.`
+            : `The same working day (${publicSite.hours.text}), by call, text or email, whichever you chose. Messages sent later get a reply the next working morning.`,
+    },
+    {
+        question: "Is the estimate really free?",
+        answer: "Yes. Tell us what's wrong by phone, text or the form and we give you a price range for free. Your plumber confirms a flat price on site before any work starts, and you decide.",
+    },
+    shared("Do you charge extra"),
+    {
+        question: "Do you cover my town?",
+        answer: `We work across ${publicSite.areaName}: see the towns on the map below. Not on the list? Call or text us anyway: if we can't get there quickly, we'll say so.`,
+    },
+    {
+        question: "Can I send photos or a video first?",
+        answer: "Please do. Add them to the form above or text them to us. A photo of the leak, the water heater label or the problem area often lets us give you a price range before anyone drives out.",
+    },
+    shared("Which payment methods"),
+    {
+        question: "Can I visit the office?",
+        answer: `Yes, ${publicSite.hours.text}, at ${publicSite.address.street}, ${publicSite.address.locality}. Most of our plumbers are out on jobs, so call ahead if you want to talk to someone in particular.`,
+    },
+].filter(Boolean);

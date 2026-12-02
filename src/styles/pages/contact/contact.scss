@@ -1,0 +1,530 @@
+@use "/src/styles/utils" as *;
+
+// Contact page below the first screen. The section's layout, its heading and the form card's head are in
+// pages/contact/critical.css; Service areas, FAQ and the final call to action are in pages/sections/sections.scss.
+
+/*======== Ways to reach us ========*/
+// Each row is one link. Phones: a round arrow at the row's end (the phone on the emergency row) and short
+// captions. From 768px: a labelled button, the full captions and the office address on two lines.
+.contact__list {
+    border-top: 1px solid var(--color-border);
+}
+.contact__item {
+    border-bottom: 1px solid var(--color-border);
+}
+.contact__way {
+    display: flex;
+    align-items: center;
+    gap: var(--space-fluid-16-24);
+    padding-block: var(--space-fluid-20-24);
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+.contact__badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+
+    .icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+.contact__way--urgent .contact__badge {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+.contact__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-5xsm);
+    min-width: 0;
+}
+.contact__label {
+    font-size: var(--fs-fluid-12-13);
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    line-height: 1.25;
+    color: var(--color-secondary);
+}
+.contact__way--urgent .contact__label {
+    color: var(--color-accent);
+
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: var(--space-2xsm);
+        border-radius: 50%;
+        background-color: currentColor;
+        vertical-align: 0.05em;
+    }
+}
+.contact__value {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-20-24);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    color: var(--color-heading-dark);
+}
+.contact__region,
+.contact__caption-long {
+    display: none;
+}
+.contact__caption {
+    font-size: var(--fs-fluid-14-15);
+    line-height: 1.45;
+    color: var(--color-text-dark);
+}
+// Phones: a round button with an arrow; the emergency row's is filled, with the phone.
+.contact__go {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-heading-dark);
+    transition:
+        background-color var(--transition),
+        border-color var(--transition);
+
+    .icon {
+        color: var(--color-primary);
+    }
+}
+.contact__go-icon,
+.contact__go-label {
+    display: none;
+}
+.contact__way:hover .contact__go {
+    border-color: var(--color-primary);
+}
+.contact__way--urgent {
+    .contact__go {
+        border-color: var(--color-primary);
+        background-color: var(--color-primary);
+        color: var(--color-white);
+
+        .icon {
+            color: var(--color-white);
+        }
+    }
+    .contact__go-icon {
+        display: block;
+    }
+    .contact__go-arrow {
+        display: none;
+    }
+
+    &:hover .contact__go {
+        border-color: var(--color-secondary);
+        background-color: var(--color-secondary);
+    }
+}
+
+@include respond-to(tablet) {
+    .contact__badge {
+        width: 52px;
+        height: 52px;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .contact__text {
+        gap: var(--space-3xsm);
+    }
+    .contact__label-hours,
+    .contact__caption-short,
+    .contact__go-arrow,
+    .contact__way--urgent .contact__go-arrow {
+        display: none;
+    }
+    .contact__region,
+    .contact__caption-long {
+        display: inline;
+    }
+    .contact__break {
+        display: block;
+    }
+    .contact__caption {
+        line-height: 1.5;
+    }
+    .contact__way--office .contact__value {
+        line-height: 1.25;
+    }
+    .contact__go {
+        width: auto;
+        height: 46px;
+        padding-inline: var(--space-md);
+    }
+    .contact__go-icon,
+    .contact__go-label {
+        display: block;
+    }
+}
+
+/*======== Message form: fields ========*/
+// Phones: the topics 2 × 2, name and phone stacked, the file limits under their label, the foot centred. From
+// 640px: the topics in one row, name and phone side by side, the limits at the label's end, the foot in one row.
+.message-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.message-form__label {
+    padding: 0;
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-heading-dark);
+}
+// A legend sits outside the fieldset's flex gap.
+legend.message-form__label {
+    margin-bottom: var(--space-2xsm);
+}
+.message-form__label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xsm);
+}
+.message-form__label-row--files {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5xsm);
+}
+.message-form__hint,
+.message-form__formats {
+    font-size: var(--fs-3xsm);
+    line-height: 1.25;
+    color: var(--color-placeholder);
+}
+.message-form__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.message-form__icon {
+    position: absolute;
+    left: var(--space-sm);
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+// 16px on phones, so iOS does not zoom into the field.
+.message-form__input {
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-md);
+    background-color: var(--color-background);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color var(--transition);
+
+    &::placeholder {
+        color: var(--color-placeholder);
+        opacity: 1;
+    }
+    &:hover,
+    &:focus {
+        border-color: var(--color-primary);
+    }
+}
+.message-form__control .message-form__input {
+    padding-left: calc(var(--space-3xl) + var(--space-3xsm));
+}
+.message-form__input--area {
+    height: auto;
+    min-height: 132px;
+    padding-block: var(--space-sm);
+    line-height: 1.5;
+    resize: vertical;
+}
+.message-form__choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xsm);
+}
+.message-form__choices--topic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.message-form__choice {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 var(--space-2xsm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-md);
+    background-color: var(--color-background);
+    font-size: var(--fs-xsm);
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--color-heading-dark);
+    cursor: pointer;
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
+
+    &:hover {
+        border-color: var(--color-primary);
+    }
+    &:has(:checked) {
+        border-color: var(--color-primary);
+        background-color: var(--color-tint);
+        font-weight: 600;
+        color: var(--color-secondary);
+    }
+    &:has(:focus-visible) {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+// The radio covers its whole choice, invisible, so the choice is the control.
+.message-form__radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.message-form__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+// Photos: the whole drop zone opens the file picker; messageform.js adds dropping, the list and the limits.
+.message-form__drop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--round-md);
+    background-color: var(--color-white);
+    cursor: pointer;
+    transition: background-color var(--transition);
+
+    &:hover,
+    &.message-form__drop--over {
+        background-color: var(--color-background);
+    }
+    &:has(:focus-visible) {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+.message-form__drop-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+}
+.message-form__drop-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5xsm);
+    min-width: 0;
+}
+.message-form__drop-line {
+    font-size: var(--fs-xsm);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-heading-dark);
+}
+.message-form__drop-add {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+.message-form__drop-add--wide,
+.message-form__drop-rest {
+    display: none;
+}
+.message-form__files {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+
+    &[hidden] {
+        display: none;
+    }
+}
+.message-form__file-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    min-height: 44px;
+    padding: var(--space-3xsm) var(--space-3xsm) var(--space-3xsm) var(--space-sm);
+    border-radius: var(--round-md);
+    background-color: var(--color-background);
+}
+.message-form__thumb {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: calc(var(--space-3xsm) + var(--space-5xsm));
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+    object-fit: cover;
+}
+.message-form__file-name {
+    overflow: hidden;
+    font-size: var(--fs-xsm);
+    font-weight: 500;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-heading-dark);
+}
+.message-form__file-size {
+    flex: 1;
+    font-size: var(--fs-3xsm);
+    white-space: nowrap;
+    color: var(--color-placeholder);
+}
+// The base button styles fill the row: this one keeps its own size.
+.message-form__remove {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-placeholder);
+    cursor: pointer;
+    transition: color var(--transition);
+
+    &:hover {
+        color: var(--color-heading-dark);
+    }
+}
+.message-form__note {
+    font-size: var(--fs-2xsm);
+    line-height: 1.4;
+    color: var(--color-accent);
+
+    &:empty {
+        display: none;
+    }
+}
+
+.message-form__submit {
+    min-height: 54px;
+    gap: var(--space-xsm);
+}
+.message-form__foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xsm);
+    font-size: var(--fs-2xsm);
+    line-height: 1.25;
+}
+.message-form__call,
+.message-form__privacy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+}
+.message-form__call {
+    font-weight: 600;
+    color: var(--color-heading-dark);
+
+    .icon {
+        color: var(--color-accent);
+    }
+}
+.message-form__privacy {
+    color: var(--color-text-dark);
+
+    .icon {
+        color: var(--color-placeholder);
+    }
+}
+
+@include respond-to(mobile-xl) {
+    .message-form__choices--topic {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .message-form__row {
+        flex-direction: row;
+        gap: var(--space-xsm);
+
+        > * {
+            flex: 1;
+        }
+    }
+    .message-form__label-row--files {
+        flex-direction: row;
+        align-items: center;
+    }
+    .message-form__foot {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+}
+@include respond-to(laptop) {
+    .message-form__drop-add--phone {
+        display: none;
+    }
+    .message-form__drop-add--wide,
+    .message-form__drop-rest {
+        display: inline;
+    }
+}
+@include respond-to(desktop) {
+    .message-form__input {
+        font-size: var(--fs-sm);
+    }
+}

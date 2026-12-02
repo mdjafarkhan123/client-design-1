@@ -1,0 +1,344 @@
+---
+// Contact: every way to reach us in one place, and a message form for what a quote form can't carry (a past job,
+// a bill, photos). Sections (agreed 2026-12-01): page hero with a Text button in place of the quote button;
+// Contact (white): the ways to reach us beside the message form; Service areas; FAQ with contact questions; final
+// call to action. Design: design.pen "Contact — desktop 1440 · v1" (giiW1) and "Contact — mobile 390 · v1"
+// (QY8Wh). Phones show the ways first, then the form; from 1200px the form is on the left.
+// Each way is one link. The message form is the contact page's own (not QuoteForm): it posts as multipart to the
+// client's lead webhook (client.js `leadWebhookUrl`), so its photos travel with it; until one is connected the
+// demo opens the thank-you page. It sends without JavaScript; with it (code/modules/messageform.js) photos can be
+// dropped, listed and removed, and the 5-file, 20 MB limits are checked before sending.
+// First-screen styles: pages/inner/critical.css (hero) and pages/contact/critical.css (the start of Contact); the
+// rest is in contact.scss.
+import Layout from "../layout/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import ServiceAreas from "../components/ServiceAreas.astro";
+import Faq from "../components/Faq.astro";
+import CallToAction from "../components/CallToAction.astro";
+import Icon from "../components/Svg.astro";
+import { photo } from "../assets/media";
+import { contactLinks, publicSite } from "../data/client.js";
+import { contactPage as copy, messageFiles } from "../trade/data/contact-page.js";
+import { contactQuestions } from "../trade/data/questions.js";
+import { financing } from "../trade/data/offers.js";
+import contactCriticalCss from "../styles/pages/contact/critical.css?raw";
+import contactStyle from "../styles/pages/contact/contact.scss?url";
+
+const crumbs = [{ label: copy.crumb }];
+const { hero, ways, form } = copy;
+const { contact, address, emergency } = publicSite;
+
+const faqQuestions = contactQuestions.filter((item) => (!item.emergency || emergency) && (!item.financing || financing));
+
+// The call row is the emergency line when the business takes emergency calls.
+const callWay = emergency ? ways.emergency : ways.call;
+const wayList = [
+    {
+        modifier: emergency ? "urgent" : undefined,
+        href: contactLinks.tel,
+        icon: emergency ? "siren" : "phone",
+        buttonIcon: "phone",
+        label: callWay.label,
+        value: contact.phone,
+        text: callWay.text,
+        short: callWay.short,
+        button: callWay.button,
+    },
+    {
+        href: contactLinks.sms,
+        icon: "message-square-text",
+        buttonIcon: "message-square-text",
+        label: ways.text.label,
+        value: contact.phone,
+        text: ways.text.text,
+        short: ways.text.short,
+        button: ways.text.button,
+    },
+    {
+        href: contactLinks.mail,
+        icon: "mail",
+        buttonIcon: "mail",
+        label: ways.email.label,
+        value: contact.email,
+        text: ways.email.text,
+        short: ways.email.short,
+        button: ways.email.button,
+    },
+    {
+        modifier: "office",
+        href: contactLinks.directions,
+        external: true,
+        icon: "map-pin",
+        buttonIcon: "arrow-up-right",
+        label: ways.office.label,
+        hours: ways.office.hours,
+        street: address.street,
+        locality: address.locality,
+        region: `${address.region} ${address.postalCode}`,
+        text: ways.office.text,
+        button: ways.office.button,
+    },
+];
+
+// The buttons' icons that are only in the first-screen sprite.
+const aboveTheFold = ["phone", "arrow-up-right"];
+
+const webhook = publicSite.leadWebhookUrl;
+const field = (name: string) => `message-${name}`;
+// Ten digits with any spaces, dots, dashes or brackets between them; a leading 1 or +1 is allowed (as QuoteForm).
+const phonePattern = String.raw`\s*(\+?1[\s.\-]*)?(\(?\d\)?[\s.\-]*){10}`;
+---
+
+<Layout critical={[contactCriticalCss]} title={copy.seo.title} description={copy.seo.description} breadcrumbs={crumbs}>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title}
+        accent={hero.accent}
+        lead={hero.lead}
+        image={photo("contact/hero", "Contact hero")}
+        imageAlt={hero.imageAlt}
+        call={hero.call}
+        text={hero.text}
+        facts={hero.facts}
+    />
+
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+        <div class="contact__wrapper container">
+            <div class="contact__ways">
+                <div class="contact__head">
+                    <p class="eyebrow">{ways.label}</p>
+                    <h2 id="contact-heading" class="contact__title">
+                        {ways.title} <span class="marked-text marked-text--line">{ways.accent}</span>
+                    </h2>
+                    <p class="contact__intro">{ways.intro}</p>
+                </div>
+
+                <ul class="contact__list">
+                    {
+                        wayList.map((way) => (
+                            <li class="contact__item">
+                                <a
+                                    class:list={["contact__way", way.modifier && `contact__way--${way.modifier}`]}
+                                    href={way.href}
+                                    target={way.external ? "_blank" : undefined}
+                                    rel={way.external ? "noopener noreferrer" : undefined}
+                                >
+                                    <span class="contact__badge" aria-hidden="true">
+                                        <Icon name={way.icon} size={22} />
+                                    </span>
+                                    <span class="contact__text">
+                                        <span class="contact__label">
+                                            {way.label}
+                                            {way.hours && <span class="contact__label-hours">{` · ${way.hours}`}</span>}
+                                        </span>
+                                        {way.street ? (
+                                            <>
+                                                <span class="contact__value">
+                                                    {way.street},<span class="contact__break" /> {way.locality}
+                                                    <span class="contact__region">, {way.region}</span>
+                                                </span>
+                                                <span class="contact__caption">
+                                                    <span class="contact__caption-short">
+                                                        {way.region} · {ways.office.directions}
+                                                    </span>
+                                                    <span class="contact__caption-long">{way.text}</span>
+                                                </span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span class="contact__value">{way.value}</span>
+                                                <span class="contact__caption">
+                                                    <span class="contact__caption-short">{way.short}</span>
+                                                    <span class="contact__caption-long">{way.text}</span>
+                                                </span>
+                                            </>
+                                        )}
+                                    </span>
+                                    <span class="contact__go">
+                                        <Icon name={way.buttonIcon} src={aboveTheFold.includes(way.buttonIcon) ? "abovethefold" : "sprite"} size={16} className="contact__go-icon" />
+                                        <Icon name="chevron-right" size={16} className="contact__go-arrow" />
+                                        <span class="contact__go-label">{way.button}</span>
+                                    </span>
+                                    {way.external && <span class="visually-hidden">, {ways.newTab}</span>}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+
+            <form
+                id="message"
+                class="message-form"
+                action={webhook || "/thank-you/"}
+                method={webhook ? "post" : "get"}
+                enctype={webhook ? "multipart/form-data" : undefined}
+                aria-labelledby={field("title")}
+            >
+                <div class="message-form__head">
+                    <h2 id={field("title")} class="message-form__title">{form.title}</h2>
+                    <p class="message-form__lead">{form.lead}</p>
+                </div>
+
+                <fieldset class="message-form__field">
+                    <legend class="message-form__label">{form.topic.label}</legend>
+                    <div class="message-form__choices message-form__choices--topic">
+                        {
+                            form.topic.options.map((option, index) => (
+                                <label class="message-form__choice">
+                                    <input class="message-form__radio" type="radio" name="topic" value={option} checked={index === 0} />
+                                    {option}
+                                </label>
+                            ))
+                        }
+                    </div>
+                </fieldset>
+
+                <div class="message-form__row">
+                    <div class="message-form__field">
+                        <label class="message-form__label" for={field("name")}>{form.name.label}</label>
+                        <input
+                            class="message-form__input"
+                            id={field("name")}
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            placeholder={form.name.placeholder}
+                            required
+                        />
+                    </div>
+                    <div class="message-form__field">
+                        <label class="message-form__label" for={field("phone")}>{form.phone.label}</label>
+                        <input
+                            class="message-form__input"
+                            id={field("phone")}
+                            name="phone"
+                            type="tel"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            placeholder={form.phone.placeholder}
+                            pattern={phonePattern}
+                            title={form.phone.invalid}
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div class="message-form__field">
+                    <div class="message-form__label-row">
+                        <label class="message-form__label" for={field("email")}>{form.email.label}</label>
+                        <span class="message-form__hint">{form.optional}</span>
+                    </div>
+                    <div class="message-form__control">
+                        <Icon name="mail" size={17} className="message-form__icon" />
+                        <input
+                            class="message-form__input"
+                            id={field("email")}
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder={form.email.placeholder}
+                        />
+                    </div>
+                </div>
+
+                <div class="message-form__field">
+                    <label class="message-form__label" for={field("text")}>{form.message.label}</label>
+                    <textarea
+                        class="message-form__input message-form__input--area"
+                        id={field("text")}
+                        name="message"
+                        rows="4"
+                        placeholder={form.message.placeholder}
+                        required></textarea>
+                </div>
+
+                <div class="message-form__field message-form__attach">
+                    <div class="message-form__label-row message-form__label-row--files">
+                        <label class="message-form__label" for={field("files")}>{form.files.label}</label>
+                        <span class="message-form__hint" id={field("files-hint")}>{form.files.limits}</span>
+                    </div>
+                    <label class="message-form__drop" for={field("files")}>
+                        <input
+                            class="message-form__file visually-hidden"
+                            id={field("files")}
+                            name="photos"
+                            type="file"
+                            accept={messageFiles.accept}
+                            multiple
+                            aria-describedby={`${field("files-hint")} ${field("files-formats")}`}
+                            data-max={messageFiles.max}
+                            data-max-bytes={messageFiles.maxBytes}
+                            data-too-many={form.files.tooMany}
+                            data-too-big={form.files.tooBig}
+                            data-remove={form.files.remove("{name}")}
+                        />
+                        <span class="message-form__drop-badge" aria-hidden="true">
+                            <Icon name="image-plus" size={18} />
+                        </span>
+                        <span class="message-form__drop-text">
+                            <span class="message-form__drop-line">
+                                <span class="message-form__drop-add message-form__drop-add--phone">{form.files.addPhone}</span>
+                                <span class="message-form__drop-add message-form__drop-add--wide">{form.files.add}</span>{" "}
+                                <span class="message-form__drop-rest">{form.files.drag}</span>
+                            </span>
+                            <span class="message-form__formats" id={field("files-formats")}>{form.files.formats}</span>
+                        </span>
+                    </label>
+                    <ul class="message-form__files" hidden></ul>
+                    <p class="message-form__note" role="status"></p>
+                </div>
+
+                <fieldset class="message-form__field">
+                    <legend class="message-form__label">{form.reply.label}</legend>
+                    <div class="message-form__choices">
+                        {
+                            form.reply.options.map((option) => (
+                                <label class="message-form__choice">
+                                    <input
+                                        class="message-form__radio"
+                                        type="radio"
+                                        name="reply"
+                                        value={option.value}
+                                        checked={option.checked}
+                                    />
+                                    {option.label}
+                                </label>
+                            ))
+                        }
+                    </div>
+                </fieldset>
+
+                <input type="hidden" name="form" value="message" />
+                <input type="hidden" name="page" value={Astro.url.pathname} />
+
+                <button class="btn btn--primary btn--block message-form__submit" type="submit">
+                    {form.submit}
+                    <Icon name="send" size={18} />
+                </button>
+
+                <div class="message-form__foot">
+                    <a class="message-form__call" href={contactLinks.tel}>
+                        <Icon name="phone" src="abovethefold" size={14} />
+                        {form.call}
+                    </a>
+                    <p class="message-form__privacy">
+                        <Icon name="lock" src="abovethefold" size={13} />
+                        {form.privacy}
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <ServiceAreas />
+
+    <Faq questions={faqQuestions} copy={copy.faq} />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={contactStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={contactStyle} /></noscript>
+    </Fragment>
+</Layout>

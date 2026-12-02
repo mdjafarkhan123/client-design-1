@@ -88,6 +88,7 @@ const SECTION_MODULES = {
     ".faq": () => import("./modules/faq.js"),
     ".wall": () => import("./modules/wall.js"),
     ".projects": () => import("./modules/projects.js"),
+    ".message-form": () => import("./modules/messageform.js"),
     ".footer": () => import("./modules/footer.js"),
 };
 

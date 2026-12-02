@@ -1,0 +1,75 @@
+/* Contact: the start of the Contact section, which shows on the first screen under the page hero (its heading on
+   phones, the form's top and the heading at 1440). Plain CSS inlined in the page head: write media queries with
+   the breakpoint values in utils/_mixins.scss. The ways' rows and the form's fields are in contact.scss. */
+
+/*======== Contact ========*/
+/* Phones: the heading, the ways, then the form. From 1200px the form is the left column, the ways the right. */
+.contact {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.contact__ways {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
+}
+.contact__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-20-32);
+}
+.contact__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.contact__intro {
+    max-width: 608px;
+    font-size: var(--fs-fluid-16-18);
+    line-height: 1.6;
+}
+@media (min-width: 1200px) {
+    .contact__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 560fr) minmax(0, 608fr);
+        align-items: start;
+        gap: var(--space-fluid-xl);
+    }
+    .contact__ways {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .message-form {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+
+/*======== Message form: the card and its head ========*/
+.message-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-fluid-24-32) var(--space-fluid-20-32);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-xl);
+    /* Clears the sticky header when a link scrolls to it. */
+    scroll-margin-top: 88px;
+}
+.message-form__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+}
+.message-form__title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+.message-form__lead {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+    color: var(--color-text-dark);
+}

@@ -136,7 +136,8 @@
     flex: 1;
     min-height: 52px;
 }
-.page-hero__button--quote {
+.page-hero__button--quote,
+.page-hero__button--text {
     display: none;
 }
 .page-hero__facts {
@@ -204,7 +205,8 @@
         flex: none;
         min-height: 54px;
     }
-    .page-hero__button--quote {
+    .page-hero__button--quote,
+    .page-hero__button--text {
         display: inline-flex;
     }
     .page-hero__facts {
