@@ -10,11 +10,12 @@ existing token stays, even when unused.
 
 ## Critical CSS
 
-Critical CSS is what the first screen needs at 1440 and 390, inlined in the page. Everything else goes in the
-deferred SCSS.
+Critical CSS is the CSS a page's first screen needs at the phone and desktop widths, inlined in that page so the
+first screen shows without waiting for a stylesheet. Everything else goes in the deferred SCSS.
 
-- `src/styles/critical.css`: first-screen CSS every page shares: fonts, tokens, reset, buttons, small shared
-  pieces, announcement bar, header, sticky bar.
+- `src/styles/critical.css`: only the first-screen CSS that every page uses: fonts, tokens, reset, buttons, small
+  shared pieces, announcement bar, header, sticky bar. CSS that only some pages need goes in the files below, so
+  no page inlines CSS it doesn't show.
 - `src/styles/pages/<folder>/critical.css`: one page's own first-screen CSS, passed to Layout's `critical` prop as
   a `?raw` import. The inner-page hero and breadcrumbs are in `pages/inner/critical.css`, which Layout adds on
   pages with breadcrumbs.

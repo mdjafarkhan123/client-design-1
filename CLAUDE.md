@@ -3,6 +3,9 @@
 This Astro project is one contractor-site design shown to many trades. The work happens in two stages: first
 each page is designed in Pencil (`design.pen`), then the site is built in code. Each stage has its own skill.
 
+Both stages work at two widths: **1440 px for desktop and 360 px for phones**. 360 is the narrowest common phone,
+so a design that works there fits every larger phone.
+
 ## Skills
 
 Load every skill that fits the current task, and tell subagents which skills to load. Load only what the task needs.
