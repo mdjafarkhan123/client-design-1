@@ -54,17 +54,17 @@ const faqSchema = faqQuestions.length
     schema={faqSchema}
 >
     <section id="hero" class="hero" aria-labelledby="hero-heading">
-        <div class="hero__top">
-            <Image
-                class="hero__image"
-                src={photo("home/hero", "Hero")}
-                alt={hero.imageAlt}
-                widths={[480, 800, 1376]}
-                sizes="100vw"
-                loading="eager"
-                fetchpriority="high"
-            />
-            <div class="hero__wrapper container">
+        <Image
+            class="hero__image"
+            src={photo("home/hero", "Hero")}
+            alt={hero.imageAlt}
+            widths={[480, 800, 1376]}
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+        />
+        <div class="hero__wrapper container">
+            <div class="hero__content">
                 <ul class="hero__chips">
                     <li><RatingBadge class="hero__chip" /></li>
                     <li class="hero__chip">
@@ -87,8 +87,10 @@ const faqSchema = faqQuestions.length
                     </a>
                 </div>
             </div>
+            <div class="hero__aside">
+                <QuoteForm class="hero__form" />
+            </div>
         </div>
-
         <div class="hero__band">
             <div class="hero__marquee">
                 <div class="hero__track">
@@ -103,10 +105,6 @@ const faqSchema = faqQuestions.length
                     }
                 </div>
             </div>
-        </div>
-
-        <div class="hero__form-wrapper container">
-            <QuoteForm class="hero__form" />
         </div>
     </section>
 

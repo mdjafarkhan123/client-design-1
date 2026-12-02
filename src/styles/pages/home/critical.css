@@ -3,32 +3,43 @@
    utils/_mixins.scss. */
 
 /*======== Hero ========*/
-/* Photo with the headline at its foot, the review-sites band under it, then the quote form: below the hero on
-   phones, overlapping the photo's lower right and hanging into the next section from 1200px. */
+/* Section children: the photo (a dark backing and a bottom shade drawn by the section), one container with the
+   headline block and the quote form, and the full-width review-sites band. Phones to 1199px: grid rows photo,
+   band, form; the container spans all three (a subgrid) so the form sits under the band on light green. From
+   1200px the form is the container's second column: a box ending at the photo's foot, as tall as the card's rise
+   above it, so the card overlaps the photo and hangs over the band into the next section. */
 .hero {
+    /* How far the form card's top sits above the photo's foot (design: 376px). */
+    --hero-form-rise: 376px;
     position: relative;
     z-index: 1;
+    /* The form card hangs into the next section. */
     overflow: visible;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    background-color: var(--color-background);
 }
-.hero__top {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: clamp(54rem, 45.83rem + 20.95vw, 76rem);
-    overflow: hidden;
+.hero::before,
+.hero__image,
+.hero::after {
+    /* Positioned grid items need their end lines too, or they stretch to the section's edge. */
+    grid-area: 1 / 1 / 2 / 2;
+    position: absolute;
+}
+.hero::before {
+    content: "";
+    inset: 0;
     background-color: var(--color-dark);
 }
 .hero__image {
-    position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.hero__top::after {
+.hero::after {
     content: "";
-    position: absolute;
     inset: auto 0 0;
     height: 78%;
     background: linear-gradient(
@@ -41,8 +52,20 @@
 .hero__wrapper {
     position: relative;
     z-index: 1;
+    grid-area: 1 / 1 / 4 / 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    gap: 0;
+}
+.hero__content {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     gap: var(--space-sm);
-    padding-inline: max(var(--gutter), var(--space-md));
+    min-height: clamp(54rem, 45.83rem + 20.95vw, 76rem);
+    padding-inline: calc(max(var(--gutter), var(--space-md)) - var(--gutter));
     padding-bottom: var(--space-xl);
 }
 .hero__chips {
@@ -106,6 +129,7 @@
 
 /* Review sites band: two copies of the list slide left forever; the second is hidden from screen readers. */
 .hero__band {
+    grid-area: 2 / 1;
     background-color: var(--color-primary);
     color: var(--color-white);
 }
@@ -154,9 +178,9 @@
     }
 }
 
-.hero__form-wrapper {
+.hero__aside {
+    grid-area: 3 / 1;
     padding-block: var(--space-lg) var(--space-xl);
-    background-color: var(--color-background);
 }
 .hero__form {
     width: 100%;
@@ -178,16 +202,24 @@
     }
 }
 @media (min-width: 1200px) {
-    .hero__top::after {
+    .hero {
+        grid-template-rows: auto auto;
+    }
+    .hero::after {
         height: 68%;
     }
     .hero__wrapper {
+        grid-area: 1 / 1 / 2 / 2;
+        grid-template-columns: minmax(0, 1fr) 440px;
+        grid-template-rows: auto;
+        column-gap: var(--space-fluid-lg);
+    }
+    .hero__content {
         gap: var(--space-lg);
         padding-bottom: var(--space-3xl);
     }
-    /* Leaves room on the right for the form card. */
-    .hero__wrapper > * {
-        max-width: calc(100% - 440px - var(--space-fluid-lg));
+    .hero__actions {
+        padding-top: 0;
     }
     .hero__title {
         letter-spacing: -0.025em;
@@ -207,23 +239,14 @@
         padding-right: var(--space-fluid-lg);
         font-size: var(--fs-xl);
     }
-    /* The card's top sits 376px above the photo's foot (the band under the photo is 84px). */
-    /* Above the headline block (z-index 1), which spans the full width under the card. */
-    .hero__form-wrapper {
-        position: absolute;
-        z-index: 2;
-        top: calc(100% - 84px - 376px);
-        left: 0;
-        right: 0;
-        align-items: flex-end;
+    .hero__aside {
+        grid-area: 1 / 2;
+        align-self: end;
+        height: var(--hero-form-rise);
         padding-block: 0;
-        background: none;
-        pointer-events: none;
     }
     .hero__form {
-        width: 440px;
         max-width: none;
         margin: 0;
-        pointer-events: auto;
     }
 }
