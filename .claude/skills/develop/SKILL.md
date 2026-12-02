@@ -7,9 +7,9 @@ description: Building this Astro site in code - section structure, components, t
 
 ## Critical rules
 
-- **One container per section** (Jafar, 2026-12-02): [Section structure](#section-structure) below.
-- **Tokens only** (Jafar, 2026-12-01). Every value in CSS and SCSS is a token from `src/styles/critical.css`. Add a
-  missing token there and in `design.pen`, named like its neighbours.
+- **One container per section:** [Section structure](#section-structure) below.
+- **Tokens only.** Every value in CSS and SCSS is a token from `src/styles/critical.css`. Add a missing token there
+  and in `design.pen`, named like its neighbours.
 - **Content lives in the trade folder.** Text, photos and videos go in `trades/<trade>/`; code imports them through
   `src/trade/` ([content.md](content.md)).
 - **BEM class names:** `block`, `block__element`, `block--modifier`.
@@ -63,5 +63,5 @@ a background or a full-bleed band.
 
 ## Changing this skill
 
-When Jafar sets a standing rule for building, add it to this skill, in the one file where it belongs, with his name
-and the date. A rule kept only in a campaign note is missed by the next agent.
+When Jafar sets a standing rule for building, add it to this skill, in the one file where it belongs, written as
+the rule itself: no dates, names or history. A rule kept only in a campaign note is missed by the next agent.
