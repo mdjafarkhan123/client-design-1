@@ -1,7 +1,7 @@
 # 9 — Town page
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
-`site-pages.md` (§ Town page, the no-`/areas/` line under Menus), [13b note](13b-build.md) § Rules
+`site-pages.md` (§ Town page, the no-`/areas/` line under Menus), the develop skill
 **Stage:** Building in 13b, from 2026-12-01: built; hero checked 2026-12-02, other sections not yet
 **Code:** `main`, `bc9faa1`
 **Done when:** checked against `aRclp` (1440) and `GrOyF` (390) section by section; both builds pass; Jafar
