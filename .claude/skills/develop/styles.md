@@ -8,6 +8,9 @@ blocks.
 Tokens live in `src/styles/critical.css`. Keep the existing names and their grouping; values may change. Every
 existing token stays, even when unused.
 
+A fluid token (`clamp`) keeps its phone value up to 390 px wide, then grows to its desktop value at 1440 px. Phones
+are designed at 360, so every phone from 360 to 390 gets the phone value unchanged.
+
 ## Critical CSS
 
 Critical CSS is the CSS a page's first screen needs at the phone and desktop widths, inlined in that page so the
