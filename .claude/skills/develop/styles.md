@@ -25,9 +25,3 @@ deferred SCSS.
   that rule in.
 - **Budget:** each page's inline CSS stays under 14 KB gzipped, the first network round trip. After adding to any
   critical file, run `npm run build`, then `python3 .claude/skills/develop/scripts/inline-css-size.py`.
-
-## Breakpoints
-
-- In SCSS, use the `respond-to` mixin from `src/styles/utils/_mixins.scss`.
-- Critical CSS files load as raw CSS and cannot import mixins: write plain `min-width` media queries there, with
-  the breakpoint values from `_mixins.scss`.

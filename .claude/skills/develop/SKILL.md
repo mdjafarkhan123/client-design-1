@@ -13,7 +13,13 @@ description: Building this Astro site in code - section structure, components, t
 - **Content lives in the trade folder.** Text, photos and videos go in `trades/<trade>/`; code imports them through
   `src/trade/` ([content.md](content.md)).
 - **BEM class names:** `block`, `block__element`, `block--modifier`.
-- **Mobile-first.** Base rules are for phones; `min-width` queries add the larger screens.
+- **Mobile-first, with only the breakpoints in `src/styles/utils/_mixins.scss`.** Base rules are for phones;
+  larger screens are added with `min-width` queries at those widths and no others:
+    - SCSS files: `@include respond-to(<name>)`.
+    - Critical CSS files (plain CSS, so they can't use the mixin): `@media (min-width: …)` with the same values.
+    - JavaScript `matchMedia`: the same values.
+
+  When a design needs a width that isn't there, ask Jafar.
 - **Reuse components.** Look in `src/components` before writing markup, and extend an existing component's props
   while keeping its current uses working. A new component is only for markup used in two or more places, and Jafar
   approves it first: tell him what it is for, where it is reused and why no existing component fits. One-off
@@ -32,17 +38,19 @@ description: Building this Astro site in code - section structure, components, t
 
 ## Section structure
 
-A `<section>` holds one `__wrapper container`, and all of its content goes inside it: headings, text, buttons,
-cards, forms, sliders and their arrows. The container gives every section the same maximum width and side padding.
+Inside a `<section>`, place main content inside a width-constrained `__wrapper container` element.
+Direct children of `<section>` outside `__wrapper container` are allowed only for full-bleed or full-width elements that span the section or edge-to-edge strip:
 
-Beside the container sit only **full-bleed** layers, the ones that run edge to edge across the whole section:
+- Background image or video covering the section
+- Full-width strips or bands (such as a logo strip)
 
-- a **background**: a photo, video or shade (a shade can be the section's `::before` or `::after`);
-- a **full-bleed band**, such as the key-facts band at the foot of a hero.
+Keep normal section content (headings, copy, buttons, cards, grids) inside `__wrapper container`. When using a background image or video, layer it behind the content so text and interactive elements remain readable and clickable.
+
+Example:
 
 ```astro
 <section id="hero" class="hero" aria-labelledby="hero-heading">
-    <Image class="hero__image" ... />        <!-- background -->
+    <Image ... class="hero__image"/>        <!-- background -->
     <div class="hero__wrapper container">    <!-- all the content -->
         <h1 id="hero-heading" class="hero__title">{hero.title}</h1>
         ...
@@ -51,10 +59,7 @@ Beside the container sit only **full-bleed** layers, the ones that run edge to e
 </section>
 ```
 
-- Content is built in normal flow; only backgrounds are positioned behind it. A background stacked in the
-  section's grid needs end lines (`grid-area: 1 / 1 / 2 / 2`), or it stretches to the section's edge.
-- When the design puts content below a full-bleed band, ask Jafar how to arrange it: the section keeps one
-  container.
+- Content is built in normal flow; only backgrounds are positioned behind it.
 - Section and heading IDs are unique, and `aria-labelledby` names the section's real heading. The page's main
   heading is its only `h1`; the headings below it step down in order.
 
