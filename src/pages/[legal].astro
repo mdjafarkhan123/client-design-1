@@ -1,0 +1,161 @@
+---
+// The legal pages: /privacy/, /terms/, /accessibility/, one page per file in trades/<trade>/data/legal/.
+// Design: design.pen "Legal — desktop 1440 · v2" (ycGFS), drawn as a plain document. No page hero, band, buttons or
+// final call to action. Two sections:
+//   Title (light): breadcrumbs, the H1 with no accent word, the effective and updated dates, tabs to the other
+//   legal pages.
+//   Document (white): from 1200px a numbered Contents column that stays in view beside one 760px text column; on
+//   phones (no phone design) the Contents fold into a bar above the text, as in the blog post, and the dates sit on
+//   two lines. code/modules/legal.js marks the part being read and closes the phone Contents after a pick.
+// Every style is in styles/pages/legal/critical.css: the page is mostly its first screen and small.
+import type { GetStaticPaths } from "astro";
+import Layout from "../layout/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Icon from "../components/Svg.astro";
+import { contactLinks, publicSite } from "../data/client.js";
+import { legalCopy as copy, legalPages } from "../trade/data/legal/legal.js";
+import legalCriticalCss from "../styles/pages/legal/critical.css?raw";
+
+export const getStaticPaths = (() => legalPages.map((page) => ({ params: { legal: page.slug }, props: { page } }))) satisfies GetStaticPaths;
+
+type Page = (typeof legalPages)[number];
+type Block = { type: string; text?: string; items?: string[] };
+const { page } = Astro.props as { page: Page };
+
+const known = ["p", "h2", "list", "contact"];
+for (const block of page.blocks as Block[]) {
+    if (!known.includes(block.type)) throw new Error(`Legal page ${page.slug}: unknown block type "${block.type}"`);
+}
+
+// Headings are numbered in order; their ids come from their words, and the Contents link to them.
+const idOf = (text: string) =>
+    text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+let number = 0;
+const blocks = (page.blocks as Block[]).map((block) => (block.type === "h2" ? { ...block, number: ++number, id: idOf(block.text!) } : block)) as (Block & {
+    number?: number;
+    id?: string;
+})[];
+const contents = blocks.filter((block) => block.type === "h2");
+
+const { address, contact } = publicSite;
+const crumbs = [{ label: page.tab }];
+---
+
+<Layout critical={[legalCriticalCss]} title={page.seo.title} description={page.seo.description} breadcrumbs={crumbs}>
+    <section id="legal-title" class="legal-title" aria-labelledby="legal-heading">
+        <div class="legal-title__wrapper container">
+            <Breadcrumbs items={crumbs} />
+            <div class="legal-title__text">
+                <h1 id="legal-heading" class="legal-title__title">{page.title}</h1>
+                <p class="legal-title__dates">
+                    <span>{copy.effective(page.effective)}</span>
+                    <span class="legal-title__dot" aria-hidden="true">·</span>
+                    <span>{copy.updated(page.updated)}</span>
+                </p>
+            </div>
+            <nav class="legal-title__tabs" aria-label={copy.tabsLabel}>
+                <ul class="legal-title__tab-list">
+                    {
+                        legalPages.map((item) => (
+                            <li>
+                                <a
+                                    class:list={["legal-title__tab", { "legal-title__tab--current": item === page }]}
+                                    href={`/${item.slug}/`}
+                                    aria-current={item === page ? "page" : undefined}
+                                >
+                                    {item.tab}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <section id="legal" class="legal" aria-labelledby="legal-heading">
+        <div class="legal__wrapper container">
+            <nav class="legal__toc" aria-labelledby="legal-toc-heading">
+                <p id="legal-toc-heading" class="legal__toc-label">{copy.contents}</p>
+                <ol class="legal__toc-list">
+                    {
+                        contents.map((item) => (
+                            <li>
+                                <a class="legal__toc-link" href={`#${item.id}`}>
+                                    <span class="legal__toc-number">{item.number}.</span>
+                                    {item.text}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </nav>
+
+            <div class="legal__body">
+                <details class="legal__contents">
+                    <summary class="legal__contents-bar">
+                        <Icon name="list" size={18} className="legal__contents-icon" />
+                        <span class="legal__contents-label">{copy.contents}</span>
+                        <span class="legal__contents-count">{copy.parts(contents.length)}</span>
+                        <Icon name="chevron-down" src="abovethefold" size={18} className="legal__contents-chevron" />
+                    </summary>
+                    <ol class="legal__contents-list">
+                        {
+                            contents.map((item) => (
+                                <li>
+                                    <a class="legal__contents-link" href={`#${item.id}`}>
+                                        <span class="legal__toc-number">{item.number}.</span>
+                                        {item.text}
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </details>
+
+                {
+                    blocks.map((block) => (
+                        <>
+                            {block.type === "p" && <p class="legal__text">{block.text}</p>}
+                            {block.type === "h2" && (
+                                <h2 id={block.id} class="legal__heading">
+                                    {block.number}. {block.text}
+                                </h2>
+                            )}
+                            {block.type === "list" && (
+                                <ul class="legal__list">
+                                    {block.items!.map((item) => (
+                                        <li class="legal__item">{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            {block.type === "contact" && (
+                                <address class="legal__address">
+                                    <strong class="legal__address-name">{publicSite.name}</strong>
+                                    <span>
+                                        {address.street}, {address.locality}, {address.region} {address.postalCode}
+                                    </span>
+                                    <span>
+                                        {copy.contact.email}{" "}
+                                        <a class="legal__link" href={contactLinks.mail}>
+                                            {contact.email}
+                                        </a>
+                                    </span>
+                                    <span>
+                                        {copy.contact.phone}{" "}
+                                        <a class="legal__link" href={contactLinks.tel}>
+                                            {contact.phone}
+                                        </a>
+                                    </span>
+                                </address>
+                            )}
+                        </>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</Layout>

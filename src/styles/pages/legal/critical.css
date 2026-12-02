@@ -1,0 +1,253 @@
+/* Legal pages (privacy, terms, accessibility): the title area and the document. The page is small and mostly its
+   first screen, so every rule is here, inlined in the page head. Design: design.pen "Legal — desktop 1440 · v2";
+   no phone design, so phones follow the blog post's phone layout (folded Contents above the text).
+   Plain CSS: write media queries with the breakpoint values in utils/_mixins.scss. */
+
+/*======== Title: breadcrumbs, H1, dates, tabs ========*/
+.legal-title {
+    padding-top: var(--space-fluid-32-64);
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-background);
+}
+.legal-title__wrapper {
+    gap: var(--space-lg);
+}
+.legal-title .crumbs__list {
+    line-height: 1.2;
+}
+.legal-title__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+.legal-title__title {
+    font-size: var(--fs-fluid-ml);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+/* The two dates on two lines on phones; one line with a dot between them from 768px. */
+.legal-title__dates {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+}
+.legal-title__dot {
+    display: none;
+}
+@media (min-width: 768px) {
+    .legal-title__dates {
+        flex-direction: row;
+        gap: var(--space-2xsm);
+    }
+    .legal-title__dot {
+        display: inline;
+    }
+}
+/* Tabs: one row on phones too (14px, smaller gaps); the current page underlined. */
+.legal-title__tabs {
+    padding-top: var(--space-md);
+}
+.legal-title__tab-list {
+    display: flex;
+    gap: var(--space-fluid-12-32);
+}
+.legal-title__tab {
+    display: block;
+    padding-bottom: calc(var(--space-2xsm) + var(--space-4xsm)); /* 14px with the line, as in the design */
+    border-bottom: 3px solid transparent;
+    font-size: var(--fs-fluid-14-16);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+.legal-title__tab:hover {
+    color: var(--color-heading-dark);
+}
+.legal-title__tab--current {
+    border-bottom-color: var(--color-primary);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+
+/*======== Document: one column on phones; from 1200px the Contents column beside the text ========*/
+.legal {
+    padding-block: var(--space-fluid-40-72) var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.legal__toc {
+    display: none;
+}
+.legal__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    min-width: 0;
+    max-width: 760px;
+}
+@media (min-width: 1200px) {
+    .legal__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 260px) minmax(0, 760px);
+        column-gap: calc(var(--space-7xl) + var(--space-6xl)); /* 160px */
+        align-items: start;
+    }
+    .legal__toc {
+        position: sticky;
+        top: calc(var(--space-6xl) + var(--space-xl)); /* under the sticky header (72px) */
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    .legal__contents {
+        display: none;
+    }
+}
+
+/*======== Contents beside the text (from 1200px) ========*/
+.legal__toc-label {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.legal__toc-link {
+    display: flex;
+    gap: var(--space-2xsm); /* the design's 12px less 4px: the longest labels then fit on one line in real type */
+    padding-block: calc(var(--space-2xsm) - var(--space-6xsm));
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+.legal__toc-link:hover,
+.legal__toc-link--current {
+    color: var(--color-primary);
+}
+.legal__toc-link--current {
+    font-weight: 600;
+}
+.legal__toc-number {
+    flex: none;
+    min-width: var(--space-lg);
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+
+/*======== Contents on phones: a bar that opens the list ========*/
+.legal__contents {
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-md);
+}
+.legal__contents-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    min-height: 52px;
+    padding-inline: var(--space-md);
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+    list-style: none;
+    cursor: pointer;
+}
+.legal__contents-bar::-webkit-details-marker {
+    display: none;
+}
+.legal__contents-icon {
+    flex: none;
+    color: var(--color-primary);
+}
+.legal__contents-label {
+    flex: 1;
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.legal__contents-count {
+    font-size: var(--fs-2xsm);
+}
+.legal__contents-chevron {
+    flex: none;
+    color: var(--color-heading-dark);
+    transition: transform var(--transition);
+}
+.legal__contents[open] .legal__contents-chevron {
+    transform: rotate(180deg);
+}
+.legal__contents-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--space-md) var(--space-xsm);
+}
+.legal__contents-link {
+    display: flex;
+    gap: var(--space-xsm);
+    padding-block: var(--space-2xsm);
+    font-size: var(--fs-sm);
+    line-height: 1.3;
+    color: var(--color-text-dark);
+    text-decoration: none;
+}
+
+/*======== Text ========*/
+.legal__text,
+.legal__item,
+.legal__address {
+    font-size: var(--fs-base);
+    line-height: 1.75;
+    color: var(--color-text-dark);
+}
+.legal__heading {
+    margin-top: var(--space-xl);
+    font-size: var(--fs-fluid-20-24);
+    font-weight: 600;
+    letter-spacing: -0.0125em;
+    line-height: 1.3;
+    scroll-margin-top: calc(var(--space-6xl) + var(--space-lg)); /* clear of the sticky header */
+}
+.legal__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding-left: var(--space-sm);
+}
+/* A 6px dot, centred on the first line (28px tall). */
+.legal__item {
+    position: relative;
+    padding-left: calc(var(--space-sm) + 6px);
+}
+.legal__item::before {
+    content: "";
+    position: absolute;
+    top: calc(0.875em - 3px);
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+}
+.legal__address {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+    padding-left: var(--space-md);
+    border-left: 3px solid var(--color-border);
+    font-style: normal;
+}
+.legal__address-name {
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.legal__link {
+    color: inherit;
+}
+.legal__link:hover {
+    color: var(--color-primary);
+}

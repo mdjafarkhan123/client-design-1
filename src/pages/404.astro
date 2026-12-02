@@ -1,23 +1,91 @@
 ---
-// Any wrong address. The host serves 404.html with a 404 status; the page is kept out of Google and the
-// sitemap. Redesign it with the new site: it must look like a 404 at a glance, not like a copied hero.
-// Its first-screen styles are in styles/pages/not-found/critical.css.
+// Any wrong address. The host serves 404.html with a 404 status; the page is kept out of Google and the sitemap.
+// Design: design.pen "404 — desktop 1440 · v1" (LtKvP); no phone design. One light section, no hero, band or final
+// call to action: the message (the Error 404 chip, a large "404", the H1, the lead, Homepage and Call buttons,
+// the emergency line) beside the Popular pages card (services from services.js, then company pages). Phones stack
+// the card under the message.
+// All its styles are on the first screen, so all of them are in styles/pages/not-found/critical.css.
 import Layout from "../layout/Layout.astro";
-import { contactLinks } from "../data/client.js";
+import Icon from "../components/Svg.astro";
+import { contactLinks, publicSite } from "../data/client.js";
 import { notFoundPage as copy } from "../trade/data/not-found.js";
+import { services } from "../trade/data/services.js";
 import notFoundCriticalCss from "../styles/pages/not-found/critical.css?raw";
+
+const { popular } = copy;
+const popularServices = popular.services
+    .map((item) => {
+        const service = services.find((entry) => entry.slug === item.slug);
+        if (!service) throw new Error(`not-found.js: no service "${item.slug}" in services.js`);
+        return { ...item, name: service.name, emergency: service.emergency };
+    })
+    .filter((item) => !item.emergency || publicSite.emergency);
 ---
 
 <Layout critical={[notFoundCriticalCss]} title={copy.seo.title} description={copy.seo.description} robots="noindex, follow" canonicalUrl={false}>
     <section id="not-found" class="not-found" aria-labelledby="not-found-heading">
         <div class="not-found__wrapper container">
-            <p class="not-found__numerals" aria-hidden="true">{copy.numerals}</p>
-            <h1 id="not-found-heading" class="not-found__title">{copy.title}</h1>
-            <p class="not-found__text">{copy.text}</p>
-            <div class="not-found__actions">
-                <a class="btn btn--primary" href="/">{copy.home}</a>
-                <a class="btn btn--outline" href={contactLinks.tel}>{copy.call}</a>
+            <div class="not-found__message">
+                <p class="not-found__chip">
+                    <Icon name="unlink" src="abovethefold" size={16} />
+                    {copy.chip}
+                </p>
+                <p class="not-found__numerals" aria-hidden="true">{copy.numerals}</p>
+                <h1 id="not-found-heading" class="not-found__title">{copy.title}</h1>
+                <p class="not-found__text">{copy.text}</p>
+                <div class="not-found__actions">
+                    <a class="btn btn--primary not-found__button" href="/">
+                        <Icon name="house" src="abovethefold" size={18} />
+                        {copy.home}
+                    </a>
+                    <a class="btn btn--light btn--outline not-found__button" href={contactLinks.tel}>
+                        <Icon name="phone" src="abovethefold" size={18} />
+                        {copy.call}
+                    </a>
+                </div>
+                {
+                    publicSite.emergency && (
+                        <p class="not-found__emergency">
+                            <span class="not-found__dot" aria-hidden="true" />
+                            {copy.emergency}
+                        </p>
+                    )
+                }
             </div>
+
+            <nav class="not-found__popular" aria-labelledby="not-found-popular">
+                <h2 id="not-found-popular" class="not-found__popular-title">{popular.title}</h2>
+                <ul class="not-found__services">
+                    {
+                        popularServices.map((item) => (
+                            <li>
+                                <a class="not-found__service" href={`/services/${item.slug}/`}>
+                                    <span class="not-found__service-icon" aria-hidden="true">
+                                        <Icon name={item.icon} size={20} />
+                                    </span>
+                                    <span class="not-found__service-text">
+                                        <span class="not-found__service-name">{item.name}</span>
+                                        <span class="not-found__service-short">{item.text}</span>
+                                    </span>
+                                    <Icon name="chevron-right" src="abovethefold" size={18} className="not-found__service-chevron" />
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+                <ul class="not-found__links">
+                    {
+                        popular.links.map((link) => (
+                            <li>
+                                <a class="not-found__link" href={link.href}>
+                                    {link.label}
+                                    <Icon name="arrow-right" src="abovethefold" size={16} />
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </nav>
         </div>
     </section>
 </Layout>

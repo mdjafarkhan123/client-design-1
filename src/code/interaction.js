@@ -99,6 +99,8 @@ const SECTION_MODULES = {
     ".footer": () => import("./modules/footer.js"),
     // Blog post: marks the part being read in the contents column; closes the phone contents after a pick.
     ".article__body": () => import("./modules/blogpost.js"),
+    // Legal pages: the same for their Contents.
+    ".legal__body": () => import("./modules/legal.js"),
 };
 
 const sectionObserver = new IntersectionObserver(

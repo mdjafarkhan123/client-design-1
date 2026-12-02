@@ -6,6 +6,8 @@
  * Loaded by interaction.js when the article comes near the screen.
  */
 
+import { markCurrentPart } from "./utils.js";
+
 let started = false;
 
 export function init() {
@@ -21,42 +23,5 @@ export function init() {
     });
 
     const links = [...document.querySelectorAll(".article__toc-link")];
-    if (!links.length) return;
-
-    const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
-    let current = null;
-
-    const mark = () => {
-        // The last target whose top is above the line a third of the way down; before the first, none.
-        const line = window.innerHeight / 3;
-        let index = -1;
-        targets.forEach((target, i) => {
-            if (target.getBoundingClientRect().top <= line) index = i;
-        });
-        const link = links[index] || null;
-        if (link === current) return;
-        current?.classList.remove("article__toc-link--current");
-        current?.removeAttribute("aria-current");
-        link?.classList.add("article__toc-link--current");
-        link?.setAttribute("aria-current", "location");
-        current = link;
-    };
-
-    // Only measure while the article is on screen.
-    let frame = 0;
-    const onScroll = () => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-            frame = 0;
-            mark();
-        });
-    };
-    new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-            window.addEventListener("scroll", onScroll, { passive: true });
-            mark();
-        } else {
-            window.removeEventListener("scroll", onScroll);
-        }
-    }).observe(article);
+    if (links.length) markCurrentPart(article, links, "article__toc-link--current");
 }
