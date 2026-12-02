@@ -1,0 +1,321 @@
+---
+// A blog post, one page per file in trades/<trade>/posts/ (docs/adr/0001-blog-posts-as-json-blocks.md).
+// Sections (design.pen "Blog post — desktop 1440 · v1 (Tank or tankless)" and "Blog post — mobile 390 · v1"): page
+// hero with the post's photo and a band (author, read time, last update, checked by a plumber); Article (white):
+// the post's blocks, with the contents list (from desktop a column that stays in view, its current part marked by
+// code/modules/blogpost.js; on phones folded at the top), the call box before the third heading and the author box
+// at the end; Related guides (the Tips section: same category first); final call to action.
+// First-screen styles: pages/inner/critical.css (hero) and pages/blog-post/critical.css (the article's start); the
+// rest is in blog-post.scss.
+import type { GetStaticPaths } from "astro";
+import { Image, getImage } from "astro:assets";
+import Layout from "../../layout/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Tips from "../../components/Tips.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import Icon from "../../components/Svg.astro";
+import { photo } from "../../assets/media";
+import { contactLinks, publicSite } from "../../data/client.js";
+import { inline, plain } from "../../data/richtext.js";
+import { posts } from "../../trade/data/posts.js";
+import { authors, blogPage, categories, postPage as copy } from "../../trade/data/blog.js";
+import postCriticalCss from "../../styles/pages/blog-post/critical.css?raw";
+import postStyle from "../../styles/pages/blog-post/blog-post.scss?url";
+
+export const getStaticPaths = (() => posts.map((post) => ({ params: { slug: post.slug }, props: { post } }))) satisfies GetStaticPaths;
+
+type Post = (typeof posts)[number];
+type Block = { type: string; [key: string]: any };
+const { post } = Astro.props as { post: Post };
+
+const author = authors.find((item) => item.id === post.author);
+if (!author) throw new Error(`Post ${post.slug}: no author "${post.author}" in blog.js`);
+const category = categories.find((item) => item.name === post.category);
+if (!category) throw new Error(`Post ${post.slug}: no category "${post.category}" in blog.js`);
+
+const known = ["intro", "answer", "h2", "p", "list", "photos", "table", "checklists", "tip"];
+for (const block of post.blocks as Block[]) {
+    if (!known.includes(block.type)) throw new Error(`Post ${post.slug}: unknown block type "${block.type}"`);
+}
+
+// Heading ids from their words; the contents list links to them.
+const idOf = (text: string) =>
+    plain(text)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+const answerId = idOf(copy.answer);
+const blocks = (post.blocks as Block[]).map((block) => (block.type === "h2" ? { ...block, id: idOf(block.text) } : block));
+const contents = blocks.flatMap((block) =>
+    block.type === "answer" ? [{ id: answerId, label: copy.answer }] : block.type === "h2" ? [{ id: block.id, label: block.short || plain(block.text) }] : [],
+);
+// The call box goes before the third heading, or at the end of a shorter post.
+const headings = blocks.filter((block) => block.type === "h2");
+const callBefore = headings[2];
+
+// The hero title: the title, then its last words (`accent`) in the accent font.
+const hasAccent = post.accent && post.title.endsWith(post.accent);
+const heroTitle = hasAccent ? post.title.slice(0, -post.accent.length).trim() : post.title;
+
+const crumbs = [{ label: blogPage.crumb, href: "/blog/" }, { label: post.crumb }];
+const { band } = copy;
+const facts = [
+    { photo: photo(`blog/authors/${author.id}`, "Post band"), value: author.name, ...band.author(author) },
+    band.minutes(post.minutes),
+    band.updated(post.updated || post.date),
+    { icon: "badge-check", ...band.checked(author) },
+];
+const ask = post.ask || copy.ask;
+
+// Related guides: three, the same category first, then the newest of the rest.
+const others = posts.filter((item) => item.slug !== post.slug);
+const related = [...others.filter((item) => item.category === post.category), ...others.filter((item) => item.category !== post.category)].slice(0, 3);
+
+const cover = photo(`blog/${post.slug}`, "Post hero");
+const share = await getImage({ src: cover, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 75 });
+const schema = [
+    {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        image: new URL(share.src, publicSite.websiteUrl).href,
+        datePublished: post.date,
+        dateModified: post.updated || post.date,
+        author: { "@type": "Person", name: author.name, jobTitle: author.role },
+        publisher: { "@id": `${publicSite.websiteUrl}/#business` },
+        mainEntityOfPage: new URL(Astro.url.pathname, publicSite.websiteUrl).href,
+    },
+];
+---
+
+<Layout
+    critical={[postCriticalCss]}
+    title={`${post.title} | ${publicSite.name}`}
+    description={post.excerpt}
+    breadcrumbs={crumbs}
+    ogType="article"
+    ogImage={share.src}
+    schema={schema}
+>
+    <PageHero
+        crumbs={crumbs}
+        title={heroTitle}
+        accent={hasAccent ? post.accent : undefined}
+        lead={post.lead}
+        image={cover}
+        imageAlt={post.alt}
+        call={copy.call}
+        quote={copy.quote}
+        facts={facts}
+    />
+
+    <section id="article" class="article" aria-labelledby="page-hero-heading">
+        <div class="article__wrapper container">
+            <aside class="article__side">
+                <nav class="article__toc" aria-labelledby="toc-heading">
+                    <p id="toc-heading" class="article__toc-label">{copy.contents.label}</p>
+                    <ol class="article__toc-list">
+                        {
+                            contents.map((item) => (
+                                <li>
+                                    <a class="article__toc-link" href={`#${item.id}`}>
+                                        {item.label}
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </nav>
+                <div class="article__ask">
+                    <p class="article__ask-title">{ask.title}</p>
+                    <p class="article__ask-text">{ask.text}</p>
+                    <a class="btn btn--primary article__ask-button" href={contactLinks.tel}>
+                        <Icon name="phone" src="abovethefold" size={17} />
+                        {copy.askCall}
+                    </a>
+                </div>
+            </aside>
+
+            <div class="article__body">
+                <details class="article__contents">
+                    <summary class="article__contents-bar">
+                        <Icon name="list" size={18} className="article__contents-icon" />
+                        <span class="article__contents-label">{copy.contents.label}</span>
+                        <span class="article__contents-count">{copy.contents.parts(contents.length)}</span>
+                        <Icon name="chevron-down" src="abovethefold" size={18} className="article__contents-chevron" />
+                    </summary>
+                    <ol class="article__contents-list">
+                        {
+                            contents.map((item) => (
+                                <li>
+                                    <a class="article__contents-link" href={`#${item.id}`}>
+                                        {item.label}
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </details>
+
+                {
+                    blocks.map((block) => (
+                        <>
+                            {block === callBefore && (
+                                <aside class="article__call" aria-label={copy.callBox.label}>
+                                    <Image
+                                        class="article__call-photo"
+                                        src={photo("blog/call", "Post call box")}
+                                        alt={copy.callBox.imageAlt}
+                                        widths={[360, 480, 720]}
+                                        sizes="(min-width: 768px) 240px, 100vw"
+                                    />
+                                    <div class="article__call-text">
+                                        <p class="article__call-label">{copy.callBox.label}</p>
+                                        <p class="article__call-title">
+                                            {category.call} <span class="article__call-then">{copy.callBox.then}</span>
+                                        </p>
+                                        <p class="article__call-desc">{copy.callBox.text}</p>
+                                        <div class="article__call-buttons">
+                                            <a class="btn btn--light article__call-button" href={contactLinks.tel}>
+                                                <Icon name="phone" src="abovethefold" size={17} />
+                                                {copy.callBox.call}
+                                            </a>
+                                            <a class="btn btn--primary article__call-button" href={contactLinks.quote}>
+                                                {copy.callBox.quote}
+                                                <Icon name="arrow-right" src="abovethefold" size={17} />
+                                            </a>
+                                        </div>
+                                    </div>
+                                </aside>
+                            )}
+                            {block.type === "intro" && <p class="article__intro" set:html={inline(block.text)} />}
+                            {block.type === "answer" && (
+                                <div id={answerId} class="article__answer">
+                                    <p class="article__box-label">
+                                        <Icon name="zap" size={18} />
+                                        {copy.answer}
+                                    </p>
+                                    <p class="article__answer-text" set:html={inline(block.text)} />
+                                </div>
+                            )}
+                            {block.type === "h2" && <h2 id={block.id} class="article__h2" set:html={inline(block.text)} />}
+                            {block.type === "p" && <p class="article__p" set:html={inline(block.text)} />}
+                            {block.type === "list" && (
+                                <ul class="article__list">
+                                    {block.items.map((item: string) => (
+                                        <li set:html={inline(item)} />
+                                    ))}
+                                </ul>
+                            )}
+                            {block.type === "photos" && (
+                                <div class="article__photos">
+                                    {block.items.map((item: { photo: string; alt: string; caption?: string }) => (
+                                        <figure class="article__figure">
+                                            <Image
+                                                class="article__photo"
+                                                src={photo(item.photo, `Post ${post.slug}`)}
+                                                alt={item.alt}
+                                                widths={[360, 560, 760]}
+                                                sizes="(min-width: 1200px) 378px, (min-width: 768px) 45vw, 100vw"
+                                            />
+                                            {item.caption && <figcaption class="article__caption" set:html={inline(item.caption)} />}
+                                        </figure>
+                                    ))}
+                                </div>
+                            )}
+                            {block.type === "table" && (
+                                <div class="article__table-block">
+                                    <table class="article__table">
+                                        <thead>
+                                            <tr class="article__tr article__tr--head">
+                                                <td class="article__corner" />
+                                                {block.columns.map((column: string) => (
+                                                    <th scope="col">{column}</th>
+                                                ))}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {block.rows.map((row: { label: string; values: string[] }) => (
+                                                <tr class="article__tr">
+                                                    <th scope="row">{row.label}</th>
+                                                    {row.values.map((value) => (
+                                                        <td set:html={inline(value)} />
+                                                    ))}
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                    {block.note && <p class="article__note" set:html={inline(block.note)} />}
+                                </div>
+                            )}
+                            {block.type === "checklists" && (
+                                <div class="article__checks">
+                                    {block.lists.map((list: { title: string; items: string[] }) => (
+                                        <div class="article__check-card">
+                                            <h3 class="article__check-title">{list.title}</h3>
+                                            <ul class="article__check-list">
+                                                {list.items.map((item) => (
+                                                    <li class="article__check">
+                                                        <Icon name="circle-check" size={18} />
+                                                        <span set:html={inline(item)} />
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                            {block.type === "tip" && (
+                                <aside class="article__tip" aria-label={copy.tip}>
+                                    <Icon name="lightbulb" size={24} className="article__tip-icon" />
+                                    <div class="article__tip-text">
+                                        <p class="article__box-label article__tip-label">
+                                            <Icon name="lightbulb" size={18} />
+                                            {copy.tip}
+                                        </p>
+                                        <p class="article__tip-body" set:html={inline(block.text)} />
+                                    </div>
+                                </aside>
+                            )}
+                        </>
+                    ))
+                }
+
+                <div class="article__author">
+                    <Image
+                        class="article__avatar"
+                        src={photo(`blog/authors/${author.id}`, "Author box")}
+                        alt=""
+                        width={192}
+                        height={192}
+                    />
+                    <div class="article__who">
+                        <p class="article__author-label">{copy.author.label}</p>
+                        <p class="article__author-name">{author.name}</p>
+                        <p class="article__author-role">{copy.author.line(author)}</p>
+                    </div>
+                    <p class="article__bio">{author.bio}</p>
+                    <a class="article__more" href={`/blog/author/${author.id}/`}>
+                        {copy.author.more(author)}
+                        <Icon name="arrow-right" src="abovethefold" size={16} />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <Tips
+        label={copy.related.label}
+        title={category.more}
+        accent={copy.related.accent}
+        allLink={copy.related.allLink}
+        posts={related}
+    />
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={postStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={postStyle} /></noscript>
+    </Fragment>
+</Layout>

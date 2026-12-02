@@ -1,0 +1,43 @@
+---
+// Tips & guides: a heading, up to three guide cards (a swipe row on phones) and a link to the blog. The homepage
+// shows the newest three; each blog post shows three related guides ("More water heater guides."). No posts, no
+// section. Styles: pages/sections/sections.scss (tips, post-card).
+import PostCard from "./PostCard.astro";
+import Icon from "./Svg.astro";
+
+interface Props {
+    label: string;
+    title: string;
+    /** The words after the title, on their own line in the italic accent font. */
+    accent: string;
+    allLink: string;
+    posts: { slug: string; title: string; category: string; minutes: number; date: string }[];
+}
+const { label, title, accent, allLink, posts } = Astro.props;
+---
+
+{
+    posts.length > 0 && (
+        <section id="tips" class="tips" aria-labelledby="tips-heading">
+            <div class="tips__wrapper container">
+                <div class="tips__head">
+                    <p class="eyebrow">{label}</p>
+                    <h2 id="tips-heading" class="tips__title">
+                        {title} <span class="marked-text marked-text--line">{accent}</span>
+                    </h2>
+                </div>
+                <a class="btn btn--outline tips__all" href="/blog/">
+                    {allLink}
+                    <Icon name="arrow-right" src="abovethefold" size={17} />
+                </a>
+                <ul class="tips__list">
+                    {posts.slice(0, 3).map((post) => (
+                        <li class="tips__post">
+                            <PostCard post={post} />
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+    )
+}

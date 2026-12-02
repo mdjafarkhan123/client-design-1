@@ -1,0 +1,451 @@
+@use "../../utils" as *;
+
+// Blog post: every block after the short answer (the start of the article is in critical.css), the call box in
+// the text, the author box, and the desktop box under the contents.
+
+/*======== Ask us: under the contents, from 1200px ========*/
+.article__ask {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.article__ask-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.article__ask-text {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+}
+.article__ask-button {
+    gap: var(--space-xsm);
+    margin-top: var(--space-2xsm);
+    font-size: var(--fs-sm);
+}
+
+/*======== Text ========*/
+.article__h2 {
+    margin-top: var(--space-fluid-20-24);
+    font-size: var(--fs-fluid-md);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    scroll-margin-top: calc(var(--space-6xl) + var(--space-lg)); // clear of the sticky header
+}
+.article__p,
+.article__list {
+    font-size: var(--fs-fluid-16-18);
+    line-height: 1.7;
+}
+.article__p a,
+.article__list a,
+.article__intro a,
+.article__answer-text a,
+.article__tip-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+        color: var(--color-hover);
+    }
+}
+.article strong {
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.article__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    padding-left: var(--space-md);
+    list-style: disc;
+
+    li::marker {
+        color: var(--color-primary);
+    }
+}
+
+/*======== Photo pair: stacked on phones, side by side from 768px ========*/
+.article__photos {
+    display: grid;
+    gap: var(--space-md) var(--space-lg);
+}
+.article__figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-8-12);
+}
+.article__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 358 / 220;
+    border-radius: var(--round-lg);
+    object-fit: cover;
+}
+.article__caption {
+    font-size: var(--fs-fluid-13-14);
+    line-height: 1.5;
+}
+
+/*======== Comparison table: on phones each row's name sits above its two values ========*/
+.article__table-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.article__table {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-lg);
+    border-collapse: separate;
+
+    thead,
+    tbody {
+        display: block;
+    }
+    th,
+    td {
+        text-align: left;
+    }
+}
+.article__tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3xsm) var(--space-md);
+    padding: var(--space-xsm) var(--space-md);
+
+    th[scope="row"] {
+        grid-column: 1 / -1;
+        font-size: var(--fs-3xsm);
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--color-primary);
+    }
+    td {
+        font-size: var(--fs-xsm);
+        line-height: 1.45;
+        color: var(--color-heading-dark);
+    }
+}
+tbody .article__tr:nth-child(even) {
+    background-color: var(--color-background);
+}
+.article__tr--head {
+    background-color: var(--color-dark);
+
+    th {
+        font-family: var(--font-heading);
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--color-white);
+    }
+}
+.article__corner {
+    display: none;
+}
+.article__note {
+    font-size: var(--fs-fluid-13-14);
+    line-height: 1.55;
+}
+
+/*======== Call box: photo on top on phones, beside the text from 768px ========*/
+.article__call {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: var(--space-fluid-20-24);
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+}
+.article__call-photo {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+.article__call-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+}
+.article__call-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-fluid-12-13);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-tertiary-light);
+
+    &::before {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: currentColor;
+    }
+}
+.article__call-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-20-24);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-white);
+}
+.article__call-desc {
+    font-size: var(--fs-fluid-14-15);
+    line-height: 1.55;
+    color: var(--color-text-white);
+}
+.article__call-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding-top: var(--space-2xsm);
+}
+.article__call-button {
+    gap: var(--space-xsm);
+    min-height: 50px;
+    padding-inline: var(--space-md);
+    font-size: var(--fs-sm);
+}
+
+/*======== Checklists: stacked on phones, side by side from 768px ========*/
+.article__checks {
+    display: grid;
+    gap: var(--space-md) var(--space-lg);
+}
+.article__check-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-fluid-20-24);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-lg);
+}
+.article__check-title {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+}
+.article__check-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+}
+.article__check {
+    display: flex;
+    gap: var(--space-xsm);
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+    color: var(--color-heading-dark);
+
+    .icon {
+        flex: none;
+        margin-top: var(--space-5xsm);
+        color: var(--color-primary);
+    }
+}
+
+/*======== Plumber's tip: a green line down its left ========*/
+.article__tip {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-fluid-20-24);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.article__tip-icon {
+    display: none;
+    flex: none;
+    color: var(--color-primary);
+}
+.article__tip-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+}
+.article__tip-body {
+    font-size: var(--fs-fluid-14-16);
+    line-height: 1.6;
+    color: var(--color-heading-dark);
+}
+
+/*======== Author: photo and name, then the bio and the link ========*/
+.article__author {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-sm);
+    padding-top: var(--space-fluid-24-32);
+    border-top: 1px solid var(--color-border);
+}
+.article__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.article__who {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5xsm);
+}
+.article__author-label {
+    font-size: var(--fs-fluid-12-13);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+.article__author-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-20-24);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.article__author-role {
+    font-size: var(--fs-fluid-12-14);
+    font-weight: 500;
+    line-height: 1.4;
+}
+.article__bio {
+    grid-column: 1 / -1;
+    font-size: var(--fs-fluid-15-16);
+    line-height: 1.6;
+}
+.article__more {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+
+    &:hover {
+        color: var(--color-hover);
+    }
+}
+
+@include respond-to(tablet) {
+    .article__photos,
+    .article__checks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .article__photo {
+        aspect-ratio: 378 / 260;
+    }
+    .article__table-block {
+        gap: var(--space-lg);
+    }
+    // A real table again: the row name in its own column.
+    .article__table {
+        display: table;
+        width: 100%;
+        border-spacing: 0;
+        table-layout: fixed;
+
+        thead {
+            display: table-header-group;
+        }
+        tbody {
+            display: table-row-group;
+        }
+        th,
+        td {
+            padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+        }
+        td:last-child,
+        th:last-child {
+            padding-right: var(--space-lg);
+        }
+    }
+    .article__tr {
+        display: table-row;
+
+        th[scope="row"] {
+            font-size: var(--fs-sm);
+            line-height: 1.5;
+            color: var(--color-heading-dark);
+        }
+        td {
+            font-size: var(--fs-sm);
+            line-height: 1.5;
+            color: var(--color-text-dark);
+        }
+    }
+    .article__tr--head {
+        th,
+        .article__corner {
+            padding-block: calc(var(--space-sm) - var(--space-5xsm));
+            font-size: var(--fs-base);
+        }
+    }
+    .article__corner {
+        display: table-cell;
+        width: 26%;
+    }
+    .article__call {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+        border-radius: var(--round-xl);
+    }
+    // The photo fills the box's height; `contain: size` keeps its own height from setting the row's.
+    .article__call-photo {
+        grid-area: 1 / 2;
+        height: 100%;
+        aspect-ratio: auto;
+        contain: size;
+    }
+    .article__call-text {
+        grid-area: 1 / 1;
+        gap: var(--space-md);
+        padding: var(--space-3xl);
+    }
+    .article__call-then {
+        display: block;
+    }
+    .article__call-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .article__tip-icon {
+        display: block;
+    }
+    .article__tip-label .icon {
+        display: none;
+    }
+    .article__author {
+        grid-template-columns: 96px minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        align-items: start;
+        gap: var(--space-2xsm) var(--space-lg);
+    }
+    .article__avatar {
+        grid-row: 1 / 4;
+        width: 96px;
+        height: 96px;
+    }
+    .article__bio,
+    .article__more {
+        grid-column: 2;
+    }
+    .article__more {
+        padding-top: var(--space-2xsm);
+    }
+}

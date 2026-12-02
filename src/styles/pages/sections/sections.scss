@@ -2739,3 +2739,237 @@
         background-color: var(--color-white);
     }
 }
+
+/*======== Tips & guides (components/Tips.astro) ========*/
+// Phones: heading, the posts as a swipe row, the link full width. From 768px: three posts a row.
+// From 1200px: the link sits right of the heading.
+.tips {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.tips__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
+}
+.tips__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-xsm);
+}
+.tips__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+.tips__all {
+    order: 1;
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    font-size: var(--fs-sm);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+.tips__list {
+    display: flex;
+    gap: var(--space-fluid-12-24);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+.tips__post {
+    flex: none;
+    width: 280px;
+    scroll-snap-align: start;
+}
+
+@include respond-to(tablet) {
+    .tips__all {
+        align-self: flex-start;
+    }
+    .tips__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-inline: 0;
+        padding-inline: 0;
+        overflow: visible;
+    }
+    .tips__post {
+        width: auto;
+    }
+}
+
+@include respond-to(desktop) {
+    // Heading left, link right at the heading's foot.
+    .tips__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: var(--space-fluid-lg) var(--space-fluid-xl);
+    }
+    .tips__all {
+        order: 0;
+        align-self: end;
+        min-height: 46px;
+        padding-inline: var(--space-md);
+    }
+    .tips__list {
+        grid-column: 1 / -1;
+    }
+}
+
+/*======== Guide card (components/PostCard.astro) ========*/
+// The title's link covers the whole card. `--row`: on phones a small photo beside the text, a line under each.
+.post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-xsm);
+    height: 100%;
+}
+.post-card__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 280 / 180;
+    border-radius: var(--round-lg);
+    object-fit: cover;
+}
+.post-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-xsm);
+}
+.post-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-fluid-8-12);
+    font-size: var(--fs-fluid-12-13);
+    line-height: 1.2;
+}
+.post-card__category {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-inline: var(--space-fluid-8-12);
+    border-radius: var(--round-pill);
+    background-color: var(--color-tint);
+    font-weight: 600;
+    color: var(--color-secondary);
+}
+.post-card__title {
+    font-family: var(--font-body);
+    font-size: var(--fs-fluid-18-24);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.35;
+}
+.post-card__link {
+    transition: color var(--transition);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: var(--round-lg);
+    }
+    &:hover {
+        color: var(--color-primary);
+    }
+}
+
+.post-card--row {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+
+    .post-card__photo {
+        flex: none;
+        width: 112px;
+        aspect-ratio: 112 / 96;
+        border-radius: var(--round-md);
+    }
+    .post-card__text {
+        gap: var(--space-2xsm);
+    }
+    .post-card__meta {
+        gap: var(--space-2xsm);
+        font-size: var(--fs-3xsm);
+    }
+    .post-card__date {
+        display: none;
+    }
+    .post-card__title {
+        font-family: var(--font-heading);
+        font-size: var(--fs-md);
+        line-height: 1.3;
+    }
+    .post-card__link::after {
+        border-radius: 0;
+    }
+}
+
+@include respond-to(tablet) {
+    .post-card__photo {
+        aspect-ratio: 397 / 260;
+    }
+    // The row is a card again.
+    .post-card--row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-fluid-xsm);
+        padding-block: 0;
+        border-bottom: 0;
+
+        .post-card__photo {
+            width: 100%;
+            aspect-ratio: 397 / 260;
+            border-radius: var(--round-lg);
+        }
+        .post-card__text {
+            gap: var(--space-fluid-xsm);
+        }
+        .post-card__meta {
+            gap: var(--space-fluid-8-12);
+            font-size: var(--fs-fluid-12-13);
+        }
+        .post-card__date {
+            display: inline;
+        }
+        .post-card__title {
+            font-family: var(--font-body);
+            font-size: var(--fs-fluid-18-24);
+            line-height: 1.35;
+        }
+        .post-card__link::after {
+            border-radius: var(--round-lg);
+        }
+    }
+}
+
+@include respond-to(desktop) {
+    .post-card__category {
+        min-height: 26px;
+        font-size: var(--fs-3xsm);
+    }
+    .post-card__title,
+    .post-card--row .post-card__title {
+        font-family: var(--font-heading);
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+    }
+}

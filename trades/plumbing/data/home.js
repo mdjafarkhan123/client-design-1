@@ -57,7 +57,5 @@ export const tipsSection = {
     title: "Advice from",
     accent: "our plumbers.",
     allLink: "Read the blog",
-    // "6 min read".
-    readTime: (minutes) => `${minutes} min read`,
 };
 

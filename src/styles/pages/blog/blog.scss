@@ -1,0 +1,94 @@
+@use "../../utils" as *;
+
+// Blog list: the cards and the page links (the chips and the latest guide are in critical.css; each card's own
+// styles in sections.scss, post-card).
+
+/*======== Cards: compact rows on phones, three a row from 768px ========*/
+.guides__list {
+    display: flex;
+    flex-direction: column;
+}
+.guides__item:last-child .post-card--row {
+    border-bottom: 0;
+}
+
+/*======== Page links: Newer, "Page 1 of 7", Older on phones; the page numbers from 768px ========*/
+.guides__pages {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xsm);
+}
+.guides__numbers {
+    display: none;
+}
+.guides__status {
+    font-size: var(--fs-sm);
+}
+.guides__page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-pill);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+    transition:
+        border-color var(--transition),
+        color var(--transition);
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+.guides__page--step {
+    padding-inline: var(--space-md);
+}
+.guides__page--off,
+.guides__page--off:hover {
+    border-color: var(--color-border);
+    color: color-mix(in srgb, var(--color-text-dark) 50%, transparent);
+}
+.guides__page--current,
+.guides__page--current:hover {
+    border-color: var(--color-heading-dark);
+    background-color: var(--color-heading-dark);
+    color: var(--color-white);
+}
+.guides__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.guides__empty {
+    font-size: var(--fs-fluid-16-18);
+}
+
+@include respond-to(tablet) {
+    .guides__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-fluid-lg) var(--space-fluid-sm);
+    }
+    .guides__pages {
+        justify-content: center;
+        padding-top: var(--space-sm);
+    }
+    .guides__status {
+        display: none;
+    }
+    .guides__numbers {
+        display: flex;
+        gap: var(--space-2xsm);
+    }
+}

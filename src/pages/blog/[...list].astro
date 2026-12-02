@@ -1,0 +1,264 @@
+---
+// The blog list: /blog/ and the lists made from it, all from one template: a category (/blog/category/drains/),
+// an author (/blog/author/mike-reyes/) and their later pages (/blog/page/2/). Sections (design.pen "Blog —
+// desktop 1440 · v1" and "Blog — mobile 390 · v1"): page hero with its band; Guides (white): category chips as
+// links, so filtering works without scripts; on a list's first page its newest guide large; the cards (compact
+// rows on phones); page links; final call to action.
+// First-screen styles: pages/inner/critical.css (hero) and pages/blog/critical.css (chips and the latest guide);
+// the rest is in blog.scss and the cards' in sections.scss.
+import type { GetStaticPaths } from "astro";
+import { Image } from "astro:assets";
+import Layout from "../../layout/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PostCard from "../../components/PostCard.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import Icon from "../../components/Svg.astro";
+import { photo } from "../../assets/media";
+import { posts } from "../../trade/data/posts.js";
+import { authors, blogPage as copy, categories, formatDate } from "../../trade/data/blog.js";
+import blogCriticalCss from "../../styles/pages/blog/critical.css?raw";
+import blogStyle from "../../styles/pages/blog/blog.scss?url";
+
+type Post = (typeof posts)[number];
+
+export const getStaticPaths = (() => {
+    // The first page holds the latest guide and six cards; later pages six cards.
+    const perPage = 6;
+    const lists: { base: string; filter: Record<string, string>; posts: Post[] }[] = [
+        { base: "", filter: {}, posts },
+        ...categories.map((category) => ({
+            base: `category/${category.slug}`,
+            filter: { category: category.name },
+            posts: posts.filter((post) => post.category === category.name),
+        })),
+        ...authors.map((author) => ({
+            base: `author/${author.id}`,
+            filter: { author: author.id },
+            posts: posts.filter((post) => post.author === author.id),
+        })),
+    ];
+    return lists.flatMap((list) => {
+        const total = Math.max(1, Math.ceil(Math.max(0, list.posts.length - 1) / perPage));
+        return Array.from({ length: total }, (_, index) => {
+            const page = index + 1;
+            const path = [list.base, page > 1 ? `page/${page}` : ""].filter(Boolean).join("/");
+            return { params: { list: path || undefined }, props: { ...list.filter, base: list.base, page, total, perPage } };
+        });
+    });
+}) satisfies GetStaticPaths;
+
+const { category: categoryName, author: authorId, base, page, total, perPage } = Astro.props as {
+    category?: string;
+    author?: string;
+    base: string;
+    page: number;
+    total: number;
+    perPage: number;
+};
+const category = categories.find((item) => item.name === categoryName);
+const author = authors.find((item) => item.id === authorId);
+const listPosts = posts.filter((post) => (!category || post.category === category.name) && (!author || post.author === author.id));
+
+const latest = page === 1 ? listPosts[0] : undefined;
+const start = page === 1 ? 1 : 1 + (page - 1) * perPage;
+const cards = listPosts.slice(start, start + perPage);
+const latestAuthor = latest && authors.find((item) => item.id === latest.author);
+
+// Addresses of this list's pages.
+const listHref = (number: number) => `/blog/${[base, number > 1 ? `page/${number}` : ""].filter(Boolean).join("/")}${base || number > 1 ? "/" : ""}`;
+// Page links: the first, the last, the current page and its neighbours; a gap between shows "…".
+const shown = Array.from({ length: total }, (_, index) => index + 1).filter((number) => number === 1 || number === total || Math.abs(number - page) <= 1);
+const pageItems = shown.flatMap((number, index) => (index > 0 && number - shown[index - 1] > 1 ? ["gap", number] : [number]));
+
+const listTitle = category ? copy.categoryListTitle(category.name) : author ? copy.authorListTitle(author) : copy.listTitle;
+const seo = category ? copy.categorySeo(category.name) : author ? copy.authorSeo(author) : copy.seo;
+const crumbs = base || page > 1 ? [{ label: copy.crumb, href: "/blog/" }, { label: copy.pageTitle(listTitle, page) }] : [{ label: copy.crumb }];
+const chips = [
+    { label: copy.all, href: "/blog/", count: posts.length, current: !category && !author },
+    ...categories
+        .map((item) => ({
+            label: item.name,
+            href: `/blog/category/${item.slug}/`,
+            count: posts.filter((post) => post.category === item.name).length,
+            current: item === category,
+        }))
+        .filter((chip) => chip.count > 0),
+];
+const { hero, pages } = copy;
+---
+
+<Layout
+    critical={[blogCriticalCss]}
+    title={copy.pageTitle(seo.title, page)}
+    description={seo.description}
+    breadcrumbs={crumbs}
+    pageType="CollectionPage"
+    robots={page > 1 ? "noindex, follow" : undefined}
+>
+    <PageHero
+        crumbs={crumbs}
+        title={hero.title}
+        accent={hero.accent}
+        lead={hero.lead}
+        image={photo("blog/hero", "Blog hero")}
+        imageAlt={hero.imageAlt}
+        call={hero.call}
+        quote={hero.quote}
+        facts={hero.facts}
+    />
+
+    <section id="guides" class="guides" aria-labelledby="guides-heading">
+        <div class="guides__wrapper container">
+            <h2 id="guides-heading" class="visually-hidden">{copy.pageTitle(listTitle, page)}</h2>
+            <div class="guides__toolbar">
+                <nav class="guides__chips" aria-label={copy.chipsLabel}>
+                    <ul class="guides__chip-list">
+                        {
+                            chips.map((chip) => (
+                                <li>
+                                    <a
+                                        class:list={["guides__chip", { "guides__chip--current": chip.current }]}
+                                        href={chip.href}
+                                        aria-current={chip.current ? "page" : undefined}
+                                    >
+                                        {chip.label}
+                                        <span class="guides__count">
+                                            <span aria-hidden="true">{chip.count}</span>
+                                            <span class="visually-hidden">{copy.countLabel(chip.count)}</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </nav>
+                <p class="guides__sort">{copy.sort}</p>
+            </div>
+
+            {listPosts.length === 0 && <p class="guides__empty">{copy.empty}</p>}
+
+            {
+                latest && (
+                    <article class="guides__latest">
+                        <Image
+                            class="guides__latest-photo"
+                            src={photo(`blog/${latest.slug}`, "Latest guide")}
+                            alt=""
+                            widths={[400, 720, 1000, 1400]}
+                            sizes="(min-width: 1200px) 700px, (min-width: 992px) 55vw, 100vw"
+                            loading="eager"
+                        />
+                        <div class="guides__latest-text">
+                            <p class="guides__latest-meta">
+                                <span class="guides__pill guides__pill--latest">{copy.latest}</span>
+                                <span class="guides__pill">{latest.category}</span>
+                                <span>
+                                    <span class="guides__latest-date">{formatDate(latest.date)} · </span>
+                                    {copy.readTime(latest.minutes)}
+                                </span>
+                            </p>
+                            <h3 class="guides__latest-title">
+                                <a class="guides__latest-link" href={`/blog/${latest.slug}/`}>
+                                    {latest.title}
+                                </a>
+                            </h3>
+                            <p class="guides__latest-excerpt">{latest.excerpt}</p>
+                            {
+                                latestAuthor && (
+                                    <p class="guides__author">
+                                        <Image
+                                            class="guides__avatar"
+                                            src={photo(`blog/authors/${latestAuthor.id}`, "Latest guide author")}
+                                            alt=""
+                                            width={88}
+                                            height={88}
+                                        />
+                                        <span class="guides__who">
+                                            <span class="guides__name">{latestAuthor.name}</span>
+                                            <span class="guides__role">{copy.authorLine(latestAuthor)}</span>
+                                        </span>
+                                    </p>
+                                )
+                            }
+                            <span class="btn btn--outline guides__read" aria-hidden="true">
+                                {copy.readGuide}
+                                <Icon name="arrow-right" src="abovethefold" size={17} />
+                            </span>
+                        </div>
+                    </article>
+                )
+            }
+
+            {
+                cards.length > 0 && (
+                    <ul class="guides__list">
+                        {cards.map((post) => (
+                            <li class="guides__item">
+                                <PostCard post={post} date row />
+                            </li>
+                        ))}
+                    </ul>
+                )
+            }
+
+            {
+                total > 1 && (
+                    <nav class="guides__pages" aria-label={pages.label}>
+                        {page > 1 ? (
+                            <a class="guides__page guides__page--step" href={listHref(page - 1)} rel="prev">
+                                <Icon name="arrow-left" size={16} />
+                                {pages.newer}
+                            </a>
+                        ) : (
+                            <span class="guides__page guides__page--step guides__page--off" aria-hidden="true">
+                                <Icon name="arrow-left" size={16} />
+                                {pages.newer}
+                            </span>
+                        )}
+                        <p class="guides__status">{pages.status(page, total)}</p>
+                        <ul class="guides__numbers">
+                            {pageItems.map((item) =>
+                                item === "gap" ? (
+                                    <li class="guides__gap" aria-hidden="true">
+                                        …
+                                    </li>
+                                ) : (
+                                    <li>
+                                        <a
+                                            class:list={["guides__page", { "guides__page--current": item === page }]}
+                                            href={listHref(item as number)}
+                                            aria-label={pages.pageLabel(item as number)}
+                                            aria-current={item === page ? "page" : undefined}
+                                        >
+                                            {item}
+                                        </a>
+                                    </li>
+                                ),
+                            )}
+                        </ul>
+                        {page < total ? (
+                            <a class="guides__page guides__page--step" href={listHref(page + 1)} rel="next">
+                                <span class="text-short">{pages.older}</span>
+                                <span class="text-long">{pages.olderLong}</span>
+                                <Icon name="arrow-right" src="abovethefold" size={16} />
+                            </a>
+                        ) : (
+                            <span class="guides__page guides__page--step guides__page--off" aria-hidden="true">
+                                <span class="text-short">{pages.older}</span>
+                                <span class="text-long">{pages.olderLong}</span>
+                                <Icon name="arrow-right" src="abovethefold" size={16} />
+                            </span>
+                        )}
+                    </nav>
+                )
+            }
+        </div>
+    </section>
+
+    <CallToAction />
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={blogStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={blogStyle} /></noscript>
+    </Fragment>
+</Layout>

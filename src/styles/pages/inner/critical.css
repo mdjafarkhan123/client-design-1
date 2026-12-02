@@ -170,6 +170,21 @@
     width: 14px;
     height: 14px;
 }
+/* A blog post's author photo and the "checked" badge before their facts. */
+.page-hero__photo {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid color-mix(in srgb, var(--color-white) 35%, transparent);
+    border-radius: 50%;
+    object-fit: cover;
+}
+.page-hero__icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--color-tertiary-light);
+}
 /* Google's G on a white tile before a Google rating, from 768px. */
 .page-hero__source {
     display: none;
@@ -228,6 +243,14 @@
     }
     .page-hero__source {
         display: inline-flex;
+    }
+    .page-hero__photo {
+        width: 36px;
+        height: 36px;
+    }
+    .page-hero__icon {
+        width: 22px;
+        height: 22px;
     }
 }
 /*======== Page hero with the quote form (service and town pages, design F2) ========*/

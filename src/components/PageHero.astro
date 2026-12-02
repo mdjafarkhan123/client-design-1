@@ -5,7 +5,7 @@
 // pages/inner/critical.css, which Layout inlines on every page with breadcrumbs. Pass the same `crumbs` to
 // Layout's `breadcrumbs` prop. Service and town pages (design F2) put their quote form in the `form` slot: from
 // 992px it sits in the taller banner as one row in place of the buttons; phones show the Call button and the full
-// form after the band. The contact page passes `text` for a see-through Text button in place of the quote button.
+// form after the band. Blog posts put the author's photo and a badge icon in the band. The contact page passes `text` for a see-through Text button in place of the quote button.
 import { Image } from "astro:assets";
 import Breadcrumbs, { type Crumb } from "./Breadcrumbs.astro";
 import Icon from "./Svg.astro";
@@ -20,6 +20,12 @@ export interface HeroFact {
     star?: boolean;
     /** Google's G before the value from 768px (a Google rating). */
     google?: boolean;
+    /** Replaces `value` from 768px ("Nov 24, 2026" for "Nov 24"). */
+    longValue?: string;
+    /** A round photo before the value (a blog post's author). */
+    photo?: ImageMetadata;
+    /** A symbol in public/abovethefold.svg before the value (badge-check). */
+    icon?: string;
 }
 interface Props {
     crumbs: Crumb[];
@@ -94,13 +100,24 @@ const hasForm = Astro.slots.has("form");
             <ul class="page-hero__facts">
                 {facts.slice(0, 4).map((fact) => (
                     <li class="page-hero__fact">
+                        {fact.photo && (
+                            <Image class="page-hero__photo" src={fact.photo} alt="" width={72} height={72} loading="eager" />
+                        )}
+                        {fact.icon && <Icon name={fact.icon} src="abovethefold" size={22} className="page-hero__icon" />}
                         {fact.google && (
                             <span class="page-hero__source" aria-hidden="true">
                                 <Icon name="google-g" src="abovethefold" size={14} />
                             </span>
                         )}
                         <span class="page-hero__value">
-                            {fact.value}
+                            {fact.longValue ? (
+                                <>
+                                    <span class="text-short">{fact.value}</span>
+                                    <span class="text-long">{fact.longValue}</span>
+                                </>
+                            ) : (
+                                fact.value
+                            )}
                             {fact.star && <Icon name="star-filled" src="abovethefold" size={16} className="page-hero__star" />}
                         </span>
                         {fact.long ? (

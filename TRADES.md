@@ -12,6 +12,7 @@ trades/<trade>/
             home.js, not-found.js, and one file per page or topic as the site grows
   images/   every photo and image: logo/, share/, and one folder per page or topic
   videos/   job videos
+  posts/    blog posts, one JSON file each (docs/adr/0001-blog-posts-as-json-blocks.md)
 ```
 
 - All content lives in the trade folder. Nothing is shared between trades: each trade has its own text,

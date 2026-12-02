@@ -1,0 +1,58 @@
+{
+    "title": "Sewer camera inspection: what it shows and what it costs",
+    "accent": "what it costs",
+    "crumb": "Sewer camera inspection",
+    "lead": "What a camera in your sewer line can find, and when it is worth it.",
+    "excerpt": "What a camera in your sewer line can find, when it is worth paying for, and what it costs.",
+    "category": "Drains",
+    "author": "mike-reyes",
+    "date": "2026-10-19",
+    "updated": "2026-10-19",
+    "alt": "A plumber feeding a sewer camera into a cleanout pipe in a front yard",
+    "blocks": [
+        {
+            "type": "intro",
+            "text": "When drains back up again and again, the problem is often in the main line out to the street. A camera shows exactly what is down there before anyone digs."
+        },
+        {
+            "type": "answer",
+            "text": "A camera inspection shows roots, cracks, sags and buildup in your sewer line, and where they are. It is worth it before buying an older home, and whenever a clog keeps coming back."
+        },
+        {
+            "type": "h2",
+            "text": "What the camera shows",
+            "short": "What it shows"
+        },
+        {
+            "type": "p",
+            "text": "We feed a waterproof camera through a cleanout and watch on a screen as it travels the line. You see it with us, and we record it for you."
+        },
+        {
+            "type": "list",
+            "items": [
+                "Tree roots growing in through joints",
+                "Cracked or collapsed pipe",
+                "Low spots where water sits",
+                "Grease and scale buildup"
+            ]
+        },
+        {
+            "type": "h2",
+            "text": "When it is worth it",
+            "short": "When it is worth it"
+        },
+        {
+            "type": "p",
+            "text": "Before you buy a house over 30 years old, when more than one drain backs up, or after we clear the same clog twice."
+        },
+        {
+            "type": "h2",
+            "text": "What it costs",
+            "short": "What it costs"
+        },
+        {
+            "type": "p",
+            "text": "A camera inspection is a flat price, and it is free when you book the repair it finds."
+        }
+    ]
+}

@@ -122,6 +122,7 @@
     --fs-fluid-18-24: clamp(1.8rem, 1.511rem + 0.741vw, 2.4rem);
     --fs-fluid-20-24: clamp(2rem, 1.807rem + 0.494vw, 2.4rem);
     --fs-fluid-24-40: clamp(2.4rem, 1.63rem + 1.975vw, 4rem);
+    --fs-fluid-28-40: clamp(2.8rem, 2.222rem + 1.481vw, 4rem);
     --fs-fluid-36-40: clamp(3.6rem, 3.407rem + 0.494vw, 4rem);
     /* Off-scale steps are sums of these, e.g. 6px = calc(var(--space-3xsm) + var(--space-5xsm)). */
     --space-6xsm: 1px;

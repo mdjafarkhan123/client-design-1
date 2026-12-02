@@ -1,0 +1,246 @@
+/* Blog list: the start of Guides (the category chips and the latest guide), which shows on the first screen under
+   the page hero at 1440. Plain CSS inlined in the page head: write media queries with the breakpoint values in
+   utils/_mixins.scss. The cards and page links are in blog.scss. */
+
+/*======== Guides ========*/
+.guides {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+
+/*======== Category chips: a swipe row to the screen's edge on phones ========*/
+.guides__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+/* Positioned, so the chips' screen-reader counts (absolutely placed) scroll with them, not widen the page. */
+.guides__chips {
+    position: relative;
+    min-width: 0;
+    margin-inline: calc(-1 * var(--gutter));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+.guides__chips::-webkit-scrollbar {
+    display: none;
+}
+.guides__chip-list {
+    display: flex;
+    gap: var(--space-2xsm);
+    width: max-content;
+    padding-inline: var(--gutter);
+}
+.guides__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    min-height: 40px;
+    padding-inline: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-pill);
+    background-color: var(--color-white);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+    white-space: nowrap;
+    transition:
+        border-color var(--transition),
+        color var(--transition);
+}
+.guides__chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.guides__count {
+    font-size: var(--fs-3xsm);
+    color: var(--color-text-dark);
+}
+.guides__chip--current,
+.guides__chip--current:hover {
+    border-color: var(--color-heading-dark);
+    background-color: var(--color-heading-dark);
+    color: var(--color-white);
+}
+.guides__chip--current .guides__count {
+    color: color-mix(in srgb, var(--color-white) 65%, transparent);
+}
+.guides__sort {
+    display: none;
+    flex: none;
+    font-size: var(--fs-xsm);
+}
+
+/*======== Latest guide: a light green box on phones; photo beside the text from 992px ========*/
+/* The title's link covers the box, so the whole box opens the guide. */
+.guides__latest {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.guides__latest-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 358 / 220;
+    object-fit: cover;
+}
+.guides__latest-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+.guides__latest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-2xsm);
+    line-height: 1.2;
+}
+.guides__latest-date {
+    display: none;
+}
+.guides__pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding-inline: var(--space-xsm);
+    border-radius: var(--round-pill);
+    background-color: var(--color-tint);
+    font-size: var(--fs-3xsm);
+    font-weight: 600;
+    color: var(--color-secondary);
+}
+.guides__pill--latest {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.guides__latest-title {
+    font-size: var(--fs-fluid-28-40);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+.guides__latest-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.guides__latest-link:hover {
+    color: var(--color-primary);
+}
+.guides__latest-excerpt {
+    font-size: var(--fs-fluid-16-18);
+    line-height: 1.6;
+}
+.guides__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    padding-block: var(--space-3xsm);
+}
+.guides__avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.guides__who {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5xsm);
+    line-height: 1.2;
+}
+.guides__name {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.guides__role {
+    font-size: var(--fs-2xsm);
+}
+.guides__read {
+    min-height: 50px;
+    border-width: 1.5px;
+    border-color: var(--color-heading-dark);
+    background-color: var(--color-white);
+    font-size: var(--fs-sm);
+}
+.guides__latest:hover .guides__read {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+    .guides__chips {
+        margin-inline: 0;
+        overflow: visible;
+    }
+    .guides__chip-list {
+        flex-wrap: wrap;
+        width: auto;
+        padding-inline: 0;
+    }
+    .guides__sort {
+        display: block;
+    }
+    .guides__latest-date {
+        display: inline;
+    }
+}
+
+@media (min-width: 992px) {
+    .guides__latest {
+        display: grid;
+        grid-template-columns: minmax(0, 700fr) minmax(0, 468fr);
+        align-items: center;
+        gap: var(--space-fluid-xl);
+        overflow: visible;
+        border-radius: 0;
+        background-color: transparent;
+    }
+    .guides__latest-photo {
+        height: 100%;
+        min-height: 100%;
+        aspect-ratio: 700 / 440;
+        border-radius: var(--round-xl);
+    }
+    .guides__latest-text {
+        gap: var(--space-md);
+        padding: 0;
+    }
+    .guides__latest-meta {
+        gap: var(--space-xsm);
+    }
+    .guides__pill {
+        min-height: 28px;
+    }
+    .guides__latest-title {
+        font-size: var(--fs-fluid-md);
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+    }
+    .guides__latest-link::after {
+        border-radius: var(--round-xl);
+    }
+    .guides__author {
+        padding-block: var(--space-2xsm);
+    }
+    .guides__avatar {
+        width: 44px;
+        height: 44px;
+    }
+    .guides__read {
+        align-self: flex-start;
+        min-height: 46px;
+        padding-inline: var(--space-md);
+    }
+}

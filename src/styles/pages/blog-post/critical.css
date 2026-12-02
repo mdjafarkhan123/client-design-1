@@ -1,0 +1,176 @@
+/* Blog post: the start of the article (the contents, the first paragraph and the short answer), which shows on
+   the first screen under the page hero. Plain CSS inlined in the page head: write media queries with the
+   breakpoint values in utils/_mixins.scss. The other blocks are in blog-post.scss. */
+
+/*======== Page hero: the title's last words stay on its line on phones too (the design's long post titles) ========*/
+.page-hero__title .marked-text {
+    display: inline;
+}
+/* Long post titles wrap to two even lines on wide screens, as in the design. */
+@media (min-width: 768px) {
+    .page-hero__title {
+        max-width: 90rem;
+    }
+}
+
+/*======== Article: one column on phones; from 1200px the contents column beside the text ========*/
+.article {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.article__side {
+    display: none;
+}
+.article__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-20-24);
+    min-width: 0;
+}
+@media (min-width: 1200px) {
+    .article__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 300px) minmax(0, 780px);
+        justify-content: space-between;
+        align-items: start;
+    }
+    .article__side {
+        position: sticky;
+        top: calc(var(--space-6xl) + var(--space-xl)); /* under the sticky header (72px) */
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+    }
+    .article__contents {
+        display: none;
+    }
+}
+
+/*======== Contents: a list beside the text from 1200px ========*/
+.article__toc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+.article__toc-label {
+    font-size: var(--fs-2xsm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.article__toc-list {
+    border-left: 2px solid var(--color-border);
+}
+.article__toc-link {
+    display: block;
+    margin-left: -2px;
+    padding: calc(var(--space-2xsm) + var(--space-5xsm)) 0 calc(var(--space-2xsm) + var(--space-5xsm)) var(--space-fluid-16-20);
+    border-left: 2px solid transparent;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    transition: color var(--transition);
+}
+.article__toc-link:hover {
+    color: var(--color-primary);
+}
+.article__toc-link--current {
+    border-left-color: var(--color-primary);
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/*======== Contents on phones: a bar that opens the list ========*/
+.article__contents {
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-md);
+}
+.article__contents-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    min-height: 52px;
+    padding-inline: var(--space-md);
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+    list-style: none;
+    cursor: pointer;
+}
+.article__contents-bar::-webkit-details-marker {
+    display: none;
+}
+.article__contents-icon {
+    flex: none;
+    color: var(--color-primary);
+}
+.article__contents-label {
+    flex: 1;
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.article__contents-count {
+    font-size: var(--fs-2xsm);
+}
+.article__contents-chevron {
+    flex: none;
+    color: var(--color-heading-dark);
+    transition: transform var(--transition);
+}
+.article__contents[open] .article__contents-chevron {
+    transform: rotate(180deg);
+}
+.article__contents-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--space-md) var(--space-xsm) calc(var(--space-md) + 18px + var(--space-xsm));
+}
+.article__contents-link {
+    display: block;
+    padding-block: var(--space-2xsm);
+    font-size: var(--fs-sm);
+    line-height: 1.3;
+    color: var(--color-text-dark);
+}
+
+/*======== The first paragraph and the short answer ========*/
+.article__intro {
+    font-size: var(--fs-fluid-18-20);
+    line-height: 1.65;
+    color: var(--color-heading-dark);
+}
+.article__answer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-12-16);
+    padding: var(--space-fluid-20-32);
+    border-radius: var(--round-lg);
+    background-color: var(--color-tint);
+    scroll-margin-top: calc(var(--space-6xl) + var(--space-lg)); /* clear of the sticky header */
+}
+.article__box-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-fluid-14-15);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+.article__box-label .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+.article__answer-text {
+    font-size: var(--fs-fluid-16-18);
+    line-height: 1.65;
+    color: var(--color-heading-dark);
+}
+@media (min-width: 768px) {
+    .article__box-label .icon {
+        width: 18px;
+        height: 18px;
+    }
+}

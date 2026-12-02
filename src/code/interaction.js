@@ -97,6 +97,8 @@ const SECTION_MODULES = {
     ".projects": () => import("./modules/projects.js"),
     ".message-form": () => import("./modules/messageform.js"),
     ".footer": () => import("./modules/footer.js"),
+    // Blog post: marks the part being read in the contents column; closes the phone contents after a pick.
+    ".article__body": () => import("./modules/blogpost.js"),
 };
 
 const sectionObserver = new IntersectionObserver(

@@ -1,0 +1,63 @@
+{
+    "title": "5 signs your water heater is about to fail",
+    "accent": "about to fail",
+    "crumb": "Water heater warning signs",
+    "lead": "Rusty water, noises and a damp floor: what each sign means, and when a repair still makes sense.",
+    "excerpt": "Rusty water, rumbling noises and a damp floor: what each sign means, and when a repair still makes sense.",
+    "category": "Water heaters",
+    "author": "mike-reyes",
+    "date": "2026-11-18",
+    "updated": "2026-11-18",
+    "alt": "A rusted water heater tank leaking onto a basement floor",
+    "blocks": [
+        {
+            "type": "intro",
+            "text": "A water heater rarely fails without warning. Most give you weeks or months of small signs first, and catching them early is the difference between a planned swap and a flooded basement."
+        },
+        {
+            "type": "answer",
+            "text": "Water around the base of the tank means replace it soon. Rusty hot water, rumbling, lukewarm showers or an age past ten years mean call us for a check: many of those are cheap repairs."
+        },
+        {
+            "type": "h2",
+            "text": "The five signs to watch for",
+            "short": "The five signs"
+        },
+        {
+            "type": "p",
+            "text": "Each of these can show up on its own. Two or more together usually mean the tank is near the end."
+        },
+        {
+            "type": "list",
+            "items": [
+                "**Rusty or brown hot water:** the inside of the tank may be rusting through.",
+                "**Rumbling or popping:** sediment has built up on the bottom and the burner is working harder.",
+                "**Water around the base:** a leaking tank cannot be repaired.",
+                "**Lukewarm showers:** a failing element, thermostat or dip tube.",
+                "**Past its tenth year:** most tanks last 8 to 12 years."
+            ]
+        },
+        {
+            "type": "h2",
+            "text": "Repair or replace?",
+            "short": "Repair or replace"
+        },
+        {
+            "type": "p",
+            "text": "Thermostats, elements, valves and dip tubes are worth fixing on a heater under eight years old. A leaking tank, or a heater past twelve years, is worth replacing: the repair would cost a third of a new one and buy little time."
+        },
+        {
+            "type": "tip",
+            "text": "Drain a bucket of water from the valve at the bottom once a year. If it comes out cloudy or gritty, the tank needs a flush."
+        },
+        {
+            "type": "h2",
+            "text": "What to do right now",
+            "short": "What to do now"
+        },
+        {
+            "type": "p",
+            "text": "If you see water around the base, turn the cold-water valve above the heater to off and turn the heater's power or gas to off or pilot. Then call us: we can usually swap a tank the same day."
+        }
+    ]
+}
