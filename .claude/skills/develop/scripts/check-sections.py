@@ -3,12 +3,12 @@
 
 The rule (SKILL.md, "Section structure"): a <section> has exactly one container (an element with the class
 `container`) directly inside it, and that container holds all the content. The only other things allowed
-directly inside the section are backgrounds (photo, video, shade) and full-width strips.
+directly inside the section are backgrounds (photo, video, shade) and full-bleed bands (edge to edge across the section).
 
 For each section in each .astro file, this prints:
   ERROR  when the section has no container directly inside it, or more than one;
   CHECK  for every other direct child. The script cannot see what is full width, so look at each one:
-         it must be a background or a full-width strip, or it moves into the container.
+         it must be a background or a full-bleed band, or it moves into the container.
 
 Usage:
   python3 .claude/skills/develop/scripts/check-sections.py            checks every .astro file in src/
@@ -127,14 +127,14 @@ def main():
                     report.append("  ERROR  no container directly inside the section")
             for child_line, child_label, _ in others:
                 checks += 1
-                report.append(f"  CHECK  line {child_line} {child_label}: allowed only if it is a background or a full-width strip")
+                report.append(f"  CHECK  line {child_line} {child_label}: allowed only if it is a background or a full-bleed band")
             if report:
                 print(f"{path}:{line}  <{label}>")
                 print("\n".join(report))
                 print()
     print(f"Checked {total} sections: {errors} with an ERROR, {checks} CHECK items to look at.")
     if checks:
-        print("Each CHECK must be a background (photo, video, shade) or a full-width strip; anything else goes inside the container.")
+        print("Each CHECK must be a background (photo, video, shade) or a full-bleed band; anything else goes inside the container.")
     return 1 if errors else 0
 
 

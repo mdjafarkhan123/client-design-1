@@ -1,11 +1,8 @@
-# JavaScript and interactions
+# Browser JavaScript
 
-Read when you add or change anything that runs in the browser. Listed in [SKILL.md](SKILL.md).
-
-- Keep browser interaction logic, including GSAP code, in modules under `src/code/modules`, following the existing
-  `<modulename>.js` convention.
-- Import and initialize modules through `src/code/interaction.js`. Preserve its immediate, deferred, and
-  section-based loading patterns; choose the appropriate path for each interaction.
-- Keep page-specific modules safe to load when their target elements are absent.
-- Use JavaScript, GSAP, Splide, or other tools when needed for the requested behavior. Prefer existing dependencies
-  and patterns.
+- Browser code, GSAP included, lives in one module per feature: `src/code/modules/<name>.js`.
+- `src/code/interaction.js` imports and starts every module, at one of its load points: immediately (tiny or
+  first-screen code), on the first interaction or after 10 s (animation, lazy loading), or when the module's
+  section comes within 200 px of the screen. Choose the latest point the feature allows.
+- A module returns quietly when its elements are missing, so it is safe on every page.
+- Use the libraries already in `package.json` before adding one.

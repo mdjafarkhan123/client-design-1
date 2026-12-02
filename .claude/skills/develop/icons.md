@@ -1,11 +1,8 @@
-# SVG icons
+# Icons
 
-Read when you add or use an icon. Listed in [SKILL.md](SKILL.md).
-
-- Store icon symbols in the two existing sprites:
-    - `public/abovethefold.svg`: icons used above the fold.
-    - `public/sprite.svg`: all remaining icons.
-- Render icons through `src/components/Svg.astro`, conventionally imported as `Icon`. Match `name` to the symbol
-  ID and select the sprite with `src="abovethefold"` or `src="sprite"`.
-- Extend these sprites for new icons. Do not add third-party icon libraries or separate icon SVG files.
-- Hide decorative icons from assistive technology; give icon-only controls an accessible label.
+- Icons are `<symbol>`s in two sprites: `public/abovethefold.svg` for icons shown above the fold, `public/sprite.svg`
+  for the rest. A new icon is a new symbol in one of them.
+- Render an icon with `src/components/Svg.astro`, imported as `Icon`: `name` is the symbol ID, `src` is
+  `"abovethefold"` or `"sprite"`.
+- `Icon` is always hidden from screen readers (`aria-hidden`), so a control that shows only an icon needs its own
+  `aria-label`.

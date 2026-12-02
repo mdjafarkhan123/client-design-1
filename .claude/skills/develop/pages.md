@@ -1,12 +1,9 @@
 # Pages and Layout
 
-Read when you add a page, or change a page's Layout props or stylesheets. Listed in [SKILL.md](SKILL.md).
+Start by reading `src/layout/Layout.astro`, `src/pages/index.astro` and `src/pages/404.astro`: together they show
+how a page is put together.
 
-- Preserve the organization of `src/layout/Layout.astro`: frontmatter imports and data, head metadata, inline
-  critical CSS, Header/main/Footer, deferred styles, fallbacks, and the script entry point.
-- Pass page-specific SEO data through the existing Layout props.
-- Keep each page's `<Fragment slot="bottom-style">` at the bottom inside `<Layout>`. Follow the existing
-  stylesheet URL imports, deferred links, and matching `<noscript>` fallbacks.
-- Build every section as [SKILL.md](SKILL.md) § Section structure says.
-
-After changing Layout, run both builds ([checks.md](checks.md)).
+- **SEO data goes through Layout's props.** Each page has its own title and description, and a correct canonical
+  URL. Layout adds the social metadata and structured data; structured data uses only verified business facts.
+- **A page's own stylesheets go in its `<Fragment slot="bottom-style">`**, the last thing inside `<Layout>`: a
+  `?url` import, a deferred link and a matching `<noscript>` fallback, the way existing pages do it.

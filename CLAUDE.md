@@ -7,11 +7,12 @@ each page is designed in Pencil (`design.pen`), then the site is built in code. 
 
 Load every skill that fits the current task, and tell subagents which skills to load. Load only what the task needs.
 
-| Work / Subject / Topic / Stage                                                                                                                   | Skill                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
-| Designing in Pencil (`design.pen`): any page or section, the page hero, the phone version, planning a page's sections, using `design-reference/` | `.claude/skills/design/SKILL.md`          |
-| Writing, changing, fixing or reviewing site code: anything in `src/`, `trades/` or `public/`, turning a design into code, changing the build     | `.claude/skills/develop/SKILL.md`         |
-| Work spanning more than one session; starting, resuming, saving at session end or finishing a campaign; checking agent setup                     | `.claude/skills/campaign-memory/SKILL.md` |
+| Work / Subject / Topic / Stage                                                                                               | Skill                                        |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Designing in Pencil (`design.pen`): designing any page or section or any design planning                                     | `.claude/skills/design/SKILL.md`             |
+| Any change in `src/`, `trades/` or `public/`; turning a design into code; changing the build                                 | `.claude/skills/develop/SKILL.md`            |
+| Work spanning more than one session; starting, resuming, saving at session end or finishing a campaign; checking agent setup | `.claude/skills/campaign-memory/SKILL.md`    |
+| Writing or editing agent instructions: a skill or `CLAUDE.md`                                                                | `.claude/skills/writing-for-agents/SKILL.md` |
 
 **Saving campaign memory.** In campaign work, before saying you are done, ask Jafar
 "Shall I update the campaign memory now?" and save once he says yes.
