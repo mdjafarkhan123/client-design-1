@@ -227,6 +227,7 @@
     .page-hero__facts {
         display: flex;
         justify-content: center;
+        gap: 0; /* the dividers' padding spaces the facts, not the phone grid's gap */
         align-items: center;
         min-height: 72px;
         padding-block: var(--space-sm);
