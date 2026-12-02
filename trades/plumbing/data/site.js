@@ -120,6 +120,8 @@ export const quoteForm = {
     // Shown in the form after "Claim offer", followed by the offer: "Offer: $50 off Water heater installation".
     offer: "Offer:",
     removeOffer: "Remove the offer",
+    // The "Your offer" dropdown of the offers page's form: each coupon reads "$50 off · Water heater installation".
+    offerField: { label: "Your offer", none: "No offer, just a quote" },
 };
 
 /* ============================ Rating ============================ */

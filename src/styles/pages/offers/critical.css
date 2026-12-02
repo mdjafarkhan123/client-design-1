@@ -1,0 +1,39 @@
+/* Offers & financing: the start of Current offers, which shows on the first screen under the page hero at 1440.
+   Plain CSS inlined in the page head: write media queries with the breakpoint values in utils/_mixins.scss.
+   The rest of the page is in offers.scss. */
+
+/*======== Current offers: heading ========*/
+.coupons {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.coupons__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.coupons__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.coupons__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.coupons__intro {
+    font-size: var(--fs-fluid-16-18);
+    line-height: 1.6;
+}
+@media (min-width: 992px) {
+    .coupons__head {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: var(--space-3xl);
+    }
+    .coupons__intro {
+        max-width: 420px;
+    }
+}

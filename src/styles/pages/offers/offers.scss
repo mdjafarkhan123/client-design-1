@@ -1,0 +1,663 @@
+@use "/src/styles/utils" as *;
+
+// Offers & financing page sections below the first screen. The heading of Current offers is in
+// pages/offers/critical.css; the quote form is in sections/critical/quote-form.css; the shared sections (FAQ, final
+// call to action) are in pages/sections/sections.scss.
+
+/*======== Current offers ========*/
+// Phones: each coupon a ticket stacked top to bottom: the green stub (number, end date, amount), a torn line with
+// a notch at each side, the offer and its terms, then the two buttons. From 768px the stub sits on the left with a
+// torn line down the ticket, the offer beside it and the buttons under the offer; from 1200px the buttons get
+// their own column on the right.
+.coupons__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.coupons__ticket {
+    display: grid;
+    grid-template-areas: "stub" "perforation" "body" "actions";
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+    overflow: hidden;
+}
+// Past its last day (offers.js).
+.coupons__ticket[hidden] {
+    display: none;
+}
+.coupons__stub {
+    grid-area: stub;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "number ends" "amount amount";
+    align-items: center;
+    gap: var(--space-xsm) var(--space-sm);
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.coupons__number {
+    grid-area: number;
+    font-size: var(--fs-fluid-12-13);
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    line-height: 1.25;
+    color: color-mix(in srgb, var(--color-white) 70%, transparent);
+}
+.coupons__amount {
+    grid-area: amount;
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-lg);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+}
+.coupons__ends {
+    grid-area: ends;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--space-3xsm) + var(--space-5xsm));
+    font-size: var(--fs-fluid-13-14);
+    font-weight: 500;
+    line-height: 1.25;
+
+    .icon {
+        flex: none;
+        color: var(--color-tertiary-light);
+    }
+}
+// The torn line: on phones the stub's last strip with a faint dashed line and a notch cut at each side.
+.coupons__perforation {
+    grid-area: perforation;
+    position: relative;
+    height: var(--space-lg);
+    background:
+        repeating-linear-gradient(
+                to right,
+                color-mix(in srgb, var(--color-white) 40%, transparent) 0 var(--space-3xsm),
+                transparent var(--space-3xsm) calc(var(--space-2xsm) + var(--space-5xsm))
+            )
+            center / calc(100% - 2 * var(--space-md)) var(--space-5xsm) no-repeat,
+        linear-gradient(var(--color-primary) 50%, transparent 50%);
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: calc(-1 * var(--space-xsm));
+        width: var(--space-lg);
+        height: var(--space-lg);
+        border-radius: 50%;
+        background-color: var(--color-white);
+    }
+
+    &::after {
+        left: auto;
+        right: calc(-1 * var(--space-xsm));
+    }
+}
+.coupons__body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xsm) var(--space-lg) 0;
+}
+.coupons__name {
+    font-size: var(--fs-fluid-20-24);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+.coupons__text {
+    margin-top: var(--space-3xsm);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}
+.coupons__terms {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xsm);
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+}
+.coupons__term {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-xsm);
+    line-height: 1.4;
+    color: var(--color-heading-dark);
+
+    .icon {
+        flex: none;
+        margin-top: var(--space-5xsm);
+        color: var(--color-primary);
+    }
+}
+.coupons__actions {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsm);
+    padding: calc(var(--space-md) + var(--space-2xsm)) var(--space-lg) var(--space-lg);
+}
+.coupons__button {
+    position: relative;
+    min-height: 52px;
+    font-size: var(--fs-sm);
+
+    .icon {
+        transition: translate var(--transition);
+    }
+
+    &:hover .icon {
+        translate: 3px 0;
+    }
+}
+.coupons__button--call {
+    background-color: var(--color-white);
+
+    .icon {
+        color: var(--color-primary);
+    }
+
+    &:hover .icon {
+        translate: none;
+    }
+}
+.coupons__fine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-fluid-13-14);
+    line-height: 1.3;
+    text-align: center;
+
+    .icon {
+        flex: none;
+    }
+}
+@include respond-to(tablet) {
+    .coupons__ticket {
+        grid-template-columns: 240px var(--space-lg) minmax(0, 1fr);
+        grid-template-areas:
+            "stub perforation body"
+            "stub perforation actions";
+    }
+    .coupons__stub {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas: "number" "amount" "ends";
+        gap: var(--space-md);
+        padding: var(--space-xl);
+    }
+    .coupons__amount {
+        align-self: center;
+    }
+    .coupons__ends {
+        justify-self: start;
+    }
+    // Down the ticket: grey dashes, with the notches cut at its top and bottom edge.
+    .coupons__perforation {
+        height: auto;
+        background: repeating-linear-gradient(
+                to bottom,
+                var(--color-border) 0 var(--space-3xsm),
+                transparent var(--space-3xsm) calc(var(--space-2xsm) + var(--space-5xsm))
+            )
+            center / var(--space-5xsm) calc(100% - 2 * (var(--space-md) + var(--space-5xsm))) no-repeat;
+
+        &::before,
+        &::after {
+            top: calc(-1 * var(--space-xsm));
+            left: 0;
+        }
+
+        &::after {
+            top: auto;
+            right: auto;
+            bottom: calc(-1 * var(--space-xsm));
+        }
+    }
+    .coupons__body {
+        padding: var(--space-xl) var(--space-xl) 0 var(--space-md);
+    }
+    .coupons__actions {
+        flex-direction: row;
+        padding: var(--space-lg) var(--space-xl) var(--space-xl) var(--space-md);
+
+        .coupons__button {
+            flex: 1;
+        }
+    }
+}
+@include respond-to(desktop) {
+    .coupons__ticket {
+        grid-template-columns: 300px var(--space-lg) minmax(0, 1fr) 280px;
+        grid-template-areas: "stub perforation body actions";
+    }
+    .coupons__body {
+        padding-bottom: var(--space-xl);
+    }
+    .coupons__terms {
+        max-width: 584px;
+    }
+    .coupons__actions {
+        flex-direction: column;
+        justify-content: center;
+        padding: var(--space-xl) var(--space-xl) var(--space-xl) 0;
+
+        .coupons__button {
+            flex: none;
+        }
+    }
+}
+
+/*======== Claim your offer ========*/
+// Phones: heading, the quote form with the offer chosen, then the three steps. From 992px: heading and steps on
+// the left, centred against the form on the right.
+.claim {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-background);
+}
+.claim__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-20-24);
+}
+.claim__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.claim__intro {
+    max-width: 500px;
+    font-size: var(--fs-fluid-16-18);
+    line-height: 1.6;
+}
+.claim__form {
+    box-shadow: var(--shadow-md);
+}
+.claim__steps {
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+}
+.claim__step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-fluid-16-20);
+    padding-block: var(--space-fluid-16-20);
+
+    &:not(:last-child) {
+        border-bottom: 1px solid var(--color-border);
+    }
+}
+.claim__number {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background-color: var(--color-white);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-primary);
+}
+.claim__step-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+}
+.claim__step-title {
+    font-size: var(--fs-fluid-16-20);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+.claim__step-desc {
+    font-size: var(--fs-fluid-14-15);
+    line-height: 1.5;
+}
+@include respond-to(laptop) {
+    .claim__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+        grid-template-rows: 1fr auto auto 1fr;
+        grid-template-areas:
+            ". form"
+            "head form"
+            "steps form"
+            ". form";
+        gap: 0 var(--space-fluid-xl);
+    }
+    .claim__head {
+        grid-area: head;
+    }
+    .claim__form {
+        grid-area: form;
+    }
+    .claim__steps {
+        grid-area: steps;
+        margin-top: var(--space-lg);
+        padding-top: var(--space-sm);
+    }
+}
+
+/*======== Financing explained ========*/
+// Phones: heading, the example payments, the three steps, then the button. From 1200px: heading, steps (in a row)
+// and button on the left, the example payments on the right.
+.financing {
+    padding-block: var(--space-fluid-2xl);
+    background-color: var(--color-white);
+}
+.financing__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-20-24);
+}
+.financing__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.financing__intro {
+    max-width: 520px;
+    font-size: var(--fs-fluid-16-18);
+    line-height: 1.6;
+}
+.financing__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-20-24);
+    padding: var(--space-md);
+    border-radius: var(--round-lg);
+    background-color: var(--color-background);
+}
+.financing__panel-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+    padding: var(--space-2xsm) var(--space-2xsm) 0;
+}
+.financing__panel-label {
+    font-size: var(--fs-3xsm);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+}
+.financing__from {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-fluid-16-18);
+    font-weight: 500;
+    line-height: 1.2;
+}
+.financing__amount {
+    font-family: var(--font-heading);
+    font-size: var(--fs-fluid-md);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--color-heading-dark);
+}
+.financing__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--round-md);
+    background-color: var(--color-white);
+    overflow: hidden;
+
+    // Phones read each job's price under its name, so the column heads are for screen readers only.
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: var(--space-sm) var(--space-md);
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    tbody tr:not(:last-child) > * {
+        border-bottom: 1px solid var(--color-border);
+    }
+}
+.financing__job {
+    font-size: var(--fs-xsm);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-heading-dark);
+}
+.financing__job-price {
+    display: block;
+    margin-top: var(--space-5xsm);
+    font-size: var(--fs-3xsm);
+    font-weight: 400;
+    color: var(--color-text-dark);
+}
+.financing__table .financing__price {
+    display: none;
+}
+.financing__table td.financing__monthly {
+    font-size: var(--fs-fluid-18-20);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--color-primary);
+}
+.financing__footnote {
+    padding-inline: var(--space-2xsm);
+    font-size: var(--fs-fluid-12-13);
+    line-height: 1.5;
+}
+.financing__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+.financing__step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+.financing__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--round-md);
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+
+    .icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+.financing__step-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+}
+.financing__step-title {
+    font-size: var(--fs-fluid-16-20);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+.financing__step-desc {
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+}
+.financing__action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xsm);
+}
+.financing__button {
+    width: 100%;
+    min-height: 52px;
+    font-size: var(--fs-sm);
+}
+.financing__note {
+    font-size: var(--fs-fluid-13-14);
+    line-height: 1.3;
+    text-align: center;
+}
+@include respond-to(desktop) {
+    .financing__wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+        grid-template-areas:
+            "head panel"
+            "steps panel"
+            "action panel";
+        align-content: center;
+        gap: var(--space-lg) var(--space-fluid-xl);
+    }
+    .financing__head {
+        grid-area: head;
+    }
+    .financing__panel {
+        grid-area: panel;
+        align-self: center;
+        padding: var(--space-2xl);
+        border-radius: var(--round-xl);
+    }
+    .financing__panel-head,
+    .financing__footnote {
+        padding: 0;
+    }
+    .financing__table {
+        table-layout: fixed;
+        border-radius: var(--round-lg);
+
+        thead {
+            position: static;
+            width: auto;
+            height: auto;
+            overflow: visible;
+            clip-path: none;
+            white-space: normal;
+        }
+
+        thead th {
+            padding: var(--space-sm) var(--space-lg);
+            border-bottom: 1px solid var(--color-border);
+            font-size: var(--fs-3xsm);
+            font-weight: 600;
+            line-height: 1.25;
+            color: var(--color-text-dark);
+        }
+
+        tbody th,
+        tbody td {
+            padding: var(--space-md) var(--space-lg);
+        }
+
+        // The row's padding is at its two ends only.
+        th:first-child {
+            padding-right: 0;
+        }
+
+        // The design's 110px columns, the last one with the row's end padding.
+        .financing__price,
+        .financing__monthly {
+            text-align: right;
+        }
+
+        .financing__price {
+            display: table-cell;
+            width: 110px;
+            padding-inline: 0;
+        }
+
+        .financing__monthly {
+            width: calc(110px + var(--space-lg));
+            padding-left: 0;
+        }
+
+        td.financing__price {
+            font-size: var(--fs-sm);
+            color: var(--color-text-dark);
+        }
+    }
+    .financing__job {
+        font-size: var(--fs-sm);
+    }
+    .financing__job-price {
+        display: none;
+    }
+    .financing__steps {
+        grid-area: steps;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 540px;
+        padding-block: var(--space-xsm);
+    }
+    .financing__step {
+        flex-direction: column;
+        gap: var(--space-xsm);
+    }
+    .financing__icon {
+        width: 44px;
+        height: 44px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+    .financing__action {
+        grid-area: action;
+        flex-direction: row;
+        gap: var(--space-md);
+    }
+    .financing__button {
+        width: auto;
+        padding-inline: var(--space-xl);
+    }
+    .financing__note {
+        text-align: left;
+    }
+}
+
+/*======== FAQ after Financing: light green ========*/
+// Light green when it follows Financing (white); without financing it follows Claim your offer (light green) and
+// stays white.
+.financing + .faq {
+    background-color: var(--color-background);
+
+    .faq__contact {
+        background-color: var(--color-white);
+    }
+
+    @include respond-to(desktop) {
+        .faq__contact {
+            background-color: transparent;
+        }
+    }
+}
