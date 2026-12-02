@@ -7,7 +7,7 @@ before drawing any page other than the homepage; [site-pages.md](site-pages.md) 
 
 Write down, for the page: who lands on it (search, an ad, the menu), what they need to know to choose us, and what
 they should do next (call, text, quote). Then pick the sections that answer that, in that order, and show Jafar the
-list before drawing. References guide the look only, never the sections (`DesignPreference.md`). Drop sections that
+list before drawing. References guide the look only, never the sections (`.claude/skills/design/`). Drop sections that
 are only nice to have.
 
 ## 2. Most inner pages share one frame
@@ -16,7 +16,7 @@ Pages that sell (services, towns, about, reviews, offers…): header → page he
 call to action → footer. No two neighbouring sections share a background colour.
 
 A page whose kind has its own look follows that look instead, without the hero, band or final call to action; only
-the brand stays the same (Jafar, 2026-12-01, `DesignPreference.md` § General rules). Ask what that kind of page
+the brand stays the same (Jafar, 2026-12-01, `.claude/skills/design/SKILL.md` § General rules). Ask what that kind of page
 looks like on good websites before drawing.
 
 **Example, the thank-you page** (Jafar, 2026-12-01: "should looks like a real thank you page", "people does not

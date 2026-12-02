@@ -9,7 +9,7 @@ approved.
 **What Jafar wants:** a high-converting plumbing website for contractors, reused for other trades, with every
 section a strong contractor site needs (blog, locations…). The hero follows design-reference/one.webp:
 a photo hero with the quote form card overlapping its lower-right edge (Jafar, 2026-11-29). References guide
-the look only; what the site says and how it converts is our own plan (DesignPreference.md).
+the look only; what the site says and how it converts is our own plan (`.claude/skills/design/`).
 
 **Who it is for:** homeowners with a plumbing problem, mostly on a phone and often stressed (a leak, no hot
 water), choosing whom to call, fast; and planners comparing firms for a bigger job (a new water heater). Also the contractors Jafar

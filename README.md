@@ -1,7 +1,7 @@
 # Website Starter Kit
 
 Astro starter for Jafar's local-business websites: the engineering of a finished site with no design in it.
-Agent rules: `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex).
+Agent rules: `CLAUDE.md`, and the skills it lists in `.claude/skills/`.
 
 ```sh
 npm install

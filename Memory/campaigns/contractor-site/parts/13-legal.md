@@ -1,7 +1,7 @@
 # 13 — Legal pages, then 404
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `site-pages.md`
-(§ Legal, Not found), `inner-pages.md` § 2, `DesignPreference.md` § General rules
+(§ Legal, Not found), `inner-pages.md` § 2, `.claude/skills/design/SKILL.md` § General rules
 **Stage:** Design done 2026-12-01 (Legal and 404 at 1440); kept as the build note for 13b
 **Code:** `main`
 **Done when:** Legal (one template for privacy, terms, accessibility) and 404 approved at 1440. No phone designs
