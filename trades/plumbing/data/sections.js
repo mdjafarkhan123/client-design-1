@@ -25,7 +25,9 @@ export const whyUs = {
     review: {
         ratingLabel: "Rated 5 out of 5",
         text: "Shoe covers on before he even stepped inside, and the bathroom was cleaner when he left.",
-        by: "Laura M. · Chatham · Google review",
+        by: "Laura M. · Chatham",
+        // The site the review is on: Google shows its G after the name; any other site is named in words.
+        source: "Google",
     },
     owner: {
         name: publicSite.owner,

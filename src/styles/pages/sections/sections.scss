@@ -66,7 +66,11 @@
     line-height: 1.5;
     color: var(--color-heading-dark);
 }
+// The name, then the review site's mark.
 .why__by {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
     font-size: var(--fs-fluid-12-13);
     line-height: 1.5;
 }
@@ -204,6 +208,11 @@
             "cta visual"
             ". visual";
         gap: 0 var(--space-fluid-xl);
+    }
+    // Two columns: the guarantees sit in tight one-line rows, as in the desktop design.
+    .why__item-title,
+    .why__item-text {
+        line-height: 1.2;
     }
     .why__head {
         grid-area: head;

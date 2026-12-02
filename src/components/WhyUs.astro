@@ -43,7 +43,17 @@ const photoName = copy.photo ?? "home/why";
                 <blockquote class="why__quote">
                     <p>“{whyUs.review.text}”</p>
                 </blockquote>
-                <figcaption class="why__by">{whyUs.review.by}</figcaption>
+                <figcaption class="why__by">
+                    {whyUs.review.by}
+                    {whyUs.review.source === "Google" ? (
+                        <>
+                            <Icon name="google-g" src="abovethefold" size={16} />
+                            <span class="visually-hidden">, {whyUs.review.source} review</span>
+                        </>
+                    ) : (
+                        whyUs.review.source && <span>· {whyUs.review.source}</span>
+                    )}
+                </figcaption>
             </figure>
             <div class="why__owner">
                 <Image class="why__avatar" src={photo("home/owner", "Why choose us")} alt="" widths={[88]} sizes="44px" />
