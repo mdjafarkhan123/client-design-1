@@ -15,21 +15,25 @@ in data has its page; Jafar approves each page (desktop first)
   line heights, letter spacing, icon sizes); both heroes follow the section structure (develop skill), checked
 - [x] 2026-12-02: the four questions answered and done: 16px phone fields, 1366 band rule, fluid tokens 390 to 1200,
   201 stepped sizes now fluid (`f192e83`, `4dda26f`); 10-digit phone check (`5f3eea5`)
-- [ ] Reviews, town pages and Our work (`518bbfa`) built and checked 2026-12-02, waiting for Jafar
-  ([Reviews note](13b-reviews.md), [town note](9-town-page.md), [Our work note](10-our-work.md))
-- [ ] Offers (`7d7223c`) built and checked 2026-12-02, waiting for Jafar ([note](11-offers.md))
-- [ ] Contact (`0963483`) built and checked 2026-12-02, waiting for Jafar ([note](11-contact.md))
+- [x] Reviews, town pages, Our work (`518bbfa`), Offers (`7d7223c`) and Contact (`0963483`) built, checked and
+  approved by Jafar 2026-12-02; their made-up facts are in [the launch note](14-launch.md)
 - [ ] Then thank-you, blog list and post, legal, 404 (rebuild the starter to `LtKvP`), form states
 
 ## Next
 
-Thank-you ([note](11-thank-you.md)). Show Jafar `/services/`, Reviews, town pages, Our work, Offers and Contact
-at desktop.
+Thank-you ([note](11-thank-you.md)). Show Jafar `/services/` at desktop.
 
 **`design.pen`:** unsaved in Pencil: 40 new fluid-token variables, review dates hidden, the All reviews intro
 without "dates". Ask Jafar to save, then commit it.
 
 ## Notes
+
+- Suggested to Jafar, not decided: drop Our work's Featured job if it repeats the grid; one shared before/after
+  component (homepage, Our work cards, Featured job; sliders now reuse `work__compare` and `setUpCompare`); a
+  `quoteHref` prop on PageHero so the Offers hero's quote button goes to its own form; the Google G in the phone
+  hero band (phone designs show it; built from 768).
+- Left as built, told Jafar: Leland Grove's map label covers the office pin (for 7b); phone Our work tiles 200px
+  (home) vs 224 (town, service designs).
 
 - Global `button` styles in `globals/base.scss` set `width: 100%` and `12px 20px` padding: a button without `.btn`
   needs `width: auto` and its own padding (found on Our work, 2026-12-02).
