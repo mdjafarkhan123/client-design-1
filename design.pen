@@ -4125,7 +4125,10 @@
                                 {
                                   "type": "text",
                                   "id": "XISEP",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 days ago",
                                   "fontFamily": "$font-body",
@@ -4391,7 +4394,10 @@
                                 {
                                   "type": "text",
                                   "id": "gcmhi",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 week ago",
                                   "fontFamily": "$font-body",
@@ -4657,7 +4663,10 @@
                                 {
                                   "type": "text",
                                   "id": "CJPDp",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 weeks ago",
                                   "fontFamily": "$font-body",
@@ -4923,7 +4932,10 @@
                                 {
                                   "type": "text",
                                   "id": "tQcjj",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -15929,7 +15941,10 @@
                             {
                               "type": "text",
                               "id": "drT2L",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "3 days ago",
                               "lineHeight": 1.2,
@@ -16187,7 +16202,10 @@
                             {
                               "type": "text",
                               "id": "WOyO0",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "1 week ago",
                               "lineHeight": 1.2,
@@ -30743,7 +30761,10 @@
                                 {
                                   "type": "text",
                                   "id": "jWlVG",
+                                  "x": 0,
+                                  "y": 0,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "3 days ago",
                                   "fontFamily": "$font-body",
@@ -30996,7 +31017,10 @@
                                 {
                                   "type": "text",
                                   "id": "dzemC",
+                                  "x": 0,
+                                  "y": 0,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "1 week ago",
                                   "fontFamily": "$font-body",
@@ -31249,7 +31273,10 @@
                                 {
                                   "type": "text",
                                   "id": "hAKmI",
+                                  "x": 0,
+                                  "y": 0,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "3 weeks ago",
                                   "fontFamily": "$font-body",
@@ -31502,7 +31529,10 @@
                                 {
                                   "type": "text",
                                   "id": "DB84c",
+                                  "x": 0,
+                                  "y": 0,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -42129,7 +42159,10 @@
                             {
                               "type": "text",
                               "id": "rjeOG",
+                              "x": 0,
+                              "y": 1,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "$color-text-dark",
                               "content": "3 days ago",
                               "lineHeight": 1.2,
@@ -42374,7 +42407,10 @@
                             {
                               "type": "text",
                               "id": "qcUjM",
+                              "x": 0,
+                              "y": 1,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "$color-text-dark",
                               "content": "1 week ago",
                               "lineHeight": 1.2,
@@ -47987,7 +48023,10 @@
                                 {
                                   "type": "text",
                                   "id": "TcBQE",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 days ago",
                                   "fontFamily": "$font-body",
@@ -48253,7 +48292,10 @@
                                 {
                                   "type": "text",
                                   "id": "L9vYzH",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 week ago",
                                   "fontFamily": "$font-body",
@@ -48519,7 +48561,10 @@
                                 {
                                   "type": "text",
                                   "id": "Ye7fN",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 weeks ago",
                                   "fontFamily": "$font-body",
@@ -48785,7 +48830,10 @@
                                 {
                                   "type": "text",
                                   "id": "jrKYP",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -58542,7 +58590,10 @@
                             {
                               "type": "text",
                               "id": "Xr4xD",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "3 days ago",
                               "lineHeight": 1.2,
@@ -58800,7 +58851,10 @@
                             {
                               "type": "text",
                               "id": "fIUn9",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "1 week ago",
                               "lineHeight": 1.2,
@@ -68184,7 +68238,10 @@
                                 {
                                   "type": "text",
                                   "id": "ytKPZ",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 days ago",
                                   "fontFamily": "$font-body",
@@ -68450,7 +68507,10 @@
                                 {
                                   "type": "text",
                                   "id": "j7e81C",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 week ago",
                                   "fontFamily": "$font-body",
@@ -68716,7 +68776,10 @@
                                 {
                                   "type": "text",
                                   "id": "n1wzOk",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 weeks ago",
                                   "fontFamily": "$font-body",
@@ -68982,7 +69045,10 @@
                                 {
                                   "type": "text",
                                   "id": "KLKyA",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -76001,7 +76067,10 @@
                             {
                               "type": "text",
                               "id": "IFChq",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "3 days ago",
                               "lineHeight": 1.2,
@@ -76259,7 +76328,10 @@
                             {
                               "type": "text",
                               "id": "tNe4o",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "1 week ago",
                               "lineHeight": 1.2,
@@ -81515,7 +81587,10 @@
                                 {
                                   "type": "text",
                                   "id": "K5NzR",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 days ago",
                                   "fontFamily": "$font-body",
@@ -81781,7 +81856,10 @@
                                 {
                                   "type": "text",
                                   "id": "ljD3N",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 week ago",
                                   "fontFamily": "$font-body",
@@ -82047,7 +82125,10 @@
                                 {
                                   "type": "text",
                                   "id": "pPqtZ",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "3 weeks ago",
                                   "fontFamily": "$font-body",
@@ -82313,7 +82394,10 @@
                                 {
                                   "type": "text",
                                   "id": "j9FysS",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Source",
+                                  "enabled": false,
                                   "fill": "$color-text-white",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -91774,7 +91858,10 @@
                             {
                               "type": "text",
                               "id": "CXCtg",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "3 days ago",
                               "lineHeight": 1.2,
@@ -92032,7 +92119,10 @@
                             {
                               "type": "text",
                               "id": "s1DQD",
+                              "x": 0,
+                              "y": 3,
                               "name": "Source",
+                              "enabled": false,
                               "fill": "#A9BDBD",
                               "content": "1 week ago",
                               "lineHeight": 1.2,
@@ -98530,7 +98620,7 @@
                   "fill": "$color-text-dark",
                   "textGrowth": "fixed-width",
                   "width": 420,
-                  "content": "Straight from Google, with the stars, dates and our replies as they appear there.",
+                  "content": "Straight from Google, with the stars and our replies as they appear there.",
                   "lineHeight": 1.6,
                   "fontFamily": "$font-body",
                   "fontSize": "$fs-base",
@@ -98642,7 +98732,10 @@
                                 {
                                   "type": "text",
                                   "id": "m77vVB",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "3 days ago",
                                   "fontFamily": "$font-body",
@@ -98895,7 +98988,10 @@
                                 {
                                   "type": "text",
                                   "id": "nHKGB",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "4 weeks ago",
                                   "fontFamily": "$font-body",
@@ -99184,7 +99280,10 @@
                                 {
                                   "type": "text",
                                   "id": "mvVDj",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -99447,7 +99546,10 @@
                                 {
                                   "type": "text",
                                   "id": "tY7Fw",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "1 week ago",
                                   "fontFamily": "$font-body",
@@ -99700,7 +99802,10 @@
                                 {
                                   "type": "text",
                                   "id": "Xd0fd",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -99953,7 +100058,10 @@
                                 {
                                   "type": "text",
                                   "id": "YssFP",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "2 months ago",
                                   "fontFamily": "$font-body",
@@ -100216,7 +100324,10 @@
                                 {
                                   "type": "text",
                                   "id": "Lx7Ah",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "3 weeks ago",
                                   "fontFamily": "$font-body",
@@ -100469,7 +100580,10 @@
                                 {
                                   "type": "text",
                                   "id": "WlQ1l",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "1 month ago",
                                   "fontFamily": "$font-body",
@@ -100722,7 +100836,10 @@
                                 {
                                   "type": "text",
                                   "id": "e5uX9",
+                                  "x": 0,
+                                  "y": 2,
                                   "name": "Date",
+                                  "enabled": false,
                                   "fill": "$color-text-dark",
                                   "content": "2 months ago",
                                   "fontFamily": "$font-body",
@@ -104638,7 +104755,7 @@
                   "fill": "$color-text-dark",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "Straight from Google, with the stars, dates and our replies as they appear there.",
+                  "content": "Straight from Google, with the stars and our replies as they appear there.",
                   "lineHeight": 1.55,
                   "fontFamily": "$font-body",
                   "fontSize": "$fs-sm",
@@ -104743,7 +104860,10 @@
                             {
                               "type": "text",
                               "id": "Vn8EB",
+                              "x": 0,
+                              "y": 0,
                               "name": "Date",
+                              "enabled": false,
                               "fill": "$color-text-dark",
                               "content": "3 days ago",
                               "lineHeight": 1.3,
@@ -105000,7 +105120,10 @@
                             {
                               "type": "text",
                               "id": "so26t",
+                              "x": 0,
+                              "y": 0,
                               "name": "Date",
+                              "enabled": false,
                               "fill": "$color-text-dark",
                               "content": "1 week ago",
                               "lineHeight": 1.3,
@@ -105257,7 +105380,10 @@
                             {
                               "type": "text",
                               "id": "K5mpwg",
+                              "x": 0,
+                              "y": 0,
                               "name": "Date",
+                              "enabled": false,
                               "fill": "$color-text-dark",
                               "content": "3 weeks ago",
                               "lineHeight": 1.3,
@@ -105514,7 +105640,10 @@
                             {
                               "type": "text",
                               "id": "arc5I",
+                              "x": 0,
+                              "y": 0,
                               "name": "Date",
+                              "enabled": false,
                               "fill": "$color-text-dark",
                               "content": "4 weeks ago",
                               "lineHeight": 1.3,
@@ -105808,7 +105937,10 @@
                             {
                               "type": "text",
                               "id": "rib7k",
+                              "x": 0,
+                              "y": 0,
                               "name": "Date",
+                              "enabled": false,
                               "fill": "$color-text-dark",
                               "content": "1 month ago",
                               "lineHeight": 1.3,
@@ -150238,7 +150370,7 @@
                               "height": 22,
                               "icon": "siren",
                               "library": "lucide",
-                              "fill": "#FB923C"
+                              "fill": "$color-accent-light"
                             }
                           ]
                         },
@@ -155986,7 +156118,7 @@
                                   "height": 22,
                                   "icon": "siren",
                                   "library": "lucide",
-                                  "fill": "#FB923C"
+                                  "fill": "$color-accent-light"
                                 }
                               ]
                             },
@@ -171241,6 +171373,724 @@
           }
         }
       ]
+    },
+    "fs-fluid-12-13": {
+      "type": "number",
+      "value": [
+        {
+          "value": 13,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 12,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-12-14": {
+      "type": "number",
+      "value": [
+        {
+          "value": 14,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 12,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-13-14": {
+      "type": "number",
+      "value": [
+        {
+          "value": 14,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 13,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-13-15": {
+      "type": "number",
+      "value": [
+        {
+          "value": 15,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 13,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-14-15": {
+      "type": "number",
+      "value": [
+        {
+          "value": 15,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 14,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-14-16": {
+      "type": "number",
+      "value": [
+        {
+          "value": 16,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 14,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-15-16": {
+      "type": "number",
+      "value": [
+        {
+          "value": 16,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 15,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-15-18": {
+      "type": "number",
+      "value": [
+        {
+          "value": 18,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 15,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-15-20": {
+      "type": "number",
+      "value": [
+        {
+          "value": 20,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 15,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-15-24": {
+      "type": "number",
+      "value": [
+        {
+          "value": 24,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 15,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-16-18": {
+      "type": "number",
+      "value": [
+        {
+          "value": 18,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 16,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-16-20": {
+      "type": "number",
+      "value": [
+        {
+          "value": 20,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 16,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-18-20": {
+      "type": "number",
+      "value": [
+        {
+          "value": 20,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 18,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-18-24": {
+      "type": "number",
+      "value": [
+        {
+          "value": 24,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 18,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-20-24": {
+      "type": "number",
+      "value": [
+        {
+          "value": 24,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 20,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-24-40": {
+      "type": "number",
+      "value": [
+        {
+          "value": 40,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 24,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-36-40": {
+      "type": "number",
+      "value": [
+        {
+          "value": 40,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 36,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-1-2": {
+      "type": "number",
+      "value": [
+        {
+          "value": 2,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 1,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-2-3": {
+      "type": "number",
+      "value": [
+        {
+          "value": 3,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 2,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-2-8": {
+      "type": "number",
+      "value": [
+        {
+          "value": 8,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 2,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-3-8": {
+      "type": "number",
+      "value": [
+        {
+          "value": 8,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 3,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-4-8": {
+      "type": "number",
+      "value": [
+        {
+          "value": 8,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 4,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-4-12": {
+      "type": "number",
+      "value": [
+        {
+          "value": 12,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 4,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-4-16": {
+      "type": "number",
+      "value": [
+        {
+          "value": 16,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 4,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-4-20": {
+      "type": "number",
+      "value": [
+        {
+          "value": 20,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 4,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-6-8": {
+      "type": "number",
+      "value": [
+        {
+          "value": 8,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 6,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-8-10": {
+      "type": "number",
+      "value": [
+        {
+          "value": 10,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 8,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-8-12": {
+      "type": "number",
+      "value": [
+        {
+          "value": 12,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 8,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-8-16": {
+      "type": "number",
+      "value": [
+        {
+          "value": 16,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 8,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-12-16": {
+      "type": "number",
+      "value": [
+        {
+          "value": 16,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 12,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-12-24": {
+      "type": "number",
+      "value": [
+        {
+          "value": 24,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 12,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-12-32": {
+      "type": "number",
+      "value": [
+        {
+          "value": 32,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 12,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-16-20": {
+      "type": "number",
+      "value": [
+        {
+          "value": 20,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 16,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-16-24": {
+      "type": "number",
+      "value": [
+        {
+          "value": 24,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 16,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-16-32": {
+      "type": "number",
+      "value": [
+        {
+          "value": 32,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 16,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-20-24": {
+      "type": "number",
+      "value": [
+        {
+          "value": 24,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 20,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-20-32": {
+      "type": "number",
+      "value": [
+        {
+          "value": 32,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 20,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-24-32": {
+      "type": "number",
+      "value": [
+        {
+          "value": 32,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 24,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-32-40": {
+      "type": "number",
+      "value": [
+        {
+          "value": 40,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 32,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-36-40": {
+      "type": "number",
+      "value": [
+        {
+          "value": 40,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 36,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-32-36": {
+      "type": "number",
+      "value": [
+        {
+          "value": 36,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 32,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-56-112": {
+      "type": "number",
+      "value": [
+        {
+          "value": 112,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 56,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "color-accent-light": {
+      "type": "color",
+      "value": "#FB923C"
     }
   },
   "fileToken": "4b01f7ba-fddf-46a6-acea-79cba1022c68"
