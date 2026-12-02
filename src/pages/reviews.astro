@@ -2,7 +2,7 @@
 // Reviews: the proof in one place, so a visitor who doubts us can check every score at its source and then call.
 // Sections (agreed 2026-12-01): page hero, Rating summary, All reviews, Why choose us (white here), final call to
 // action. Design: design.pen "Reviews — desktop 1440 · v1" and "Reviews — mobile 390 · v1". No filters, no star
-// split and no "new this month" fact: none can be kept current (Jafar, 2026-12-01).
+// split, no "new this month" fact and no review dates: none can be kept current.
 // First-screen styles: pages/inner/critical.css (hero) and pages/reviews/critical.css (the start of the summary);
 // the rest is in reviews.scss.
 import Layout from "../layout/Layout.astro";
@@ -30,7 +30,6 @@ const wallColumns = [0, 1, 2].map((column) =>
     newest.map((review, index) => ({ review, index })).filter(({ index }) => index % 3 === column),
 );
 const wallLimit = { phone: 5, wide: 9 };
-const reviewDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 // A platform's mark: its logo from the sprite when it has one, else its first letter.
 const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, "-");
 ---
@@ -196,7 +195,6 @@ const sourceSlug = (source: string) => source.toLowerCase().replace(/[^a-z]+/g, 
                                                     ))}
                                                 </span>
                                                 <p class="wall__meta">
-                                                    <time datetime={review.date}>{reviewDate.format(new Date(review.date))}</time>
                                                     {review.source === "Google" ? (
                                                         <>
                                                             <Icon name="google-g" src="abovethefold" size={18} className="wall__source" />

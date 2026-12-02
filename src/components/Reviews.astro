@@ -29,7 +29,6 @@ const light = variant === "light";
 // "Read them all" goes to the business's page on the review site, or to the site's reviews page.
 const { rating } = publicSite;
 const allReviewsUrl = rating.url || "/reviews/";
-const reviewMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 ---
 
 <section id="reviews" class:list={["reviews", { "reviews--light": light }]} aria-labelledby="reviews-heading">
@@ -80,9 +79,8 @@ const reviewMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "nu
                                             />
                                         ))}
                                     </span>
-                                    <!-- The month, then the site's mark (Google's G; other sites by name), as on the reviews page. -->
+                                    <!-- No date (reviews show none); the site's mark (Google's G; other sites by name), as on the reviews page. -->
                                     <p class="reviews__source">
-                                        <time datetime={review.date}>{reviewMonth.format(new Date(review.date))}</time>
                                         {review.source === "Google" ? (
                                             <>
                                                 <Icon name="google-g" src="abovethefold" size={18} className="reviews__source-icon" />
