@@ -192,7 +192,7 @@ hr {
 /* Website specific style
 ========================================================================== */
 .fs-24 {
-    font-size: 2.4rem;
+    font-size: var(--fs-xl);
 }
 
 
@@ -256,8 +256,8 @@ hr {
 }
 // On a dark section (Reviews): a faint white pill with light teal text.
 .eyebrow--dark {
-    background-color: rgb(255 255 255 / 8%);
-    color: #bdefe4;
+    background-color: color-mix(in srgb, var(--color-white) 8%, transparent);
+    color: var(--color-tertiary-pale);
 
     &::before {
         background-color: var(--color-tertiary-light);

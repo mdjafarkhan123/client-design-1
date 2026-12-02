@@ -101,14 +101,14 @@
 }
 .ratings__score {
     font-family: var(--font-heading);
-    font-size: 3.8rem;
+    font-size: var(--fs-fluid-lg);
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.1;
     color: var(--color-heading-dark);
 
     @include respond-to(laptop) {
-        font-size: 9rem;
+        font-size: var(--fs-fluid-xl);
         line-height: 1.2;
     }
 }
@@ -124,7 +124,7 @@
 .ratings__stars,
 .ratings__site-stars {
     display: inline-flex;
-    gap: 2px;
+    gap: var(--space-5xsm);
     color: var(--color-star);
 }
 .ratings__stars .icon {
@@ -172,7 +172,7 @@
         "logo name number stars link"
         "logo note note note link";
     align-items: center;
-    gap: 2px var(--space-xsm);
+    gap: var(--space-5xsm) var(--space-xsm);
     padding: var(--space-sm) var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: var(--round-lg);
@@ -328,7 +328,7 @@
     }
 }
 .ratings__ask-note {
-    margin-top: 4px;
+    margin-top: var(--space-3xsm);
     font-size: var(--fs-sm);
     line-height: 1.5;
 }
@@ -452,7 +452,7 @@
 }
 .wall__stars {
     display: inline-flex;
-    gap: 1px;
+    gap: var(--space-6xsm);
     color: var(--color-star);
 
     .icon {
@@ -461,7 +461,7 @@
     }
 
     @include respond-to(tablet) {
-        gap: 2px;
+        gap: var(--space-5xsm);
 
         .icon {
             width: 16px;
@@ -522,7 +522,7 @@
     }
 }
 .wall__reply-by {
-    margin-bottom: 4px;
+    margin-bottom: var(--space-3xsm);
     font-weight: 600;
     color: var(--color-heading-dark);
 }
@@ -561,10 +561,10 @@
 .wall__person {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: var(--space-6xsm);
 
     @include respond-to(tablet) {
-        gap: 2px;
+        gap: var(--space-5xsm);
     }
 }
 .wall__name {
@@ -641,7 +641,7 @@
 .wall__more-link {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-3xsm);
     font-weight: 600;
     color: var(--color-primary);
     text-decoration: none;

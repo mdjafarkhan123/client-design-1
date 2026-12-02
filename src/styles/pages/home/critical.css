@@ -88,7 +88,7 @@
     max-width: 58rem;
     font-size: var(--fs-base);
     line-height: 1.55;
-    color: #e3ecec;
+    color: var(--color-text-light);
 }
 .hero__actions {
     display: flex;

@@ -71,7 +71,7 @@
 
     @include respond-to(laptop) {
         grid-template-columns: 1fr auto;
-        gap: 48px 0;
+        gap: var(--space-4xl) 0;
     }
 }
 .catalog__head {
@@ -194,7 +194,7 @@
     color: var(--color-white);
 
     @include respond-to(laptop) {
-        font-size: 4rem;
+        font-size: var(--fs-3xl);
         letter-spacing: -0.02em;
         line-height: 1.1;
     }
@@ -202,7 +202,7 @@
 .catalog__emergency-text {
     font-size: var(--fs-xsm);
     line-height: 1.57;
-    color: #d3dedf;
+    color: var(--color-text-soft);
 
     @include respond-to(laptop) {
         font-size: var(--fs-sm);
@@ -216,7 +216,7 @@
     width: 100%;
 
     .catalog__job {
-        color: #d3dedf;
+        color: var(--color-text-soft);
     }
     .catalog__tick {
         color: var(--color-tertiary-light);
@@ -256,7 +256,7 @@
     color: var(--color-white);
 
     &:hover {
-        background-color: #a3370a;
+        background-color: var(--color-accent-hover);
     }
 }
 .catalog__more {
@@ -406,7 +406,7 @@
 
     @include respond-to(tablet) {
         order: 1;
-        gap: 2px;
+        gap: var(--space-5xsm);
         margin-inline: var(--space-lg);
         padding-top: var(--space-md);
         border-top: 1px solid var(--color-border);
@@ -546,7 +546,7 @@
 // The photo with the sample text card overlapping its lower edge.
 .text-photo__media {
     position: relative;
-    padding-bottom: 110px;
+    padding-bottom: var(--space-8xl);
 
     @include respond-to(laptop) {
         grid-area: media;
@@ -582,7 +582,7 @@
     padding: var(--space-sm);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
-    box-shadow: 0 12px 32px rgb(12 31 36 / 15%);
+    box-shadow: var(--shadow-sm);
 
     @include respond-to(tablet) {
         top: auto;
@@ -640,7 +640,7 @@
 }
 .text-photo__time {
     font-size: var(--fs-3xsm);
-    color: #8a9a9e;
+    color: var(--color-text-muted);
 }
 .text-photo__bubble {
     margin: 0;

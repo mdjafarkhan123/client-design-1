@@ -61,7 +61,7 @@
 .about__signature {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-5xsm);
 }
 .about__name {
     font-family: var(--font-accent);
@@ -84,7 +84,7 @@
 .about__stat {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-5xsm);
 }
 .about__value {
     font-family: var(--font-heading);

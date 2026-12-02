@@ -8,7 +8,7 @@
     padding: var(--space-md);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
-    box-shadow: 0 24px 60px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    box-shadow: var(--shadow-xl);
     /* Clears the sticky header when a "Free quote" link scrolls to it. */
     scroll-margin-top: 88px;
 }
@@ -25,11 +25,11 @@
     min-height: 26px;
     padding: 0 var(--space-xsm);
     border-radius: var(--round-pill);
-    background-color: #e3f6ec;
+    background-color: var(--color-success-light);
     font-size: var(--fs-3xsm);
     font-weight: 600;
     line-height: 1.25;
-    color: #17784a;
+    color: var(--color-success-dark);
 }
 .quote-form__live,
 .quote-form__urgent {
@@ -96,7 +96,7 @@
     transition: border-color var(--transition);
 }
 .quote-form__input::placeholder {
-    color: #7d8e92;
+    color: var(--color-placeholder);
     opacity: 1;
 }
 .quote-form__input:hover,
@@ -104,26 +104,26 @@
     border-color: var(--color-primary);
 }
 .quote-form__control .quote-form__input {
-    padding-left: 45px;
+    padding-left: calc(var(--space-3xl) + var(--space-3xsm));
 }
 .quote-form__input--select {
-    padding-right: 45px;
+    padding-right: calc(var(--space-3xl) + var(--space-3xsm));
     cursor: pointer;
 }
 .quote-form__input--select:invalid {
-    color: #7d8e92;
+    color: var(--color-placeholder);
 }
 .quote-form__icon,
 .quote-form__trail {
     position: absolute;
     left: var(--space-sm);
-    color: #8a9a9e;
+    color: var(--color-text-muted);
     pointer-events: none;
 }
 .quote-form__trail {
     left: auto;
     right: var(--space-sm);
-    color: #7d8e92;
+    color: var(--color-placeholder);
 }
 .quote-form__segments {
     display: flex;
@@ -211,7 +211,7 @@
     color: var(--color-text-dark);
 }
 .quote-form__privacy .icon {
-    color: #7d8e92;
+    color: var(--color-placeholder);
 }
 @media (min-width: 1200px) {
     .quote-form {
@@ -308,7 +308,7 @@
         font-size: var(--fs-xsm);
     }
     .quote-form--row .quote-form__control .quote-form__input {
-        padding-left: 40px;
+        padding-left: var(--space-3xl);
     }
     .quote-form--row .quote-form__submit {
         min-height: 48px;

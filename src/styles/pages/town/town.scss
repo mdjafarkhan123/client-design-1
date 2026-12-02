@@ -59,7 +59,7 @@
 .local__rating-text {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: var(--space-6xsm);
 }
 .local__score {
     font-size: var(--fs-2xsm);
@@ -75,7 +75,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-3xsm);
-    margin: -64px var(--space-sm) 0;
+    margin: calc(-1 * var(--space-5xl)) var(--space-sm) 0;
     padding: var(--space-md);
     border-radius: var(--round-lg);
     background-color: var(--color-white);
@@ -168,7 +168,7 @@
         padding: var(--space-sm) var(--space-md);
     }
     .local__rating-text {
-        gap: 2px;
+        gap: var(--space-5xsm);
     }
     .local__score {
         font-size: var(--fs-sm);

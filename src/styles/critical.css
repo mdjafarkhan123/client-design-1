@@ -67,6 +67,20 @@
     --color-bbb: #005a78;
     --color-yelp: #d32323;
     --color-angi: #ff6153;
+    --color-accent-hover: #a3370a;
+    --color-success-light: #e3f6ec;
+    --color-success-dark: #17784a;
+    --color-dark-light: #132c32;
+    --color-footer: #08171b;
+    --color-footer-text: #a9bdbd;
+    --color-footer-muted: #8fa3a6;
+    --color-text-light: #e3ecec;
+    --color-text-soft: #d3dedf;
+    --color-text-muted: #8a9a9e;
+    --color-placeholder: #7d8e92;
+    --color-tint-text: #d2efe9;
+    --color-tertiary-pale: #bdefe4;
+    --color-tertiary-soft: #7fe3cf;
     --font-heading: Heading, Body Fallback, system-ui, sans-serif;
     --font-body:
         Body, Body Fallback, system-ui, -apple-system, Helvetica, Arial,
@@ -80,6 +94,8 @@
     --fs-md: 1.8rem;
     --fs-lg: 2rem;
     --fs-xl: 2.4rem;
+    --fs-2xl: 3.6rem;
+    --fs-3xl: 4rem;
     --fs-fluid-md: clamp(2.6rem, 2.08rem + 1.333vw, 4rem);
     --fs-fluid-ml: clamp(3.4rem, 2.583rem + 2.095vw, 5.6rem);
     --fs-fluid-lg: clamp(3.8rem, 2.834rem + 2.476vw, 6.4rem);
@@ -88,6 +104,10 @@
     --fs-accent-ml: clamp(3.8rem, 2.834rem + 2.476vw, 6.4rem);
     --fs-accent-lg: clamp(4.2rem, 3.086rem + 2.857vw, 7.2rem);
     --fs-accent-xl: clamp(4.8rem, 2.869rem + 4.952vw, 10rem);
+    /* Off-scale steps are sums of these, e.g. 6px = calc(var(--space-3xsm) + var(--space-5xsm)). */
+    --space-6xsm: 1px;
+    --space-5xsm: 2px;
+    --space-4xsm: 3px;
     --space-3xsm: 4px;
     --space-2xsm: 8px;
     --space-xsm: 12px;
@@ -97,12 +117,18 @@
     --space-xl: 32px;
     --space-2xl: 36px;
     --space-3xl: 40px;
+    --space-4xl: 48px;
+    --space-5xl: 64px;
+    --space-6xl: 72px;
+    --space-7xl: 88px;
+    --space-8xl: 110px;
     --space-fluid-xsm: clamp(1.2rem, 0.903rem + 0.762vw, 2rem);
     --space-fluid-sm: clamp(1.6rem, 1.08rem + 1.333vw, 3rem);
     --space-fluid-md: clamp(2.4rem, 1.806rem + 1.524vw, 4rem);
     --space-fluid-lg: clamp(3.2rem, 2.606rem + 1.524vw, 4.8rem);
     --space-fluid-xl: clamp(3.6rem, 2.263rem + 3.429vw, 7.2rem);
     --space-fluid-2xl: clamp(7.2rem, 5.417rem + 4.571vw, 12rem);
+    --space-fluid-3xl: clamp(4.8rem, 6.7vw, 9.6rem);
     --gutter: clamp(1.6rem, -1.52rem + 8vw, 10rem);
     --round-sm: 8px;
     --round-md: 12px;
@@ -115,6 +141,12 @@
     /* Shadows of white cards over photos: large (a person's card), medium (a rating chip). */
     --shadow-lg: 0 20px 50px color-mix(in srgb, var(--color-dark) 18%, transparent);
     --shadow-md: 0 16px 40px color-mix(in srgb, var(--color-dark) 15%, transparent);
+    /* Floating panels (menu, quote form), small cards, map pins and chips, the phone call bar (shadow upward). */
+    --shadow-xl: 0 24px 60px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    --shadow-sm: 0 12px 32px color-mix(in srgb, var(--color-dark) 12%, transparent);
+    --shadow-xs: 0 6px 16px color-mix(in srgb, var(--color-dark) 20%, transparent);
+    --shadow-2xs: 0 4px 14px color-mix(in srgb, var(--color-dark) 13%, transparent);
+    --shadow-up: 0 -6px 20px color-mix(in srgb, var(--color-dark) 12%, transparent);
 }
 section,
 footer {
@@ -154,11 +186,11 @@ html {
 ::-webkit-scrollbar-track {
     position: absolute;
     background-color: var(--color-primary);
-    border-radius: 50px;
+    border-radius: var(--round-pill);
 }
 ::-webkit-scrollbar-thumb {
     background: var(--color-accent);
-    border-radius: 100px;
+    border-radius: var(--round-pill);
     height: 120px;
 }
 blockquote,
@@ -333,7 +365,7 @@ h4 {
 .brand__name {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-5xsm);
     font-family: var(--font-heading);
     font-size: var(--fs-xl);
     font-weight: 700;
@@ -553,7 +585,7 @@ h2 .marked-text {
 .header__phone-text {
     display: none;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-5xsm);
 }
 .header__phone-caption {
     font-size: var(--fs-3xsm);
@@ -572,7 +604,7 @@ h2 .marked-text {
 /*======== Phone sticky bar ========*/
 /* Below 1200px. stickybar.js adds is-hidden while the hero call button or a quote form is on screen. */
 body {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    padding-bottom: calc((var(--space-6xl) + var(--space-3xsm)) + env(safe-area-inset-bottom));
 }
 .sticky-bar {
     position: fixed;
@@ -583,7 +615,7 @@ body {
     padding: var(--space-xsm) var(--space-xsm) calc(var(--space-sm) + env(safe-area-inset-bottom));
     border-top: 1px solid color-mix(in srgb, var(--color-dark) 10%, transparent);
     background-color: var(--color-white);
-    box-shadow: 0 -6px 20px color-mix(in srgb, var(--color-dark) 12%, transparent);
+    box-shadow: var(--shadow-up);
     transition:
         transform var(--transition),
         visibility var(--transition);

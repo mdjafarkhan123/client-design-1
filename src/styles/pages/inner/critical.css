@@ -20,7 +20,7 @@
 .crumbs__link {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: calc(var(--space-3xsm) + var(--space-5xsm));
     color: inherit;
     text-decoration: none;
 }
@@ -36,7 +36,7 @@
     color: var(--color-heading-dark);
 }
 .crumbs--light .crumbs__list {
-    color: rgb(255 255 255 / 0.7);
+    color: color-mix(in srgb, var(--color-white) 70%, transparent);
 }
 .crumbs--light .crumbs__link:hover,
 .crumbs--light .crumbs__current {
@@ -77,12 +77,12 @@
     z-index: 1;
     align-items: center;
     gap: var(--space-md);
-    padding-block: 36px;
+    padding-block: var(--space-2xl);
     padding-inline: max(var(--gutter), var(--space-md));
     text-align: center;
 }
 .page-hero .crumbs {
-    padding: 6px var(--space-xsm);
+    padding: calc(var(--space-3xsm) + var(--space-5xsm)) var(--space-xsm);
     border: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
     border-radius: var(--round-pill);
     background-color: color-mix(in srgb, var(--color-white) 8%, transparent);
@@ -108,7 +108,7 @@
     max-width: 64rem;
     font-size: var(--fs-base);
     line-height: 1.55;
-    color: #e3ecec;
+    color: var(--color-text-light);
 }
 .page-hero__actions {
     display: flex;
@@ -134,13 +134,13 @@
 .page-hero__fact {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: calc(var(--space-3xsm) + var(--space-5xsm));
     min-width: 0;
 }
 .page-hero__value {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-3xsm);
     font-family: var(--font-heading);
     font-size: var(--fs-md);
     font-weight: 600;
@@ -176,7 +176,7 @@
         padding-block: var(--space-3xl);
     }
     .page-hero .crumbs {
-        padding-inline: 14px;
+        padding-inline: calc(var(--space-xsm) + var(--space-5xsm));
     }
     .page-hero .crumbs__list {
         font-size: var(--fs-2xsm);
@@ -232,14 +232,14 @@
 /* Phones: the hero's Call button, the band, then the full form on white, ending with the section padding.
    From 992px: a taller banner holding the one-row form in place of the buttons, the band under it. */
 .page-hero__form {
-    padding-block: 20px 72px;
+    padding-block: var(--space-md) var(--space-6xl);
     background-color: var(--color-white);
 }
 .page-hero__form .quote-form {
-    gap: 20px;
-    padding: 20px;
+    gap: var(--space-md);
+    padding: var(--space-md);
     border: 1px solid var(--color-border);
-    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-dark) 10%, transparent);
+    box-shadow: var(--shadow-sm);
 }
 @media (min-width: 992px) {
     .page-hero--form {
@@ -252,7 +252,7 @@
         align-items: flex-start;
     }
     .page-hero--form .page-hero__wrapper {
-        padding-block: 88px 0;
+        padding-block: var(--space-7xl) 0;
     }
     .page-hero--form .page-hero__actions {
         display: none;
@@ -266,14 +266,14 @@
         z-index: 2;
         grid-area: 1 / 1;
         align-self: end;
-        padding-block: 0 88px;
+        padding-block: 0 var(--space-7xl);
         background-color: transparent;
     }
     .page-hero__form .quote-form {
-        gap: 20px 12px;
-        padding: 24px 28px;
+        gap: var(--space-md) var(--space-xsm);
+        padding: var(--space-lg) calc(var(--space-lg) + var(--space-3xsm));
         border: 0;
-        box-shadow: 0 16px 40px color-mix(in srgb, var(--color-dark) 20%, transparent);
+        box-shadow: var(--shadow-md);
     }
 }
 /* From 1440px each band label stays on one line; the outer facts lose their outer padding, as in the design. */

@@ -54,7 +54,7 @@
         grid-template-areas:
             "visual head"
             "visual letter";
-        column-gap: clamp(4.8rem, 6.7vw, 9.6rem);
+        column-gap: var(--space-fluid-3xl);
         row-gap: var(--space-xl);
         align-content: center;
     }
