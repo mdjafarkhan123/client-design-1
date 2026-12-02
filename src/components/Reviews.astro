@@ -34,95 +34,98 @@ const reviewMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "nu
 
 <section id="reviews" class:list={["reviews", { "reviews--light": light }]} aria-labelledby="reviews-heading">
     <div class="reviews__wrapper container">
-        <div class="reviews__head">
-            <p class:list={["eyebrow", { "eyebrow--dark": !light }]}>{reviewsSection.label}</p>
-            <h2 id="reviews-heading" class="reviews__title">
-                {reviewsSection.title} <span class="marked-text marked-text--line">{reviewsSection.accent}</span>
-            </h2>
-        </div>
-        <div class="reviews__score">
-            <p class="reviews__value" aria-hidden="true">{rating.value}</p>
-            <div class="reviews__summary">
-                <span class="reviews__stars" role="img" aria-label={reviewsSection.ratingLabel(rating.value)}>
-                    {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={20} />)}
-                </span>
-                <p class="reviews__count">{reviewsSection.count}</p>
-                <a
-                    class="reviews__all"
-                    href={allReviewsUrl}
-                    target={rating.url ? "_blank" : undefined}
-                    rel={rating.url ? "noopener" : undefined}
-                >
-                    {reviewsSection.allLink}
-                    <Icon name="arrow-up-right" src="abovethefold" size={16} />
-                </a>
+        <div class="reviews__intro">
+            <div class="reviews__head">
+                <p class:list={["eyebrow", { "eyebrow--dark": !light }]}>{reviewsSection.label}</p>
+                <h2 id="reviews-heading" class="reviews__title">
+                    {reviewsSection.title} <span class="marked-text marked-text--line">{reviewsSection.accent}</span>
+                </h2>
+            </div>
+            <div class="reviews__score">
+                <p class="reviews__value" aria-hidden="true">{rating.value}</p>
+                <div class="reviews__summary">
+                    <span class="reviews__stars" role="img" aria-label={reviewsSection.ratingLabel(rating.value)}>
+                        {Array.from({ length: 5 }, () => <Icon name="star-filled" src="abovethefold" size={20} />)}
+                    </span>
+                    <p class="reviews__count">{reviewsSection.count}</p>
+                    <a
+                        class="reviews__all"
+                        href={allReviewsUrl}
+                        target={rating.url ? "_blank" : undefined}
+                        rel={rating.url ? "noopener" : undefined}
+                    >
+                        {reviewsSection.allLink}
+                        <Icon name="arrow-up-right" src="abovethefold" size={16} />
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- The cards scroll sideways without JavaScript; reviews.js adds the arrows and dots. -->
-    <div class="reviews__slider" role="region" aria-label={reviewsSection.listLabel} tabindex="0">
-        <ul class="reviews__list">
-            {
-                reviews.map((review) => (
-                    <li class="reviews__card">
-                        <figure class="reviews__figure">
-                            <div class="reviews__top">
-                                <span class="reviews__card-stars" role="img" aria-label={reviewsSection.ratingLabel(review.rating)}>
-                                    {Array.from({ length: 5 }, (_, index) => (
-                                        <Icon
-                                            name="star-filled"
-                                            src="abovethefold"
-                                            size={16}
-                                            className={index < review.rating ? undefined : "reviews__star-off"}
-                                        />
-                                    ))}
-                                </span>
-                                <!-- The month, then the site's mark (Google's G; other sites by name), as on the reviews page. -->
-                                <p class="reviews__source">
-                                    <time datetime={review.date}>{reviewMonth.format(new Date(review.date))}</time>
-                                    {review.source === "Google" ? (
-                                        <>
-                                            <Icon name="google-g" src="abovethefold" size={18} className="reviews__source-icon" />
-                                            <span class="visually-hidden">{review.source}</span>
-                                        </>
-                                    ) : (
-                                        <span class="reviews__source-name">{review.source}</span>
-                                    )}
-                                </p>
-                            </div>
-                            <blockquote class="reviews__quote">
-                                <p>“{review.text}”</p>
-                            </blockquote>
-                            <figcaption class="reviews__who">
-                                <span class="reviews__avatar" aria-hidden="true">
-                                    {review.name.charAt(0)}
-                                </span>
-                                <span class="reviews__person">
-                                    <span class="reviews__name">
-                                        {review.name} · {review.town}
+        <!-- The cards scroll sideways without JavaScript; reviews.js adds the arrows and dots. The row breaks out of
+             the container to the section's full width. -->
+        <div class="reviews__slider" role="region" aria-label={reviewsSection.listLabel} tabindex="0">
+            <ul class="reviews__list">
+                {
+                    reviews.map((review) => (
+                        <li class="reviews__card">
+                            <figure class="reviews__figure">
+                                <div class="reviews__top">
+                                    <span class="reviews__card-stars" role="img" aria-label={reviewsSection.ratingLabel(review.rating)}>
+                                        {Array.from({ length: 5 }, (_, index) => (
+                                            <Icon
+                                                name="star-filled"
+                                                src="abovethefold"
+                                                size={16}
+                                                className={index < review.rating ? undefined : "reviews__star-off"}
+                                            />
+                                        ))}
                                     </span>
-                                    <span class="reviews__service">{review.service}</span>
-                                </span>
-                            </figcaption>
-                        </figure>
-                    </li>
-                ))
-            }
-        </ul>
-    </div>
-
-    <div class="reviews__nav container" hidden>
-        <div class="reviews__arrows">
-            <button class="reviews__arrow reviews__arrow--prev" type="button" aria-label={reviewsSection.previous}>
-                <Icon name="arrow-left" size={18} />
-            </button>
-            <button class="reviews__arrow reviews__arrow--next" type="button" aria-label={reviewsSection.next}>
-                <Icon name="arrow-right" src="abovethefold" size={18} />
-            </button>
+                                    <!-- The month, then the site's mark (Google's G; other sites by name), as on the reviews page. -->
+                                    <p class="reviews__source">
+                                        <time datetime={review.date}>{reviewMonth.format(new Date(review.date))}</time>
+                                        {review.source === "Google" ? (
+                                            <>
+                                                <Icon name="google-g" src="abovethefold" size={18} className="reviews__source-icon" />
+                                                <span class="visually-hidden">{review.source}</span>
+                                            </>
+                                        ) : (
+                                            <span class="reviews__source-name">{review.source}</span>
+                                        )}
+                                    </p>
+                                </div>
+                                <blockquote class="reviews__quote">
+                                    <p>“{review.text}”</p>
+                                </blockquote>
+                                <figcaption class="reviews__who">
+                                    <span class="reviews__avatar" aria-hidden="true">
+                                        {review.name.charAt(0)}
+                                    </span>
+                                    <span class="reviews__person">
+                                        <span class="reviews__name">
+                                            {review.name} · {review.town}
+                                        </span>
+                                        <span class="reviews__service">{review.service}</span>
+                                    </span>
+                                </figcaption>
+                            </figure>
+                        </li>
+                    ))
+                }
+            </ul>
         </div>
-        <div class="reviews__dots" aria-hidden="true">
-            {reviews.map(() => <span class="reviews__dot" />)}
+
+        <div class="reviews__nav" hidden>
+            <div class="reviews__arrows">
+                <button class="reviews__arrow reviews__arrow--prev" type="button" aria-label={reviewsSection.previous}>
+                    <Icon name="arrow-left" size={18} />
+                </button>
+                <button class="reviews__arrow reviews__arrow--next" type="button" aria-label={reviewsSection.next}>
+                    <Icon name="arrow-right" src="abovethefold" size={18} />
+                </button>
+            </div>
+            <div class="reviews__dots" aria-hidden="true">
+                {reviews.map(() => <span class="reviews__dot" />)}
+            </div>
         </div>
     </div>
 </section>

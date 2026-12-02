@@ -256,13 +256,17 @@
 // Phones: label and heading, the overall rating, the review cards in a swipe row, dots under them.
 // From 768px: wider cards with arrow buttons in place of the dots. From 1200px: the rating sits right of the
 // heading. The card row starts at the content's left edge and runs off the right edge of the screen.
+// A size container, so the slider can measure the section's full width (100cqw) from inside the wrapper.
 .reviews {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-fluid-lg);
+    container-type: inline-size;
     padding-block: var(--space-fluid-2xl);
     background-color: var(--color-dark);
     color: var(--color-text-white);
+}
+.reviews__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-lg);
 }
 .reviews__head {
     display: flex;
@@ -337,6 +341,8 @@
 // the margin a screen wider than 1440px leaves); the snap keeps a card at that edge.
 .reviews__slider {
     --reviews-edge: max(var(--gutter), calc(50% - 720px + var(--gutter)));
+    // Out of the wrapper to the section's edges: half the difference between the section and the wrapper's width.
+    margin-inline: calc((100% - 100cqw) / 2);
     // Holds the cards' visually hidden text, which would otherwise widen the page.
     position: relative;
     overflow-x: auto;
@@ -564,7 +570,7 @@
 }
 
 @include respond-to(desktop) {
-    .reviews__wrapper {
+    .reviews__intro {
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;

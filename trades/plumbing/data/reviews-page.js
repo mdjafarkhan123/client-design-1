@@ -29,7 +29,7 @@ export const reviewsPage = {
         quote: "Get a free quote",
         // The green band under the photo, at most four. `long` replaces `label` from 768px.
         facts: [
-            { value: String(rating.value), star: true, label: `${rating.source} reviews`, long: `${count} reviews` },
+            { value: String(rating.value), star: true, google: true, label: `${rating.source} reviews`, long: `${count} reviews` },
             ...(yelp ? [{ value: yelp.value, star: true, label: `on ${yelp.source}` }] : []),
             ...(bbb ? [{ value: bbb.value, label: "BBB rating" }] : []),
             { value: `${yearsInBusiness} yrs`, label: `in ${publicSite.city}` },
