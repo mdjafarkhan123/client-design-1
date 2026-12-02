@@ -22,6 +22,8 @@ interface Props {
 const { id = "quote", class: className, layout = "card", service, availability = copy.availability } = Astro.props;
 const row = layout === "row";
 const field = (name: string) => `${id}-${name}`;
+// Ten digits with any spaces, dots, dashes or brackets between them; a leading 1 or +1 is allowed.
+const phonePattern = String.raw`\s*(\+?1[\s.\-]*)?(\(?\d\)?[\s.\-]*){10}`;
 
 const webhook = publicSite.leadWebhookUrl;
 ---
@@ -126,7 +128,10 @@ const webhook = publicSite.leadWebhookUrl;
                 name="phone"
                 type="tel"
                 autocomplete="tel"
+                inputmode="tel"
                 placeholder={copy.phone.placeholder}
+                pattern={phonePattern}
+                title={copy.phone.invalid}
                 required
             />
         </div>
