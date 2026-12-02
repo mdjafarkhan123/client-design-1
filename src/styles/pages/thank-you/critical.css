@@ -1,0 +1,299 @@
+/* Thank-you page: one section, nearly all of it on the first screen, and the "What you sent us" card appears as
+   soon as the page opens (thankyou.js), so every rule is here, inlined in the page head.
+   Plain CSS: write media queries with the breakpoint values in utils/_mixins.scss. */
+
+/*======== Section ========*/
+.thanks {
+    padding-block: var(--space-fluid-3xl) var(--space-fluid-56-112);
+    background-color: var(--color-background);
+}
+.thanks__wrapper {
+    align-items: center;
+    gap: var(--space-fluid-32-36);
+}
+
+/*======== Confirmation ========*/
+.thanks__confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-fluid-20-24);
+    max-width: 760px;
+    text-align: center;
+}
+/* The check: a disc in a pale ring, 88px on phones to 112px on desktop; the disc and the tick scale with it. */
+.thanks__check {
+    --check: clamp(8.8rem, 7.644rem + 2.963vw, 11.2rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--check);
+    height: var(--check);
+    border-radius: 50%;
+    background-color: var(--color-tint);
+}
+.thanks__check-disc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--check) * 0.68);
+    height: calc(var(--check) * 0.68);
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--color-primary) 25%, transparent);
+    color: var(--color-white);
+}
+.thanks__check-icon {
+    width: calc(var(--check) * 0.34);
+    height: calc(var(--check) * 0.34);
+}
+/* "Thank you," over the name on phones; one line from tablets. */
+.thanks__title {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+}
+.thanks__name {
+    display: block;
+    color: var(--color-tertiary);
+    line-height: 1.04;
+}
+.thanks__lead {
+    max-width: 540px;
+    font-size: var(--fs-fluid-18-20);
+    line-height: 1.55;
+}
+@media (min-width: 768px) {
+    .thanks__name {
+        display: inline;
+        margin-inline-start: var(--space-3xsm);
+    }
+}
+
+/*======== Cards: What happens next, What you sent us ========*/
+.thanks__body {
+    display: grid;
+    gap: var(--space-fluid-20-24);
+    width: 100%;
+    max-width: 1040px;
+}
+.thanks__body[hidden],
+.thanks__sent[hidden],
+.thanks__row[hidden] {
+    display: none;
+}
+.thanks__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-20-24);
+    padding: var(--space-fluid-24-32);
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-lg);
+    background-color: var(--color-white);
+}
+.thanks__card-title {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -0.0125em;
+    line-height: 1.2;
+}
+@media (min-width: 992px) {
+    .thanks__body {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-lg);
+    }
+    .thanks__next {
+        grid-area: 1 / 1;
+    }
+    .thanks__sent {
+        grid-area: 1 / 2;
+    }
+    /* With nothing to read back, What happens next takes the row. */
+    .thanks__body:has(.thanks__sent[hidden]) .thanks__next {
+        grid-column: 1 / -1;
+    }
+    .thanks__call {
+        grid-column: 1 / -1;
+    }
+    .thanks__fix {
+        align-items: center;
+        line-height: 1.2;
+    }
+    .thanks__fix .icon {
+        margin-top: 0;
+    }
+}
+
+/*======== What happens next: a timeline ========*/
+.thanks__step {
+    position: relative;
+    display: flex;
+    gap: var(--space-md);
+}
+.thanks__step:not(:last-child) {
+    min-height: 84px;
+}
+/* The rail between two markers: brand green after a done step, grey after the others. */
+.thanks__step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    left: 15px;
+    width: var(--line-thickness);
+    background-color: var(--color-border);
+}
+.thanks__step--done:not(:last-child)::after {
+    background-color: var(--color-primary);
+}
+.thanks__marker {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background-color: var(--color-white);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+.thanks__step--done .thanks__marker {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.thanks__step--next .thanks__marker {
+    border-color: var(--color-primary);
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+}
+.thanks__step-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+    padding-top: var(--space-3xsm);
+}
+.thanks__step-title {
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-heading-dark);
+}
+.thanks__step-desc {
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+}
+
+/*======== What you sent us ========*/
+.thanks__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    /* 46px rows with the line: 14px above, 13px below. */
+    padding-block: calc(var(--space-xsm) + var(--space-5xsm)) calc(var(--space-xsm) + var(--space-6xsm));
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+}
+/* No line under the last row shown (rows that did not come stay hidden). */
+.thanks__row:not(:has(~ .thanks__row:not([hidden]))) {
+    border-bottom: 0;
+}
+.thanks__value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.thanks__fix {
+    display: flex;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-xsm);
+    line-height: 1.5;
+}
+.thanks__fix .icon {
+    flex: none;
+    margin-top: var(--space-5xsm);
+}
+
+/*======== Call strip ========*/
+.thanks__call {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-fluid-24-32);
+    border-radius: var(--round-lg);
+    background-color: var(--color-dark);
+}
+.thanks__call-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-16-20);
+}
+.thanks__call-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--round-md);
+    background-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
+    color: var(--color-tertiary-light);
+}
+.thanks__call--emergency .thanks__call-icon {
+    background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    color: var(--color-accent-light);
+}
+.thanks__call-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xsm);
+}
+.thanks__call-title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-heading-white);
+}
+.thanks__call-desc {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--color-text-white);
+}
+.thanks__call-button {
+    gap: var(--space-xsm);
+    min-height: 54px;
+}
+@media (min-width: 768px) {
+    .thanks__call {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .thanks__call-main {
+        flex-direction: row;
+        align-items: center;
+    }
+    .thanks__call-button {
+        flex: none;
+    }
+}
+
+/*======== Back home ========*/
+.thanks__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+.thanks__back:hover {
+    color: var(--color-hover);
+}

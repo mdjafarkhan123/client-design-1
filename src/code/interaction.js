@@ -22,6 +22,10 @@ initStickyBar();
 if (new URLSearchParams(location.search).has("offer")) {
     import("./modules/offers.js").then((module) => module.applyFromUrl());
 }
+// The thank-you page: the visitor's name and sent fields, on the first screen.
+if (document.querySelector(".thanks")) {
+    import("./modules/thankyou.js").then((module) => module.init());
+}
 // The one-row quote form in service and town page heroes: on the first screen, so it loads straight away.
 if (document.querySelector(".quote-form--row")) {
     import("./modules/quoteform.js").then((module) => module.init());

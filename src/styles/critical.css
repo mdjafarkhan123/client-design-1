@@ -68,6 +68,7 @@
     --color-yelp: #d32323;
     --color-angi: #ff6153;
     --color-accent-hover: #a3370a;
+    --color-accent-light: #fb923c;
     --color-success-light: #e3f6ec;
     --color-success-dark: #17784a;
     --color-dark-light: #132c32;
@@ -169,8 +170,10 @@
     --space-fluid-20-24: clamp(2rem, 1.807rem + 0.494vw, 2.4rem);
     --space-fluid-20-32: clamp(2rem, 1.422rem + 1.481vw, 3.2rem);
     --space-fluid-24-32: clamp(2.4rem, 2.015rem + 0.988vw, 3.2rem);
+    --space-fluid-32-36: clamp(3.2rem, 3.007rem + 0.494vw, 3.6rem);
     --space-fluid-32-40: clamp(3.2rem, 2.815rem + 0.988vw, 4rem);
     --space-fluid-36-40: clamp(3.6rem, 3.407rem + 0.494vw, 4rem);
+    --space-fluid-56-112: clamp(5.6rem, 2.904rem + 6.914vw, 11.2rem);
     --gutter: clamp(1.6rem, -2.444rem + 10.37vw, 10rem);
     --round-sm: 8px;
     --round-md: 12px;

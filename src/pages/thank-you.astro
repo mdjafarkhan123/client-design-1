@@ -1,0 +1,108 @@
+---
+// Thank you: where every form lands (quote forms with GET, the contact message form) until the client's lead webhook
+// is connected. Not an inner page: no page hero, band or final call to action, so a visitor can't mistake it for
+// another page (inner-pages.md § 2). One light green section: the check, "Thank you, <first name>!", the reply
+// promise; What happens next beside What you sent us; the call strip (the emergency line on 24/7 trades); a link
+// home. Design: design.pen "Thank-you — desktop 1440 · v1" and "Thank-you — mobile 390 · v1"; phones put the call
+// strip before What you sent us.
+// The page is static, so it is built in its plain form ("Thank you!", no card). code/modules/thankyou.js reads the
+// sent fields from the address and adds the first name, the phone in the lead and the card's rows; without
+// scripts the plain page still makes sense. Kept out of Google (noindex, no sitemap: astro.config.mjs).
+// All its styles are on the first screen, so all of them are in styles/pages/thank-you/critical.css.
+import Layout from "../layout/Layout.astro";
+import Icon from "../components/Svg.astro";
+import { contactLinks } from "../data/client.js";
+import { thankYouPage as copy } from "../trade/data/thank-you.js";
+import thankYouCriticalCss from "../styles/pages/thank-you/critical.css?raw";
+
+const { next, sent, call } = copy;
+---
+
+<Layout critical={[thankYouCriticalCss]} title={copy.seo.title} description={copy.seo.description} robots="noindex, follow">
+    <section id="thanks" class="thanks" aria-labelledby="thanks-heading">
+        <div class="thanks__wrapper container">
+            <div class="thanks__confirm">
+                <span class="thanks__check" aria-hidden="true">
+                    <span class="thanks__check-disc">
+                        <Icon name="check" src="abovethefold" size={38} className="thanks__check-icon" />
+                    </span>
+                </span>
+                <h1 id="thanks-heading" class="thanks__title" data-title={copy.title}>{copy.plain}</h1>
+                <p
+                    class="thanks__lead"
+                    data-lead={copy.lead}
+                    data-lead-call={copy.leadReply.Call}
+                    data-lead-text={copy.leadReply.Text}
+                    data-lead-email={copy.leadReply.Email}
+                >
+                    {copy.leadPlain}
+                </p>
+            </div>
+
+            <div class="thanks__body">
+                <div class="thanks__card thanks__next">
+                    <h2 class="thanks__card-title">{next.title}</h2>
+                    <ol class="thanks__steps">
+                        {
+                            next.steps.map((step, index) => (
+                                <li class:list={["thanks__step", { "thanks__step--done": index === 0, "thanks__step--next": index === 1 }]}>
+                                    <span class="thanks__marker" aria-hidden="true">
+                                        {index === 0 ? <Icon name="check" src="abovethefold" size={16} /> : index + 1}
+                                    </span>
+                                    <span class="thanks__step-text">
+                                        <span class="thanks__step-title">{step.title}</span>
+                                        <span class="thanks__step-desc">{step.text}</span>
+                                    </span>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </div>
+
+                <div class:list={["thanks__call", { "thanks__call--emergency": call.emergency }]}>
+                    <div class="thanks__call-main">
+                        <span class="thanks__call-icon" aria-hidden="true">
+                            <Icon name={call.icon} size={22} />
+                        </span>
+                        <p class="thanks__call-text">
+                            <strong class="thanks__call-title">{call.title}</strong>
+                            <span class="thanks__call-desc">{call.text}</span>
+                        </p>
+                    </div>
+                    <a class="btn btn--light thanks__call-button" href={contactLinks.tel}>
+                        <Icon name="phone" src="abovethefold" size={18} />
+                        {call.button}
+                    </a>
+                </div>
+
+                <div class="thanks__card thanks__sent" hidden>
+                    <h2 class="thanks__card-title">{sent.title}</h2>
+                    <dl class="thanks__details">
+                        {
+                            sent.fields.map((field) => (
+                                <div
+                                    class="thanks__row"
+                                    data-field={field.name}
+                                    data-values={field.values && JSON.stringify(field.values)}
+                                    hidden
+                                >
+                                    <dt class="thanks__key">{field.label}</dt>
+                                    <dd class="thanks__value" />
+                                </div>
+                            ))
+                        }
+                    </dl>
+                    <p class="thanks__fix">
+                        <Icon name="info" size={16} />
+                        {sent.fix}
+                    </p>
+                </div>
+            </div>
+
+            <a class="thanks__back" href="/">
+                <Icon name="arrow-left" size={16} />
+                {copy.back}
+            </a>
+        </div>
+    </section>
+</Layout>
