@@ -60,7 +60,7 @@ export const reviewsPage = {
         label: "All reviews",
         title: "Every review,",
         accent: "newest first.",
-        intro: `Straight from ${rating.source}, with the stars, dates and our replies as they appear there.`,
+        intro: `Straight from ${rating.source}, with the stars and our replies as they appear there.`,
         // "Reply from Alex Morgan, owner".
         reply: `Reply from ${publicSite.owner}, owner`,
         // The button under the first reviews (9 on wide screens, 5 on phones).
