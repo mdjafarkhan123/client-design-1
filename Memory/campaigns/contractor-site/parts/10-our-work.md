@@ -2,9 +2,9 @@
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
 `site-pages.md` (§ Our work), `section-content.md` (§ Our work)
-**Stage:** Design done 2026-12-01 (1440 and 390); build waits for part 13b
+**Stage:** Built and checked 2026-12-02 (`518bbfa`); waiting for Jafar's approval at desktop
 **Code:** `main`
-**Done when:** designed at 1440 and 390 (done), then built in 13b with both builds passing
+**Done when:** built and matching the design at 1440 and 390 (done); Jafar approves
 **Read next:** `design.pen` frames "Our work — desktop 1440 · v1" (`IrB6S`), "Our work — mobile 390 · v1"
 (`j8mth`), desktop viewers (`D90Hnu`, `wElF7`) and phone viewers (`qsOBs`, `OLT7y`)
 
@@ -14,23 +14,24 @@
 - [x] Desktop 1440 approved 2026-12-01: one Projects section after the hero, videos first; photo cards are
   before/after sliders; any card opens one viewer
 - [x] Phone 390 and phone viewer approved 2026-12-01 (commit `e9c0be5`)
-- [ ] Build in 13b
+- [x] Built 2026-12-02 (`518bbfa`): `src/pages/our-work.astro`, `code/modules/projects.js`,
+  `styles/pages/our-work/`, `trades/plumbing/data/work-page.js`; checked at 1440 and 390, filters, show more,
+  viewer and no-JS tested
+- [ ] Jafar approves at desktop
 
 ## Next
 
-Nothing here until 13b. Then build from the frames above. Phone differences: All/Videos/Photos switch full width;
-service chips become one "Show: All services" dropdown; cards one per row, first 6 in grid order, then "Show
-more"; Featured job stacked as heading, slider, details, buttons full width; phone viewer is full-screen dark,
-media full width, "Swipe for the next project", no thumbnails, quote button at the bottom, video controls without
-the full-screen button.
+Show Jafar `/our-work/` at desktop. On approval mark it done in the 13b note and delete this note, moving the
+Notes a later part needs.
 
 ## Notes
 
 - Jafar's open option: if Featured job feels like a repeat of the grid, drop it (suggested 2026-12-01, not decided).
 - Made-up facts the client must confirm: every job's price and time, the featured job's $3,450, 5 hours and
   warranty, and the filter counts (28, 4, 24).
-- Data the build needs in `work.js`: per job a before (optional) and after photo, service, town, title,
-  problem, fix, time, price; per video a service, town, one-line description and kind. Videos sort first.
-- The three "before" photos are `design-images/work-0.png` to `work-2.png`. Pencil saves generated images in the
-  project root with names like `generated-1.png` that clash with `design-images/`: move and rename them.
-- Video cards no longer repeat the length in the footer; it stays on the poster.
+- Built from `work.js`: each job has title, problem, fix, time, price and an optional `before` (cards with one
+  sort first); each video has services, towns, text, kind, length. Featured job copy is in `work-page.js`.
+- Filter counts come from the data (12 projects now), not the design's 28. Made-up job facts (2026-12-02: six
+  jobs got details, repipe and drain jobs added) need the client's confirmation like the others.
+- The sliders reuse the homepage `work__compare` classes and `setUpCompare` (exported from `work.js`).
+  Suggested to Jafar, not decided: a shared before/after component (homepage, cards, Featured job).
