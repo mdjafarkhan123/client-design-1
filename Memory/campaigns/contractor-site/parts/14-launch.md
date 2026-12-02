@@ -24,4 +24,9 @@ Made-up facts in the built pages (from the Reviews, town, Our work, Offers and C
 - Contact: reply the same working day; emails within one business day; text replies 7am–9pm; 5 files and 20 MB;
   office visits Mon–Fri 8am–6pm; the emergency line open on weekends; its FAQ answers. The homepage FAQ card's
   "texts answered in under 5 minutes" sits beside these.
+- Legal pages (`trades/<trade>/data/legal/`, built 2026-12-02): privacy — records kept up to 7 years, unbooked
+  requests deleted after 2 years, reply within 30 days, texts about the job only with "Reply STOP", cookie use,
+  the under-13 line; terms — quotes valid 30 days, 1-year labor warranty, payment when done, 24-hour cancelling,
+  trip fee, governing state; accessibility — WCAG 2.2 AA aim, reply within 2 business days. Each client needs a
+  real policy checked for their state.
 - Photos: the Offers and Contact heroes reuse the Reviews photo (`images/offers/`, `images/contact/hero.jpg`).
