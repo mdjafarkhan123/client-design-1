@@ -2,8 +2,8 @@
 
 **Campaign:** contractor-site · **Reads:** the core in `docs/plans/contractor-site/plan.md`, then `inner-pages.md`,
 `site-pages.md` (§ Town page, the no-`/areas/` line under Menus), the develop skill
-**Stage:** Building in 13b, from 2026-12-01: built; hero checked 2026-12-02, other sections not yet
-**Code:** `main`, `bc9faa1`
+**Stage:** Built and checked 2026-12-02; waiting for Jafar's approval at desktop · **Claim:** none
+**Code:** `main`, `bc9faa1`, `6741d6b`, `9573d61`
 **Done when:** checked against `aRclp` (1440) and `GrOyF` (390) section by section; both builds pass; Jafar
 approves at desktop; every town in `areas.js` has its page
 **Read next:** `src/pages/areas/[slug].astro`, `src/styles/pages/town/town.scss`, `trades/plumbing/data/town-page.js`
@@ -14,18 +14,24 @@ approves at desktop; every town in `areas.js` has its page
 - [x] Built `/areas/<town>/` for all 12 towns (`bc9faa1`); `npm run build` passes
 - [x] Both builds pass; inline CSS 4.9 KB gzipped (2026-12-02)
 - [x] Hero (page hero with the one-row form) matches the design at 1440 and 390 (`6741d6b`)
-- [ ] Check against the design at 1440 and 390, section by section, and fix differences
-- [ ] Show Jafar at desktop; on approval mark 9 done (claim released 2026-12-02; claim the part again first)
+- [x] Every section checked at 1440 and 390, 2026-12-02 (`9573d61`): town Services head (`Services copy`),
+  local chip and card line heights, no serial comma, map labels kept on the map; shared fixes to Offers, Our work,
+  Reviews (below). Heights within ~10px except text and fine print
+- [ ] Jafar approves at desktop (shown 2026-12-02: http://localhost:4321/areas/chatham/)
 
 ## Next
 
-Screenshot Jafar's port 4321 `/areas/chatham/` at 1440 and 390 (13b Rules) beside the exported design sections
-(`Export` each child of `aRclp` and `GrOyF`). Look hardest at: the new local section (`Ao5qX`, phone
-`kQLho`: photo 560×640, plumber card from the photo's middle to 40px past its edge, 38px above its foot; phone card
-overlaps the photo by 64px), Services white on desktop and light green on phones (`tint-phone`), the "You're here"
-tag and map label in Nearby towns (`HJHdy`, `oHC8d`). The hero is done.
+On Jafar's approval, mark 9 done in the roadmap and the 13b note, then delete this note.
 
 ## Notes
+
+- Shared changes from the check (`9573d61`), also on home, service and About: Offers 32px coupons→financing and
+  fine print at the section gap on phones; Our work 32px slider→strip on phones; Reviews dark sections show the
+  Google G before the count (`logoCount` "1,248 reviews"), service and town pages link "Read all reviews";
+  `areas__pin--end`/`--end-wide` put a far-right current town's label left of its pin.
+- Left as built, told Jafar 2026-12-02: desktop designs omit the Offers fine print (kept: offer terms, +41px);
+  phone Our work tiles 200px (home design) vs 224 (town, service designs); Leland Grove's label covers the office
+  pin (same height on the map), left for 7b.
 
 - How it is built: each town's facts and own text are its `page` in `areas.js` (`driveMinutes`, `jobs`,
   `reviewCount`, `nearby`, `text`, `neighbourhoods`, `zips`, `tripFee`/`tripFeeTitle`, `fixMost`, `plumber`,
