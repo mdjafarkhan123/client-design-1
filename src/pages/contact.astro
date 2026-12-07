@@ -19,6 +19,7 @@ import Icon from "../components/Svg.astro";
 import { photo } from "../assets/media";
 import { contactLinks, publicSite } from "../data/client.js";
 import { contactPage as copy, messageFiles } from "../trade/data/contact-page.js";
+import { textingConsent } from "../trade/data/site.js";
 import { contactQuestions } from "../trade/data/questions.js";
 import { financing } from "../trade/data/offers.js";
 import contactCriticalCss from "../styles/pages/contact/critical.css?raw";
@@ -223,6 +224,11 @@ const phonePattern = String.raw`\s*(\+?1[\s.\-]*)?(\(?\d\)?[\s.\-]*){10}`;
                         />
                     </div>
                 </div>
+
+                <label class="message-form__consent">
+                    <input class="message-form__check" type="checkbox" name="sms_consent" value="yes" />
+                    <span><strong>{textingConsent.label}</strong> {textingConsent.text}</span>
+                </label>
 
                 <div class="message-form__field">
                     <div class="message-form__label-row">

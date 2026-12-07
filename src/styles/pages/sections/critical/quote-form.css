@@ -185,6 +185,27 @@
     min-height: 54px;
     gap: var(--space-xsm);
 }
+/* The texting permission box, under the phone. */
+.quote-form__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-3xsm);
+    line-height: 1.4;
+    color: var(--color-text-dark);
+    cursor: pointer;
+}
+.quote-form__consent strong {
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.quote-form__check {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-primary);
+}
 .quote-form__foot {
     display: flex;
     flex-wrap: wrap;
@@ -412,6 +433,11 @@
     }
     .quote-form--row .quote-form__row {
         display: contents;
+    }
+    /* Under the row of fields, across its whole width. */
+    .quote-form--row .quote-form__consent {
+        grid-column: 1 / -1;
+        order: 1;
     }
     .quote-form--row .quote-form__when,
     .quote-form--row .quote-form__foot {

@@ -1,0 +1,35 @@
+---
+// The CRM sends a visitor here when it could not save their form (UCRM website-to-crm.md). Kept out of Google
+// (noindex, no sitemap: astro.config.mjs). No design of its own: it wears the 404 page's message and styles, with
+// the call button first.
+import Layout from "../layout/Layout.astro";
+import Icon from "../components/Svg.astro";
+import { contactLinks } from "../data/client.js";
+import { formErrorPage as copy } from "../trade/data/form-error.js";
+import notFoundCriticalCss from "../styles/pages/not-found/critical.css?raw";
+---
+
+<Layout critical={[notFoundCriticalCss]} title={copy.seo.title} description={copy.seo.description} robots="noindex, follow" canonicalUrl={false}>
+    <section id="form-error" class="not-found" aria-labelledby="form-error-heading">
+        <div class="not-found__wrapper container">
+            <div class="not-found__message">
+                <p class="not-found__chip">
+                    <Icon name="phone" src="abovethefold" size={16} />
+                    {copy.chip}
+                </p>
+                <h1 id="form-error-heading" class="not-found__title">{copy.title}</h1>
+                <p class="not-found__text">{copy.text}</p>
+                <div class="not-found__actions">
+                    <a class="btn btn--primary not-found__button" href={contactLinks.tel}>
+                        <Icon name="phone" src="abovethefold" size={18} />
+                        {copy.call}
+                    </a>
+                    <a class="btn btn--light btn--outline not-found__button" href="/">
+                        <Icon name="house" src="abovethefold" size={18} />
+                        {copy.home}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</Layout>

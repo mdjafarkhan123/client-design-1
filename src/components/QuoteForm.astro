@@ -7,7 +7,7 @@
 // thank-you page. Styles: styles/pages/sections/critical/quote-form.css.
 import Icon from "./Svg.astro";
 import { contactLinks, publicSite } from "../data/client.js";
-import { quoteForm as copy } from "../trade/data/site.js";
+import { quoteForm as copy, textingConsent } from "../trade/data/site.js";
 
 interface Props {
     /** The form's id: quote buttons link to it ("/#quote"). Unique on the page; its fields' ids start with it. */
@@ -190,6 +190,12 @@ const webhook = publicSite.leadWebhookUrl;
             />
         </div>
     </div>
+
+    {/* Optional and never ticked for the visitor: the CRM texts only people who tick it. */}
+    <label class="quote-form__consent">
+        <input class="quote-form__check" type="checkbox" name="sms_consent" value="yes" />
+        <span><strong>{textingConsent.label}</strong> {textingConsent.text}</span>
+    </label>
 
     <div class="quote-form__field">
         <label class="quote-form__label" for={field("zip")}>{copy.zip.label}</label>

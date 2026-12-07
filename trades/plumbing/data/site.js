@@ -90,6 +90,13 @@ export const stickyBar = {
 };
 
 /* ============================ Quote form ============================ */
+// The texting permission box on every form with a phone field. The CRM stores these words as what the customer
+// agreed to, so they must stay exactly as they are, and `publicSite.name` must be the business's name in the CRM.
+export const textingConsent = {
+    label: "Text me about my request.",
+    text: `I agree to receive text messages from ${publicSite.name} about my request, quotes and appointments. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.`,
+};
+
 // The quote form (QuoteForm.astro): homepage hero, contact, service and town pages.
 export const quoteForm = {
     availability: "3 plumbers available today",

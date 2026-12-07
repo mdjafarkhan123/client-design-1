@@ -24,7 +24,7 @@ export default defineConfig({
         ...(demo ? [demoPaths()] : []),
         ...(demo ? [] : [sitemap({
             // Pages kept out of Google (noindex) are listed here, e.g. a thank-you page.
-            filter: (page) => !page.endsWith("/thank-you/"),
+            filter: (page) => !page.endsWith("/thank-you/") && !page.endsWith("/form-error/"),
         })]),
         // Warnings (never errors): title and description lengths and duplicates. See src/integrations/build-checks.js.
         buildChecks(),
