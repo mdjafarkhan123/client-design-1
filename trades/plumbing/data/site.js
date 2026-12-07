@@ -104,11 +104,12 @@ export const quoteForm = {
         label: "When do you need us?",
         // The label in the one-row form (service and town pages).
         short: "When?",
+        // A `value` is what the CRM shows as the customer's answer, so it is the words they see.
         // `emergency: true` options show only for emergency businesses; `checked` is the starting choice.
         options: [
-            { value: "emergency", label: "Emergency", emergency: true },
-            { value: "today", label: "Today", checked: true },
-            { value: "this-week", label: "This week" },
+            { value: "Emergency", label: "Emergency", emergency: true },
+            { value: "Today", label: "Today", checked: true },
+            { value: "This week", label: "This week" },
         ].filter((option) => emergency || !option.emergency),
     },
     name: { label: "Your name", placeholder: "Full name" },

@@ -311,6 +311,11 @@ const phonePattern = String.raw`\s*(\+?1[\s.\-]*)?(\(?\d\)?[\s.\-]*){10}`;
 
                 <input type="hidden" name="form" value="message" />
                 <input type="hidden" name="page" value={Astro.url.pathname} />
+                {/* As QuoteForm: a box only a robot fills. */}
+                <div hidden aria-hidden="true">
+                    <label for="message-gotcha">Leave this empty</label>
+                    <input id="message-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+                </div>
 
                 <button class="btn btn--primary btn--block message-form__submit" type="submit">
                     {form.submit}

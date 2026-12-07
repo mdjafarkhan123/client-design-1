@@ -10,15 +10,10 @@
  */
 
 import { publicSite } from "../../../src/data/client.js";
-import { quoteForm } from "./site.js";
 import { contactPage } from "./contact-page.js";
 import { coupons } from "./offers.js";
 
 const { contact, emergency } = publicSite;
-
-// "When?" is sent as a code ("this-week"); the card reads it back in words. A non-emergency trade's form has no
-// Emergency choice, but an old link may still send it.
-const whenLabels = Object.fromEntries(quoteForm.when.options.map((option) => [option.value, option.label]));
 
 export const thankYouPage = {
     seo: {
@@ -56,7 +51,7 @@ export const thankYouPage = {
             { name: "topic", label: "About" },
             { name: "service", label: "Service" },
             { name: "offer", label: "Offer", values: Object.fromEntries(coupons.map((c) => [c.id, `${c.amount} ${c.title}`])) },
-            { name: "when", label: "When", values: { emergency: "Emergency", ...whenLabels } },
+            { name: "when", label: "When" },
             { name: "zip", label: "ZIP code" },
             { name: "phone", label: "Phone" },
             { name: "email", label: "Email" },

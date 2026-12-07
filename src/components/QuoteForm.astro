@@ -210,7 +210,13 @@ const webhook = publicSite.leadWebhookUrl;
         </div>
     </div>
 
+    <input type="hidden" name="form" value="quote" />
     <input type="hidden" name="page" value={Astro.url.pathname} />
+    {/* A box people never see; a robot that fills it is set aside by the CRM as probably spam. */}
+    <div hidden aria-hidden="true">
+        <label for={field("gotcha")}>Leave this empty</label>
+        <input id={field("gotcha")} name="_gotcha" tabindex="-1" autocomplete="off" />
+    </div>
 
     <button class="btn btn--primary btn--block quote-form__submit" type="submit">
         {submit}
