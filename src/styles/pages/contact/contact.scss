@@ -472,6 +472,10 @@ legend.message-form__label {
         font-weight: 600;
         color: var(--color-heading-dark);
     }
+    a {
+        color: var(--color-primary);
+        text-decoration: underline;
+    }
 }
 .message-form__check {
     flex: none;

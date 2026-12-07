@@ -226,8 +226,11 @@ const phonePattern = String.raw`\s*(\+?1[\s.\-]*)?(\(?\d\)?[\s.\-]*){10}`;
                 </div>
 
                 <label class="message-form__consent">
-                    <input class="message-form__check" type="checkbox" name="sms_consent" value="yes" />
-                    <span><strong>{textingConsent.label}</strong> {textingConsent.text}</span>
+                    <input class="message-form__check" type="checkbox" name="sms_consent" value="yes" required={textingConsent.required} />
+                    <span>
+                        <strong>{textingConsent.label}</strong> {textingConsent.text}
+                        {textingConsent.links.map((link) => <> <a href={link.href}>{link.label}</a></>)}
+                    </span>
                 </label>
 
                 <div class="message-form__field">

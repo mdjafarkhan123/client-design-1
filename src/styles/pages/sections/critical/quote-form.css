@@ -199,6 +199,10 @@
     font-weight: 600;
     color: var(--color-heading-dark);
 }
+.quote-form__consent a {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
 .quote-form__check {
     flex: none;
     width: 18px;

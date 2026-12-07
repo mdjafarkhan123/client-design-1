@@ -93,6 +93,14 @@ export const stickyBar = {
 // The texting permission box on every form with a phone field. The CRM stores these words as what the customer
 // agreed to, so they must stay exactly as they are, and `publicSite.name` must be the business's name in the CRM.
 export const textingConsent = {
+    // `true`: the form sends only once the box is ticked (Jafar, 2026-12-07). Texting registration reviewers refuse
+    // a required box, so set `false` for a business they turn down.
+    required: true,
+    // Links after the words.
+    links: [
+        { label: "Privacy Policy", href: "/privacy/" },
+        { label: "Terms", href: "/terms/" },
+    ],
     label: "Text me about my request.",
     text: `I agree to receive text messages from ${publicSite.name} about my request, quotes and appointments. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.`,
 };
