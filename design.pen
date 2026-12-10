@@ -172091,6 +172091,108 @@
     "color-accent-light": {
       "type": "color",
       "value": "#FB923C"
+    },
+    "fs-fluid-28-40": {
+      "type": "number",
+      "value": [
+        {
+          "value": 40,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 28,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-32-64": {
+      "type": "number",
+      "value": [
+        {
+          "value": 64,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 32,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-40-72": {
+      "type": "number",
+      "value": [
+        {
+          "value": 72,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 40,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-40-96": {
+      "type": "number",
+      "value": [
+        {
+          "value": 96,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 40,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "space-fluid-56-104": {
+      "type": "number",
+      "value": [
+        {
+          "value": 104,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 56,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
+    },
+    "fs-fluid-120-200": {
+      "type": "number",
+      "value": [
+        {
+          "value": 200,
+          "theme": {
+            "device": "desktop"
+          }
+        },
+        {
+          "value": 120,
+          "theme": {
+            "device": "mobile"
+          }
+        }
+      ]
     }
   },
   "fileToken": "4b01f7ba-fddf-46a6-acea-79cba1022c68"

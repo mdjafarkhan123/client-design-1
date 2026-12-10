@@ -114,7 +114,8 @@ export const postPage = {
     quote: "Get a free quote",
     // The green band under the hero. `long` replaces `label` from 768px.
     band: {
-        author: (author) => ({ label: author.role.toLowerCase(), long: `${author.role.toLowerCase()}, ${author.years} years` }),
+        // Phones show the photo and name only (no room for the role at 360px); from 768px "master plumber, 18 years".
+        author: (author) => ({ label: "", long: `${author.role.toLowerCase()}, ${author.years} years` }),
         minutes: (minutes) => ({ value: `${minutes} min`, label: "read" }),
         updated: (date) => ({ value: formatDate(date, true), label: `updated ${date.slice(0, 4)}`, longValue: formatDate(date), long: "last updated" }),
         checked: (author) => ({ value: "Plumber", label: "checked", longValue: "Checked", long: `by a licensed plumber · #${author.license}` }),
