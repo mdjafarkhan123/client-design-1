@@ -11,7 +11,7 @@
 // All its styles are on the first screen, so all of them are in styles/pages/thank-you/critical.css.
 import Layout from "../layout/Layout.astro";
 import Icon from "../components/Svg.astro";
-import { contactLinks } from "../data/client.js";
+import { contactLinks, demoBuild, previewNote } from "../data/client.js";
 import { thankYouPage as copy } from "../trade/data/thank-you.js";
 import thankYouCriticalCss from "../styles/pages/thank-you/critical.css?raw";
 
@@ -37,6 +37,15 @@ const { next, sent, call } = copy;
                 >
                     {copy.leadPlain}
                 </p>
+                {
+                    // Demos send nothing (TRADES.md § Demos send nothing); the note keeps the same look as "fix" below.
+                    demoBuild && (
+                        <p class="thanks__fix thanks__preview">
+                            <Icon name="info" size={16} />
+                            {previewNote}
+                        </p>
+                    )
+                }
             </div>
 
             <div class="thanks__body">
