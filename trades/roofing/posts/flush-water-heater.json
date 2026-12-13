@@ -1,0 +1,54 @@
+{
+    "title": "How to flush your water heater, and how often",
+    "accent": "and how often",
+    "crumb": "Flushing a water heater",
+    "lead": "A yearly flush keeps a tank heater quieter, cheaper to run and longer lasting.",
+    "excerpt": "A yearly flush keeps a tank heater quieter, cheaper to run and longer lasting. Here is how to do it.",
+    "category": "Water heaters",
+    "author": "mike-reyes",
+    "date": "2026-10-02",
+    "updated": "2026-10-02",
+    "alt": "An old tank water heater with a garden hose fitted to its drain valve",
+    "blocks": [
+        {
+            "type": "intro",
+            "text": "Hard water leaves minerals at the bottom of every tank heater. Over the years that layer makes the heater noisy, slow and short-lived."
+        },
+        {
+            "type": "answer",
+            "text": "Flush a tank heater once a year, or every six months with hard water. It takes about an hour and a garden hose."
+        },
+        {
+            "type": "h2",
+            "text": "How to do it",
+            "short": "How to do it"
+        },
+        {
+            "type": "p",
+            "text": "Do this with the heater off and the water cooled down for a few hours."
+        },
+        {
+            "type": "list",
+            "items": [
+                "Turn the gas to pilot, or switch off the power",
+                "Close the cold-water valve above the heater",
+                "Fit a hose to the drain valve and run it outside or to a floor drain",
+                "Open a hot tap upstairs, then the drain valve",
+                "Open the cold valve in bursts until the water runs clear"
+            ]
+        },
+        {
+            "type": "tip",
+            "text": "Rumbling or popping from the tank is the sound of water boiling under the mineral layer. It is the clearest sign a flush is overdue."
+        },
+        {
+            "type": "h2",
+            "text": "When to leave it to us",
+            "short": "When to leave it to us"
+        },
+        {
+            "type": "p",
+            "text": "If the drain valve is plastic and very old, or will not close again, call us: an old valve can break and leak. We flush, check the anode rod and test the relief valve in one visit."
+        }
+    ]
+}

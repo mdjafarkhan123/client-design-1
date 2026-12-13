@@ -1,0 +1,57 @@
+{
+    "title": "Are store-bought drain cleaners safe for your pipes?",
+    "accent": "for your pipes?",
+    "crumb": "Store-bought drain cleaners",
+    "lead": "What chemical cleaners do to old pipes, and three safer ways to clear a slow drain.",
+    "excerpt": "What chemical cleaners do to old pipes, and three safer ways to clear a slow drain yourself.",
+    "category": "Drains",
+    "author": "mike-reyes",
+    "date": "2026-11-03",
+    "updated": "2026-11-03",
+    "alt": "Water swirling down the drain of a white bathroom sink",
+    "blocks": [
+        {
+            "type": "intro",
+            "text": "A bottle of drain cleaner is the first thing most people reach for. Used now and then on newer pipes it does little harm, but on older homes it can cost far more than the clog."
+        },
+        {
+            "type": "answer",
+            "text": "Once in a while, on plastic pipes, they are mostly safe. On old metal pipes, or on a drain that is fully blocked, skip them: the heat and lye can damage pipes and splash back on you."
+        },
+        {
+            "type": "h2",
+            "text": "What chemical cleaners do",
+            "short": "What they do"
+        },
+        {
+            "type": "p",
+            "text": "Most cleaners use lye or acid that heats up as it eats through hair and grease. In a fully blocked drain that heat sits on one spot of pipe, and old cast iron or galvanized steel can crack."
+        },
+        {
+            "type": "h2",
+            "text": "Three safer ways",
+            "short": "Three safer ways"
+        },
+        {
+            "type": "p",
+            "text": "Try these first, in this order:"
+        },
+        {
+            "type": "list",
+            "items": [
+                "A plunger, with the overflow hole covered",
+                "A plastic drain snake for hair in sinks and tubs",
+                "Boiling water for grease in a kitchen sink (not in plastic or porcelain)"
+            ]
+        },
+        {
+            "type": "h2",
+            "text": "When to call us",
+            "short": "When to call us"
+        },
+        {
+            "type": "p",
+            "text": "Call if more than one drain is slow, if water comes up in another fixture, or if the clog keeps coming back: the blockage is further down the line, where no bottle reaches."
+        }
+    ]
+}
