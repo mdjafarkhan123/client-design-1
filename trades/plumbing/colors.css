@@ -1,3 +1,4 @@
+/* GitHub-off practice run 2026-12-13 (website machine part 17): pushed to Uplift's server only. */
 /* This trade's colours (TRADES.md § Colours). Set here only the colour tokens from src/styles/critical.css that
    differ from the design's own; every token left out keeps the design's value. Only `--color-*` tokens that
    critical.css defines are allowed: anything else stops the build.
