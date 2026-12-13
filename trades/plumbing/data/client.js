@@ -83,6 +83,9 @@ export const facts = {
     ],
     // Where form leads are sent (Jafar's CRM webhook). Connected later.
     leadWebhookUrl: "",
+    // The CRM's one code line (CRM › Website › Connect › Copy code), pasted whole: it counts visits and opens the
+    // business's website chat on every page. "" leaves it out. Demo builds never carry it.
+    trackingCode: "",
     // Leave a link "" and it is not rendered.
     social: {
         facebook: "https://www.facebook.com/example",

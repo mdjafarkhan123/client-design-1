@@ -19,6 +19,7 @@ export const publicSite = {
     // Demo builds are served from the demo host, not the client's domain.
     websiteUrl: process.env.DEMO_URL || facts.websiteUrl,
     leadWebhookUrl: demoBuild ? "" : facts.leadWebhookUrl,
+    trackingCode: demoBuild ? "" : facts.trackingCode,
 };
 
 // Whole years since the founding year ("10 yrs").

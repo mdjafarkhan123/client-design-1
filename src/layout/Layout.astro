@@ -242,6 +242,9 @@ const schemaData = {
             type="application/ld+json"
             set:html={JSON.stringify(schemaData)}
         />
+
+        {/* The CRM's code line: visit counter and website chat (website-to-crm.md § 1). */}
+        {publicSite.trackingCode && <Fragment set:html={publicSite.trackingCode} />}
     </head>
     <body>
         <a href="#main" class="skip-link">{navigation.skipLink}</a>
